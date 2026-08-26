@@ -79,7 +79,7 @@ _(results/prefilter_fast.csv not present)_
 
 ## Trained dictionaries, by block size
 
-_source: `results/dictionary.csv`. Trained on a disjoint prefix; the dictionary is charged once against the whole measured stream._
+_source: `results/dictionary.csv`. Trained on a disjoint prefix. `break-even stream` is how much data must pass through before the dictionary has paid for its own bytes — the figure that decides whether to ship one, since an amortised ratio depends on how much data happened to be measured._
 
 _(results/dictionary.csv not present)_
 
@@ -104,6 +104,13 @@ _(no results/lzbench_mt_T*.csv present)_
 _source: `results/all_results.csv`_
 
 _(no block-size sweep present)_
+
+
+## Effect of -march=native on the build
+
+_source: `results/march_native.csv`. Every primary figure in this study comes from the portable `-O3` build that upstream lzbench ships._
+
+_(results/march_native.csv not present)_
 
 
 ## Entropy bounds — plug-in / MDL-corrected, bits per byte

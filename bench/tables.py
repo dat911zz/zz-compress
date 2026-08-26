@@ -283,6 +283,36 @@ def t_blocksize(all_rows):
               body, ["---", "---"] + ["--:"] * len(blocks))
 
 
+def t_march(path=RES / "march_native.csv"):
+    """Whether rebuilding with -march=native moves the recommendation.
+
+    Upstream lzbench builds with -O3 and no -march flag, so every primary figure
+    in this study comes from a portable-baseline build. If that choice mattered,
+    the recommendation would be an artefact of the build rather than of the
+    codec, so it is measured rather than waved away.
+    """
+    if not path.exists():
+        return "_(results/march_native.csv not present)_"
+    data = collections.defaultdict(dict)
+    for r in csv.DictReader(open(path, newline="")):
+        if not r.get("Compressor name") or r["Compressor name"] == "memcpy":
+            continue
+        key = (pathlib.Path(r["Filename"]).name, r["Compressor name"])
+        data[key][r["build"]] = float(r["Decompression speed"])
+    body = []
+    for (f, codec), v in sorted(data.items()):
+        if "default" not in v or "native" not in v:
+            continue
+        body.append([f, f"`{codec}`",
+                     f"{v['default']:,.0f}".replace(",", " "),
+                     f"{v['native']:,.0f}".replace(",", " "),
+                     f"{100*(v['native']/v['default']-1):+.1f}%"])
+    if not body:
+        return "_(no comparable rows in results/march_native.csv)_"
+    return md(["file", "codec", "decode MB/s (-O3)", "decode MB/s (+ -march=native)",
+               "change"], body, ["---", "---", "--:", "--:", "--:"])
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(ROOT / "report/tables.md"))
@@ -336,6 +366,12 @@ if __name__ == "__main__":
     parts.append("\n\n## Ratio cost of smaller blocks\n")
     parts.append("_source: `results/all_results.csv`_\n")
     parts.append(t_blocksize(all_rows))
+
+    parts.append("\n\n## Effect of -march=native on the build\n")
+    parts.append("_source: `results/march_native.csv`. Every primary figure in "
+                 "this study comes from the portable `-O3` build that upstream "
+                 "lzbench ships._\n")
+    parts.append(t_march())
 
     parts.append("\n\n## Entropy bounds — plug-in / MDL-corrected, bits per byte\n")
     parts.append("_source: `results/entropy.csv`. The plug-in figure is biased "
