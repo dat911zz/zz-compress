@@ -12,6 +12,18 @@ RES = ROOT / "results"
 # Decoder-side window that the *format* forces, for codecs with no CLI to ask.
 # Values are the documented maximum match offset / dictionary size of the format.
 # Anything not listed is reported as unknown rather than guessed.
+# zstd's per-level default window is resolved empirically by bench/windows.sh
+# (zstd --show-default-cparams against a 100 MiB stream size) rather than guessed.
+def _zstd_windows():
+    f = RES / "zstd_windows.csv"
+    if not f.exists():
+        return {}
+    with open(f, newline="") as fh:
+        return {int(r["level"]): int(r["window_bytes"]) for r in csv.DictReader(fh)}
+
+
+ZSTD_WINDOW = _zstd_windows()
+
 FORMAT_WINDOW = {
     "lz4": 65536, "lz4fast": 65536, "lz4hc": 65536,
     "lzo1x": 49152, "lzo1b": 49152, "lzo1c": 49152, "lzo1f": 49152,
@@ -20,7 +32,20 @@ FORMAT_WINDOW = {
     "lzvn": 65536, "lzfse": 262144, "yappy": 65536,
     "zlib": 32768, "zlib-ng": 32768, "libdeflate": 32768, "slz_deflate": 32768,
     "bzip2": 900000,
+    # lz/lzav/lzav.h: LZAV_WIN_LEN = 1 << 21
+    "lzav": 1 << 21,
+    # brotli with no -dNN uses BROTLI_DEFAULT_WINDOW = 22
+    "brotli": 1 << 22,
 }
+
+# lz/lizard/lizard_common.h: LIZARD_WINDOWLOG_LZ4 = 16 for the LZ4-style methods
+# (levels 10-19 and 30-39), LIZARD_WINDOWLOG_LIZv1 = 22 for the rest.
+def _lizard_window(level):
+    try:
+        L = int(level)
+    except (TypeError, ValueError):
+        return None
+    return (1 << 16) if (10 <= L <= 19 or 30 <= L <= 39) else (1 << 22)
 FAMILY_RE = re.compile(r"^([A-Za-z0-9_+-]+?)(?:\s|$)")
 
 
@@ -53,6 +78,10 @@ def load_lzbench(path, tier, block_kib):
             m = re.search(r"-d(\d+)", flags)
             if m:
                 win = 1 << int(m.group(1))
+            elif fam == "zstd" and level:
+                win = ZSTD_WINDOW.get(int(level))
+            elif fam == "lizard":
+                win = _lizard_window(level)
             else:
                 win = FORMAT_WINDOW.get(fam)
             if block_kib:                      # blocks cap the window regardless

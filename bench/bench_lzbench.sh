@@ -37,11 +37,14 @@ CEILING="memcpy/xz,6,9/lzma,9/csc,1,5/lzham24,0,4/bzip2,9/bzip3,1,4\
 
 ZPAQ="memcpy/zpaq,1,3,5"
 
+BLOCKSWEEP="memcpy/lz4/lz4hc,9/lizard,12/lizard,22/zstd,1,3,9,15,19/brotli22,9,11/libdeflate,6"
+
 case "$TIER" in
   fast)    SET="$FAST";    ITER="-t0,3 -i1,5 -p3" ;;
   effort)  SET="$EFFORT";  ITER="-t0,3 -i1,5 -p3" ;;
   ceiling) SET="$CEILING"; ITER="-t0,2 -i1,3 -p3" ;;
   zpaq)    SET="$ZPAQ";    ITER="-t0,0 -i1,1 -p1" ;;
+  block)   SET="$BLOCKSWEEP"; ITER="-t0,2 -i1,5 -p3" ;;
   *) echo "unknown TIER=$TIER" >&2; exit 2 ;;
 esac
 
@@ -54,6 +57,15 @@ BLOCK="${BLOCK:-0}"
 BLKARG=""
 [[ "$BLOCK" != "0" ]] && BLKARG="-b$BLOCK"
 
+# THREADS drives lzbench's block-level thread pool. Only meaningful with BLOCK
+# set, since it is the independent blocks that get handed to separate threads --
+# which is exactly the parallel-decode arrangement the brief asks about.
+THREADS="${THREADS:-1}"
+THRARG=""
+[[ "$THREADS" != "1" ]] && THRARG="-T$THREADS"
+# a single pinned core would serialise the pool, so widen the affinity for MT runs
+[[ "$THREADS" != "1" && "$PIN" == taskset* ]] && PIN="taskset -c 0-$((THREADS-1))"
+
 FILES="${FILES:-$(cd "$CORPUS" && ls)}"
 mkdir -p "$(dirname "$OUT")"
 : > "$OUT"
@@ -62,7 +74,7 @@ for f in $FILES; do
   [[ -f "$CORPUS/$f" ]] || { echo "skip missing $f" >&2; continue; }
   echo "== [$TIER] $f ($(stat -c%s "$CORPUS/$f") bytes)" >&2
   # lzbench verifies the roundtrip itself and prints ERROR on any mismatch
-  $PIN stdbuf -oL "$LZB" -o4 $ITER $BLKARG -e"$SET" "$CORPUS/$f" 2>>"${OUT%.csv}.log" \
+  $PIN stdbuf -oL "$LZB" -o4 $ITER $BLKARG $THRARG -e"$SET" "$CORPUS/$f" 2>>"${OUT%.csv}.log" \
     | awk -v first="$first" 'NR==1{ if(first) print; next } {print}' >> "$OUT"
   first=0
 done

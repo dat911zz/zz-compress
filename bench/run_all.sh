@@ -3,8 +3,13 @@
 #
 # Serial is not an oversight: these are timing measurements on a 4-core box, and
 # anything running alongside them would contend for memory bandwidth and make the
-# >1 GB/s numbers meaningless. Each stage writes its own results file, so a stage
+# >1 GB/s figures meaningless. Each stage writes its own results file, so a stage
 # that fails costs only itself.
+#
+# Where a stage exists to establish a *bound* rather than a recommendation, it
+# runs on the 10 MiB samples: the context-mixing and BWT references decode far
+# below the target anyway, so measuring them at full scale would buy hours of
+# wall clock and change no conclusion. Sample size is recorded in every row.
 set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
@@ -13,19 +18,33 @@ MEMBERS="silesia-dickens silesia-mozilla silesia-nci silesia-osdb silesia-sao si
 
 stage() { echo; echo "######## $* ######## $(date -u +%H:%M:%S)"; }
 
-stage "fast tier, 16 MiB independent blocks (enforces the decoder budget)"
+stage "fast tier at 16 MiB independent blocks -- the budget-clean dataset"
 TIER=fast BLOCK=16384 OUT=results/lzbench_fast_b16384.csv FILES="$AGG" bash bench/bench_lzbench.sh
 
-stage "effort tier: expensive encoders, quick decoders"
+stage "effort tier: expensive encoders, quick decoders (whole stream)"
 TIER=effort FILES="$AGG" bash bench/bench_lzbench.sh
 
-stage "ceiling tier: high-ratio references"
-TIER=ceiling FILES="$AGG" bash bench/bench_lzbench.sh
+stage "effort tier at 16 MiB blocks"
+TIER=effort BLOCK=16384 OUT=results/lzbench_effort_b16384.csv FILES="$AGG" bash bench/bench_lzbench.sh
 
-stage "zpaq: context-mixing empirical ceiling, 10 MiB samples"
+stage "block-size sweep: what smaller blocks cost in ratio and buy in parallelism"
+for KB in 4096 1024 256; do
+  TIER=block BLOCK=$KB OUT=results/lzbench_block_b${KB}.csv FILES="$AGG" bash bench/bench_lzbench.sh
+done
+
+stage "multi-thread aggregate throughput at 16 MiB blocks (whole-machine Gbps)"
+for T in 1 2 4; do
+  TIER=block BLOCK=16384 THREADS=$T OUT=results/lzbench_mt_T${T}.csv \
+    FILES="$AGG" bash bench/bench_lzbench.sh
+done
+
+stage "high-ratio references on 10 MiB samples -- establishes the ceiling only"
+CORPUS=data/samples TIER=ceiling bash bench/bench_lzbench.sh
+
+stage "zpaq context-mixing ceiling, 10 MiB samples"
 CORPUS=data/samples TIER=zpaq bash bench/bench_lzbench.sh
 
-stage "fast tier on the individual Silesia members"
+stage "fast tier on the individual Silesia members (per-domain breakdown)"
 TIER=fast FILES="$MEMBERS" OUT=results/lzbench_fast_members.csv bash bench/bench_lzbench.sh
 
 stage "CLI harness: SHA-256 roundtrip, peak RSS, declared decoder window"

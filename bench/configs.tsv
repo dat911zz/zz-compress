@@ -1,28 +1,20 @@
 #label	codec	compress_args	decompress_args	budget	note
 lz4-1	lz4	-1 -c	-dc	in	block-independent LZ77, 64K match window
-lz4-9	lz4	-9 -c	-dc	in	
 lz4-12	lz4	-12 -c	-dc	in	max lz4 effort
 zstd-1	zstd	-1 -T1 -c	-dc	in	
 zstd-3	zstd	-3 -T1 -c	-dc	in	zstd default level
-zstd-6	zstd	-6 -T1 -c	-dc	in	
 zstd-9	zstd	-9 -T1 -c	-dc	in	
-zstd-12	zstd	-12 -T1 -c	-dc	in	
 zstd-15	zstd	-15 -T1 -c	-dc	in	
 zstd-19	zstd	-19 -T1 -c	-dc	in	optimal parsing, 8 MiB window
 zstd-19-w24	zstd	-19 -T1 --zstd=wlog=24 -c	-dc	in	16 MiB window = budget ceiling
-zstd-19-ldm24	zstd	-19 -T1 --long=24 -c	-dc	in	long-distance matching at 16 MiB
-zstd-22-w23	zstd	--ultra -22 -T1 --zstd=wlog=23 -c	-dc	in	max effort clamped to 8 MiB window
 zstd-22-w24	zstd	--ultra -22 -T1 --zstd=wlog=24 -c	-dc	in	max effort at 16 MiB window
 zstd-22-ldm24	zstd	--ultra -22 -T1 --long=24 -c	-dc	in	max effort + LDM at 16 MiB
 zstd-22-free	zstd	--ultra -22 -T1 -c	-dc	OVER	128 MiB window - reference only, breaks budget
-brotli-5	brotli	-q 5 -w 22 -c	-dc	in	
 brotli-9	brotli	-q 9 -w 22 -c	-dc	in	
 brotli-11-w22	brotli	-q 11 -w 22 -c	-dc	in	4 MiB window
 brotli-11-w24	brotli	-q 11 -w 24 -c	-dc	in	16 MiB window = budget ceiling
 xz-6	xz	-6 -T1 -c	-dc -T1	in	8 MiB dictionary
-xz-9e-d8m	xz	-T1 -c --lzma2=preset=9e,dict=8MiB	-dc -T1	in	max effort clamped to 8 MiB dict
 xz-9e-d16m	xz	-T1 -c --lzma2=preset=9e,dict=16MiB	-dc -T1	in	max effort at 16 MiB dict
 xz-9e	xz	-9e -T1 -c	-dc -T1	OVER	64 MiB dictionary - reference only, breaks budget
 gzip-6	gzip	-6 -c	-dc	in	32 KiB window, ubiquity baseline
-gzip-9	gzip	-9 -c	-dc	in	
 bzip2-9	bzip2	-9 -c	-dc	in	BWT reference
