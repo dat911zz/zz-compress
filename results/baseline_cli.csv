@@ -1,0 +1,5 @@
+file,file_bytes,label,codec,budget_class,comp_bytes,ratio,bits_per_byte,ctime_s,dtime_s,cspeed_mbs,dspeed_mbs,creps,dreps,cpeak_rss_kb,dpeak_rss_kb,dec_window_bytes,dec_total_mem_bytes,within_budget,roundtrip,compress_cmd,decompress_cmd
+enwik8,100000000,lz4-1,lz4,in,57285984,1.7456,4.5829,0.403354,0.175503,247.9,569.8,5,5,7964,8060,4194304,,yes,OK,"lz4 -1 -c","lz4 -dc"
+enwik8,100000000,lz4-12,lz4,in,41987997,2.3816,3.3590,8.554650,0.170356,11.7,587.0,3,5,7708,7516,4194304,,yes,OK,"lz4 -12 -c","lz4 -dc"
+enwik8,100000000,zstd-1,zstd,in,40678705,2.4583,3.2543,0.583988,0.190442,171.2,525.1,5,5,13716,4360,524288,,yes,OK,"zstd -1 -T1 -c","zstd -dc"
+enwik8,100000000,zstd-3,zstd,in,35487156,2.8179,2.8390,0.928185,0.242846,107.7,411.8,5,5,43176,6040,2097152,,yes,OK,"zstd -3 -T1 -c","zstd -dc"

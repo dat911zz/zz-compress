@@ -563,7 +563,33 @@ speed rises with ratio — but the crossover points do not. A 100 MiB sample of 
 real data run through `make fast` is a few minutes of work and answers the
 question directly.
 
-## 8. Next steps
+## 8. What was not done, and why
+
+**A hand-written rANS decoder.** The plan called for prototyping an interleaved
+rANS decoder if the existing codecs could not reach the throughput target. They
+can, comfortably: several configurations decode two to four times the target on
+every corpus, and the binding constraint turned out to be ratio at that speed,
+not speed itself. Writing a new entropy decoder would have addressed a problem
+this study did not find. The place where hand-written code *would* pay is the
+columnar filter's inverse (§8.1, item 2) — a bounded, well-understood task with a
+measured benefit.
+
+**GPU decoding.** No GPU is present on the benchmark host, so nothing about it
+could be measured. It is worth noting only that the constraint as stated is
+per-core CPU throughput, which a GPU does not address without changing where the
+data has to live.
+
+**Lossy comparisons.** Ruled out by the brief: fidelity is lossless, so
+perceptual codecs are not in scope even for the image-like members of the corpus.
+The byte-lane transpose result in §4.3 is the lossless equivalent of what a lossy
+image codec would exploit, and it is measured.
+
+**Anything beyond a 100 MiB sample per stream.** Ratio grows slowly with stream
+length for LZ codecs, so the absolute figures here are conservative for longer
+streams; the comparisons between configurations, which is what the report turns
+on, are unaffected.
+
+## 9. Next steps
 
 Ordered by expected value, highest first.
 

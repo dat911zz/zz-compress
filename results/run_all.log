@@ -338,3 +338,14 @@ wrote results/lzbench_mt_T1_b16384.csv (52 rows)
 == [block] silesia.tar (104857600 bytes)
 wrote results/lzbench_mt_T2_b16384.csv (52 rows)
 == [block] enwik8 (100000000 bytes)
+== [block] gharchive.ndjson (104857600 bytes)
+== [block] power.csv (104857600 bytes)
+== [block] silesia.tar (104857600 bytes)
+wrote results/lzbench_mt_T4_b16384.csv (52 rows)
+
+######## CLI harness: SHA-256 roundtrip, peak RSS, declared decoder window ######## 22:25:49
+== enwik8 (100000000 bytes)
+  enwik8           lz4-1          ratio  1.746  c   247.9 MB/s  d    569.8 MB/s  win 4194304    OK
+  enwik8           lz4-12         ratio  2.382  c    11.7 MB/s  d    587.0 MB/s  win 4194304    OK
+  enwik8           zstd-1         ratio  2.458  c   171.2 MB/s  d    525.1 MB/s  win 524288     OK
+  enwik8           zstd-3         ratio  2.818  c   107.7 MB/s  d    411.8 MB/s  win 2097152    OK
