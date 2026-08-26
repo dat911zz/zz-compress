@@ -62,7 +62,7 @@ for f in $FILES; do
   [[ -f "$CORPUS/$f" ]] || { echo "skip missing $f" >&2; continue; }
   echo "== [$TIER] $f ($(stat -c%s "$CORPUS/$f") bytes)" >&2
   # lzbench verifies the roundtrip itself and prints ERROR on any mismatch
-  $PIN "$LZB" -o4 $ITER $BLKARG -e"$SET" "$CORPUS/$f" 2>>"${OUT%.csv}.log" \
+  $PIN stdbuf -oL "$LZB" -o4 $ITER $BLKARG -e"$SET" "$CORPUS/$f" 2>>"${OUT%.csv}.log" \
     | awk -v first="$first" 'NR==1{ if(first) print; next } {print}' >> "$OUT"
   first=0
 done
