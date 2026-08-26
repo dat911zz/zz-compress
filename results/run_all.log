@@ -353,3 +353,5 @@ wrote results/lzbench_mt_T4_b16384.csv (52 rows)
   enwik8           zstd-15        ratio  3.385  c     1.9 MB/s  d    346.3 MB/s  win 4194304    OK
   enwik8           zstd-19        ratio  3.710  c     0.9 MB/s  d    264.5 MB/s  win 8388608    OK
   enwik8           zstd-19-w24    ratio  3.759  c     0.8 MB/s  d    251.4 MB/s  win 16777216   OK
+  enwik8           zstd-22-w24    ratio  3.806  c     0.7 MB/s  d    260.3 MB/s  win 16777216   OK
+  enwik8           zstd-22-ldm24  ratio  3.806  c     0.8 MB/s  d    258.4 MB/s  win 16777216   OK
