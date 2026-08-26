@@ -11,7 +11,12 @@
 # The dictionary is not free:
 #   * it is trained on a disjoint prefix, never on the bytes it is scored against;
 #   * its size is charged once against the whole measured stream in
-#     `amortised_ratio` = measured / (sum of block sizes + dictionary size);
+#     `amortised_ratio` = measured / (sum of block sizes + dictionary size).
+#     That figure depends on how much data happened to be measured, which is an
+#     arbitrary choice, so the row also carries `break_even_bytes`: how much
+#     stream must pass through before the dictionary has paid for itself,
+#         D / (1/r_without - 1/r_with),
+#     which is the number that actually decides whether to ship one;
 #   * the decoder must hold it resident, so it counts against the memory budget
 #     and is reported in `dict_bytes`.
 set -uo pipefail
@@ -29,8 +34,8 @@ mkdir -p "$WORK" "$(dirname "$OUT")"
 trap 'rm -rf "$WORK"' EXIT
 
 echo "file,block_kib,level,trainer,dict_target_kib,dict_bytes,measured_bytes,blocks,\
-comp_bytes,ratio_excl_dict,amortised_ratio,bits_per_byte,ctime_s,dtime_s,\
-cspeed_mbs,dspeed_mbs,speed_valid,roundtrip" > "$OUT"
+comp_bytes,ratio_excl_dict,amortised_ratio,break_even_bytes,bits_per_byte,\
+ctime_s,dtime_s,cspeed_mbs,dspeed_mbs,speed_valid,roundtrip" > "$OUT"
 
 # train <trainer> <target-kib> <out>  -> 0 on success
 train_dict() {
@@ -40,6 +45,8 @@ train_dict() {
   zstd "$flag" "$WORK/samples"/* --maxdict="$(( kib * 1024 ))" -o "$out" -q \
        2>"$WORK/train.log"
 }
+
+BASE_RATIO=""      # ratio with no dictionary for the current (block, level)
 
 # measure <file> <block_kib> <level> <trainer> <target_kib> <dict-path|"">
 measure() {
@@ -71,17 +78,25 @@ measure() {
   # there measure fork/exec, not the codec. Say so in the row instead of letting
   # a reader mistake it for a codec result.
   local svalid="yes"; (( bkib < 1024 )) && svalid="spawn-dominated"
-  printf '%s,%d,%d,%s,%d,%d,%d,%d,%d,%.4f,%.4f,%.4f,%s,%s,%s,%s,%s,%s\n' \
+
+  local ratio_here beq=""
+  ratio_here=$(awk -v a="$mn" -v b="$cn" 'BEGIN{printf "%.6f",a/b}')
+  if [[ -z "$dict" ]]; then
+    BASE_RATIO="$ratio_here"
+  elif [[ -n "$BASE_RATIO" ]]; then
+    beq=$(awk -v r0="$BASE_RATIO" -v r1="$ratio_here" -v d="$dbytes" \
+          'BEGIN{ g = 1/r0 - 1/r1; if (g <= 0) print "never"; else printf "%d", d/g }')
+  fi
+
+  printf '%s,%d,%d,%s,%d,%d,%d,%d,%d,%.4f,%.4f,%s,%.4f,%s,%s,%s,%s,%s,%s\n' \
     "$fname" "$bkib" "$level" "${trainer:-none}" "$tkib" "$dbytes" "$mn" \
     "$nblocks" "$cn" \
     "$(awk -v a="$mn" -v b="$cn" 'BEGIN{printf "%.4f",a/b}')" \
     "$(awk -v a="$mn" -v b="$cn" -v d="$dbytes" 'BEGIN{printf "%.4f",a/(b+d)}')" \
     "$(awk -v a="$mn" -v b="$cn" 'BEGIN{printf "%.4f",8*b/a}')" \
     "$ct" "$dt" "$(mbps "$mn" "$ct")" "$(mbps "$mn" "$dt")" "$svalid" "$rt" >> "$OUT"
-  printf '  %5sKiB L%-3s %-10s %7s B dict  ratio %6.3f  amortised %6.3f  %s\n' \
-    "$bkib" "$level" "${trainer:-none}" "$dbytes" \
-    "$(awk -v a="$mn" -v b="$cn" 'BEGIN{printf "%.3f",a/b}')" \
-    "$(awk -v a="$mn" -v b="$cn" -v d="$dbytes" 'BEGIN{printf "%.3f",a/(b+d)}')" "$rt"
+  printf '  %5sKiB L%-3s %-10s %7s B dict  ratio %6.3f  break-even %12s B  %s\n' \
+    "$bkib" "$level" "${trainer:-none}" "$dbytes" "$ratio_here" "${beq:--}" "$rt"
   rm -f "$WORK/blocks_$bkib"/*.zst "$WORK/blocks_$bkib"/*.out
 }
 

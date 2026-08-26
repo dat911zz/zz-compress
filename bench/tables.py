@@ -180,19 +180,20 @@ def t_dictionary(path=RES / "dictionary.csv"):
                 for r in sorted(sel, key=lambda x: (x["trainer"], int(x["dict_target_kib"]))):
                     if r["trainer"] == "none":
                         continue
-                    gain = (f"{100*(float(r['amortised_ratio'])/float(none['amortised_ratio'])-1):+.1f}%"
+                    gain = (f"{100*(float(r['ratio_excl_dict'])/float(none['ratio_excl_dict'])-1):+.1f}%"
                             if none else "—")
+                    be = r.get("break_even_bytes", "")
+                    be = (f"{int(be)/1e6:.2f} MB" if be.isdigit() else (be or "—"))
                     body.append([f"{bkib} KiB", f"-{level}",
                                  f"{r['trainer']} {r['dict_target_kib']}K",
                                  f"{int(r['dict_bytes']):,}".replace(",", " "),
-                                 f"{float(none['amortised_ratio']):.3f}" if none else "—",
-                                 f"{float(r['ratio_excl_dict']):.3f}",
-                                 f"**{float(r['amortised_ratio']):.3f}**", gain,
+                                 f"{float(none['ratio_excl_dict']):.3f}" if none else "—",
+                                 f"**{float(r['ratio_excl_dict']):.3f}**", gain, be,
                                  r["roundtrip"]])
         if body:
             out.append((fname, md(
                 ["block", "level", "dictionary", "dict bytes", "ratio without",
-                 "ratio excl. dict", "ratio amortised", "net gain", "round trip"],
+                 "ratio with", "gain", "break-even stream", "round trip"],
                 body, ["--:", "--:", "---", "--:", "--:", "--:", "--:", "--:", ":-:"])))
     return out
 
@@ -310,8 +311,11 @@ if __name__ == "__main__":
             parts.append(f"\n### {FILE_LABEL.get(fname, fname)}\n"); parts.append(table)
 
     parts.append("\n\n## Trained dictionaries, by block size\n")
-    parts.append("_source: `results/dictionary.csv`. Trained on a disjoint prefix; "
-                 "the dictionary is charged once against the whole measured stream._\n")
+    parts.append("_source: `results/dictionary.csv`. Trained on a disjoint prefix. "
+                 "`break-even stream` is how much data must pass through before the "
+                 "dictionary has paid for its own bytes — the figure that decides "
+                 "whether to ship one, since an amortised ratio depends on how much "
+                 "data happened to be measured._\n")
     dt = t_dictionary()
     if isinstance(dt, str):
         parts.append(dt)
