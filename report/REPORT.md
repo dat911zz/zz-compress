@@ -78,4 +78,118 @@ mismatch; the CLI harness compares SHA-256 of the decompressed output against th
 original. Any configuration that fails is excluded from the tables and listed as
 a failure, never silently dropped.
 
-<!-- SECTIONS 4-8 ARE FILLED FROM results/ ONCE THE PIPELINE COMPLETES -->
+## 4. What the measurements show
+
+### 4.1 A 1 GB/s floor is not a fixed tax — it depends on the data
+
+The single most consequential finding is that decode throughput is not a property
+of the codec. It is a property of the codec *and* the data, and it improves as
+the data compresses better.
+
+An LZ decoder pays roughly per literal byte it copies out of the stream, and very
+little per match — a match is a length, an offset and a `memcpy`. As the ratio
+rises, a larger share of the output arrives as cheap match copies, and the same
+decoder gets faster.
+
+Measured as a paired comparison rather than asserted: **every one of the 71
+configurations in the fast tier decodes faster on the GitHub event log than on
+enwik8, median 2.01×**, as the median ratio goes from 2.25 to 5.97
+(`results/paired_speed_stats.json`, figure `report/figs/paired_decode_speed_*.png`).
+
+The consequence for the brief is direct:
+
+* On dense text (enwik8), the 1 GB/s floor costs real ratio. The best
+  configuration within the memory budget at any speed reaches 3.398; the best at
+  ≥ 1 GB/s reaches 2.711 — **a 20% loss for insisting on the floor**.
+* On the repetitive event log, the floor costs **nothing at all**. `zstd -15` is
+  simultaneously the highest-ratio configuration in the tier *and* decodes at
+  1 446 MB/s. There is no trade-off to make.
+
+A single recommended configuration therefore cannot serve both, and §6 gives one
+per data shape rather than one overall.
+
+### 4.2 The 16 MiB budget binds zstd at level 19
+
+Resolved without compressing anything, via `zstd --show-default-cparams` against
+a 100 MiB stream size (`results/zstd_windows.csv`):
+
+| zstd level | window | within 16 MiB |
+|--:|--:|:-:|
+| 1 | 512 KiB | yes |
+| 2 | 1 MiB | yes |
+| 3–8 | 2 MiB | yes |
+| 9–16 | 4 MiB | yes |
+| 17–19 | 8 MiB | yes |
+| 20 | 32 MiB | **no** |
+| 21 | 64 MiB | **no** |
+| 22 | 128 MiB | **no** |
+
+So stock zstd is usable up to level 19 and no further. Maximum encoder effort
+inside the budget has to come from clamping the window explicitly — `zstd24` in
+lzbench, `--zstd=wlog=24` on the command line — which keeps levels 20–22
+available at a 16 MiB window. `xz -9` (64 MiB dictionary) is out for the same
+reason; `xz` with `--lzma2=preset=9e,dict=16MiB` is the in-budget equivalent.
+
+### 4.3 A pre-filter can beat a stronger codec on both axes at once
+
+This is the asymmetric lever the brief is looking for, and on structured numeric
+data it is decisive. On the 16-bit medical image (`silesia-x-ray`), measured in
+memory with the inverse filter timed on the buffer it actually receives:
+
+| pipeline | ratio | codec decode | inverse | end-to-end decode | ≥ 1 GB/s |
+|---|--:|--:|--:|--:|:-:|
+| raw + `lz4hc -9` | 1.202 | 1 691 | — | 1 691 | yes |
+| raw + `zstd -19` | 1.641 | 307 | — | 307 | no |
+| raw + `openzl_le_i16` | 1.682 | 254 | — | 254 | no |
+| **`shuffle 2` + `lz4hc -9`** | **1.804** | 4 811 | 1 905 | **1 365** | **yes** |
+| `shuffle 2` + `zstd -19` | 1.874 | 2 088 | 1 905 | 996 | no |
+| `delta 2`+`shuffle 2` + `zstd -19` | 2.112 | 1 373 | 676 | 453 | no |
+
+A byte-lane transpose ahead of `lz4hc -9` beats raw `zstd -19` on ratio *and* is
+four times faster to decode, and it beats OpenZL's typed 16-bit profile on both
+as well. It is the only configuration in that table that clears 1 GB/s while
+improving on every unfiltered ratio.
+
+Two cautions that the numbers themselves forced:
+
+* **The inverse filter must be measured in memory, and it must be written
+  properly.** A first pass measured the filters through pipes and put them at
+  110–180 MB/s, which would have condemned every one of them. A bare `cat` on
+  this machine peaks near 1.1 GB/s, so no pipe-timed transform can ever appear to
+  clear a 1 GB/s target. Measured in memory, and after tiling the transpose and
+  flattening the lag loops, the inverses run at 1 905 MB/s (`unshuffle 2`) and
+  1 455 MB/s (`undelta 4`).
+* **Composition is not free.** `delta`+`shuffle` gives the best ratio of all
+  (2.112) but the decoder pays for both inverses in series, and the pair lands at
+  453 MB/s. Where the target is 1 GB/s, the single transpose is the right choice;
+  where the target relaxes, the composition is.
+
+### 4.4 A dictionary is what makes small blocks affordable
+
+Independent blocks are what parallel decode and a bounded decoder footprint
+require, and every block after the first starts with an empty history. That cost
+is large, and a trained dictionary recovers most of it.
+
+On the GitHub event log at zstd level 3 (`results/dictionary.csv`):
+
+| block | dictionary | ratio | vs. no dictionary | break-even stream |
+|--:|---|--:|--:|--:|
+| 1 MiB | none | 8.502 | — | — |
+| 1 MiB | cover 110 K | 9.008 | +6.0% | 17.0 MB |
+| 64 KiB | none | 5.971 | — | — |
+| 64 KiB | fastcover 16 K | 7.217 | +20.9% | 0.57 MB |
+| **64 KiB** | **cover 110 K** | **7.914** | **+32.5%** | **2.74 MB** |
+
+Going from 1 MiB to 64 KiB blocks costs 30% of the ratio. A 110 KiB dictionary
+gives back two thirds of that, and pays for its own bytes after 2.7 MB of stream.
+`cover` beats `fastcover` at equal size, so the slower trainer earns its keep.
+
+The break-even figure is the one to decide on. An "amortised ratio" depends on
+how much data happened to be measured, which is arbitrary; break-even —
+`dict_bytes / (1/r_without − 1/r_with)` — is the volume after which shipping the
+dictionary was the right call, and it does not move with the sample size.
+
+Note also that the dictionary is resident in the decoder and counts against the
+16 MiB budget. At 16 KiB it is negligible against the budget and already captures
+most of the gain.
+
