@@ -243,3 +243,4 @@ wrote /home/user/zz-compress/results/dictionary.csv (96 rows)
   power.csv            csvsplit9;     zstd-9         ratio 12.987  d_raw   503.6  d_e2e   176.2 MB/s  OK
   power.csv            -              zstd-19-w24    ratio  9.703  d_raw   360.2  d_e2e   360.2 MB/s  OK
   power.csv            csvsplit9;     zstd-19-w24    ratio 17.119  d_raw   460.6  d_e2e   173.6 MB/s  OK
+  power.csv            -              zstd-22-w24    ratio  9.717  d_raw   330.7  d_e2e   330.7 MB/s  OK

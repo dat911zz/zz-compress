@@ -1,7 +1,11 @@
 # Shared measurement helpers. Sourced by bench/*.sh.
 # All work happens on tmpfs so that nothing in the numbers is disk I/O.
 
-WORK="${WORK:-/dev/shm/zzbench}"
+# Per-process by default. Several scripts source this and install
+# `trap rm -rf "$WORK" EXIT`; with a shared directory, two of them running at once
+# would delete each other's working files, and the first to exit would take the
+# other's data with it.
+WORK="${WORK:-/dev/shm/zzbench.$$}"
 PIN="${PIN:-}"          # e.g. "taskset -c 0"
 NOW() { date +%s%N; }
 

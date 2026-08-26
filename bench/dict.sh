@@ -93,6 +93,7 @@ measure() {
     "$nblocks" "$cn" \
     "$(awk -v a="$mn" -v b="$cn" 'BEGIN{printf "%.4f",a/b}')" \
     "$(awk -v a="$mn" -v b="$cn" -v d="$dbytes" 'BEGIN{printf "%.4f",a/(b+d)}')" \
+    "${beq:-}" \
     "$(awk -v a="$mn" -v b="$cn" 'BEGIN{printf "%.4f",8*b/a}')" \
     "$ct" "$dt" "$(mbps "$mn" "$ct")" "$(mbps "$mn" "$dt")" "$svalid" "$rt" >> "$OUT"
   printf '  %5sKiB L%-3s %-10s %7s B dict  ratio %6.3f  break-even %12s B  %s\n' \

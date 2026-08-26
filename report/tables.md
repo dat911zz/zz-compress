@@ -196,14 +196,104 @@ _No configuration exceeding the budget has been measured yet, so there is nothin
 
 _source: `results/prefilter_fast.csv`. End-to-end decode is the codec and the inverse filter back to back — the figure the throughput target applies to._
 
-_(results/prefilter_fast.csv not present)_
 
 
 ## Trained dictionaries, by block size
 
 _source: `results/dictionary.csv`. Trained on a disjoint prefix. `break-even stream` is how much data must pass through before the dictionary has paid for its own bytes — the figure that decides whether to ship one, since an amortised ratio depends on how much data happened to be measured._
 
-_(results/dictionary.csv not present)_
+
+### enwik8 (Wikipedia XML)
+
+| block | level | dictionary | dict bytes | ratio without | ratio with | gain | break-even stream | round trip |
+|--:|--:|---|--:|--:|--:|--:|--:|:-:|
+| 16384 KiB | -3 | cover 110K | 112 640 | 2.819 | **2.785** | -1.2% | never | OK |
+| 16384 KiB | -3 | fastcover 16K | 16 384 | 2.819 | **2.784** | -1.2% | never | OK |
+| 16384 KiB | -3 | fastcover 110K | 112 640 | 2.819 | **2.785** | -1.2% | never | OK |
+| 16384 KiB | -19 | cover 110K | 112 640 | 3.631 | **3.210** | -11.6% | never | OK |
+| 16384 KiB | -19 | fastcover 16K | 16 384 | 3.631 | **3.050** | -16.0% | never | OK |
+| 16384 KiB | -19 | fastcover 110K | 112 640 | 3.631 | **3.210** | -11.6% | never | OK |
+| 1024 KiB | -3 | cover 110K | 112 640 | 2.776 | **2.752** | -0.9% | never | OK |
+| 1024 KiB | -3 | fastcover 16K | 16 384 | 2.776 | **2.737** | -1.4% | never | OK |
+| 1024 KiB | -3 | fastcover 110K | 112 640 | 2.776 | **2.751** | -0.9% | never | OK |
+| 1024 KiB | -19 | cover 110K | 112 640 | 3.236 | **3.189** | -1.4% | never | OK |
+| 1024 KiB | -19 | fastcover 16K | 16 384 | 3.236 | **3.025** | -6.5% | never | OK |
+| 1024 KiB | -19 | fastcover 110K | 112 640 | 3.236 | **3.189** | -1.4% | never | OK |
+| 64 KiB | -3 | cover 110K | 112 640 | 2.527 | **2.752** | +8.9% | 3.50 MB | OK |
+| 64 KiB | -3 | fastcover 16K | 16 384 | 2.527 | **2.640** | +4.5% | 0.97 MB | OK |
+| 64 KiB | -3 | fastcover 110K | 112 640 | 2.527 | **2.742** | +8.5% | 3.63 MB | OK |
+| 64 KiB | -19 | cover 110K | 112 640 | 2.765 | **3.171** | +14.7% | 2.43 MB | OK |
+| 64 KiB | -19 | fastcover 16K | 16 384 | 2.765 | **2.921** | +5.6% | 0.85 MB | OK |
+| 64 KiB | -19 | fastcover 110K | 112 640 | 2.765 | **3.162** | +14.4% | 2.48 MB | OK |
+
+### gharchive.ndjson (GitHub event log)
+
+| block | level | dictionary | dict bytes | ratio without | ratio with | gain | break-even stream | round trip |
+|--:|--:|---|--:|--:|--:|--:|--:|:-:|
+| 16384 KiB | -3 | cover 110K | 112 640 | 10.412 | **10.449** | +0.4% | 335.74 MB | OK |
+| 16384 KiB | -3 | fastcover 16K | 16 384 | 10.412 | **10.403** | -0.1% | never | OK |
+| 16384 KiB | -3 | fastcover 110K | 112 640 | 10.412 | **10.429** | +0.2% | 745.79 MB | OK |
+| 16384 KiB | -19 | cover 110K | 112 640 | 14.645 | **13.615** | -7.0% | never | OK |
+| 16384 KiB | -19 | fastcover 16K | 16 384 | 14.645 | **12.716** | -13.2% | never | OK |
+| 16384 KiB | -19 | fastcover 110K | 112 640 | 14.645 | **13.572** | -7.3% | never | OK |
+| 1024 KiB | -3 | cover 110K | 112 640 | 9.150 | **9.787** | +7.0% | 15.83 MB | OK |
+| 1024 KiB | -3 | fastcover 16K | 16 384 | 9.150 | **9.373** | +2.4% | 6.28 MB | OK |
+| 1024 KiB | -3 | fastcover 110K | 112 640 | 9.150 | **9.629** | +5.2% | 20.71 MB | OK |
+| 1024 KiB | -19 | cover 110K | 112 640 | 10.867 | **11.587** | +6.6% | 19.71 MB | OK |
+| 1024 KiB | -19 | fastcover 16K | 16 384 | 10.867 | **10.613** | -2.3% | never | OK |
+| 1024 KiB | -19 | fastcover 110K | 112 640 | 10.867 | **11.400** | +4.9% | 26.22 MB | OK |
+| 64 KiB | -3 | cover 110K | 112 640 | 6.158 | **8.355** | +35.7% | 2.64 MB | OK |
+| 64 KiB | -3 | fastcover 16K | 16 384 | 6.158 | **7.589** | +23.2% | 0.54 MB | OK |
+| 64 KiB | -3 | fastcover 110K | 112 640 | 6.158 | **8.122** | +31.9% | 2.87 MB | OK |
+| 64 KiB | -19 | cover 110K | 112 640 | 6.793 | **9.877** | +45.4% | 2.45 MB | OK |
+| 64 KiB | -19 | fastcover 16K | 16 384 | 6.793 | **8.524** | +25.5% | 0.55 MB | OK |
+| 64 KiB | -19 | fastcover 110K | 112 640 | 6.793 | **9.604** | +41.4% | 2.61 MB | OK |
+
+### power.csv (numeric time-series)
+
+| block | level | dictionary | dict bytes | ratio without | ratio with | gain | break-even stream | round trip |
+|--:|--:|---|--:|--:|--:|--:|--:|:-:|
+| 16384 KiB | -3 | cover 110K | 112 640 | 5.849 | **5.837** | -0.2% | never | OK |
+| 16384 KiB | -3 | fastcover 16K | 16 384 | 5.849 | **5.839** | -0.2% | never | OK |
+| 16384 KiB | -3 | fastcover 110K | 112 640 | 5.849 | **5.837** | -0.2% | never | OK |
+| 16384 KiB | -19 | cover 110K | 112 640 | 9.577 | **9.562** | -0.2% | never | OK |
+| 16384 KiB | -19 | fastcover 16K | 16 384 | 9.577 | **9.418** | -1.7% | never | OK |
+| 16384 KiB | -19 | fastcover 110K | 112 640 | 9.577 | **9.561** | -0.2% | never | OK |
+| 1024 KiB | -3 | cover 110K | 112 640 | 5.904 | **5.819** | -1.4% | never | OK |
+| 1024 KiB | -3 | fastcover 16K | 16 384 | 5.904 | **5.850** | -0.9% | never | OK |
+| 1024 KiB | -3 | fastcover 110K | 112 640 | 5.904 | **5.827** | -1.3% | never | OK |
+| 1024 KiB | -19 | cover 110K | 112 640 | 9.415 | **9.681** | +2.8% | 38.68 MB | OK |
+| 1024 KiB | -19 | fastcover 16K | 16 384 | 9.415 | **9.556** | +1.5% | 10.48 MB | OK |
+| 1024 KiB | -19 | fastcover 110K | 112 640 | 9.415 | **9.688** | +2.9% | 37.62 MB | OK |
+| 64 KiB | -3 | cover 110K | 112 640 | 6.184 | **5.918** | -4.3% | never | OK |
+| 64 KiB | -3 | fastcover 16K | 16 384 | 6.184 | **6.013** | -2.8% | never | OK |
+| 64 KiB | -3 | fastcover 110K | 112 640 | 6.184 | **5.887** | -4.8% | never | OK |
+| 64 KiB | -19 | cover 110K | 112 640 | 9.175 | **9.351** | +1.9% | 54.82 MB | OK |
+| 64 KiB | -19 | fastcover 16K | 16 384 | 9.175 | **9.484** | +3.4% | 4.60 MB | OK |
+| 64 KiB | -19 | fastcover 110K | 112 640 | 9.175 | **9.408** | +2.5% | 41.76 MB | OK |
+
+### silesia.tar (mixed corpus)
+
+| block | level | dictionary | dict bytes | ratio without | ratio with | gain | break-even stream | round trip |
+|--:|--:|---|--:|--:|--:|--:|--:|:-:|
+| 16384 KiB | -3 | cover 110K | 112 640 | 4.410 | **4.384** | -0.6% | never | OK |
+| 16384 KiB | -3 | fastcover 16K | 16 384 | 4.410 | **4.383** | -0.6% | never | OK |
+| 16384 KiB | -3 | fastcover 110K | 112 640 | 4.410 | **4.384** | -0.6% | never | OK |
+| 16384 KiB | -19 | cover 110K | 112 640 | 5.689 | **5.332** | -6.3% | never | OK |
+| 16384 KiB | -19 | fastcover 16K | 16 384 | 5.689 | **5.177** | -9.0% | never | OK |
+| 16384 KiB | -19 | fastcover 110K | 112 640 | 5.689 | **5.332** | -6.3% | never | OK |
+| 1024 KiB | -3 | cover 110K | 112 640 | 4.348 | **4.323** | -0.6% | never | OK |
+| 1024 KiB | -3 | fastcover 16K | 16 384 | 4.348 | **4.313** | -0.8% | never | OK |
+| 1024 KiB | -3 | fastcover 110K | 112 640 | 4.348 | **4.324** | -0.6% | never | OK |
+| 1024 KiB | -19 | cover 110K | 112 640 | 5.255 | **5.243** | -0.2% | never | OK |
+| 1024 KiB | -19 | fastcover 16K | 16 384 | 5.255 | **5.121** | -2.6% | never | OK |
+| 1024 KiB | -19 | fastcover 110K | 112 640 | 5.255 | **5.244** | -0.2% | never | OK |
+| 64 KiB | -3 | cover 110K | 112 640 | 4.057 | **4.133** | +1.9% | 24.79 MB | OK |
+| 64 KiB | -3 | fastcover 16K | 16 384 | 4.057 | **4.081** | +0.6% | 11.40 MB | OK |
+| 64 KiB | -3 | fastcover 110K | 112 640 | 4.057 | **4.139** | +2.0% | 22.96 MB | OK |
+| 64 KiB | -19 | cover 110K | 112 640 | 4.665 | **4.823** | +3.4% | 16.05 MB | OK |
+| 64 KiB | -19 | fastcover 16K | 16 384 | 4.665 | **4.742** | +1.7% | 4.69 MB | OK |
+| 64 KiB | -19 | fastcover 110K | 112 640 | 4.665 | **4.830** | +3.5% | 15.37 MB | OK |
 
 
 ## Distance to the empirical ceiling
