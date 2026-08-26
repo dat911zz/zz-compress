@@ -19,7 +19,7 @@ MEMBERS="silesia-dickens silesia-mozilla silesia-nci silesia-osdb silesia-sao si
 stage() { echo; echo "######## $* ######## $(date -u +%H:%M:%S)"; }
 
 stage "fast tier at 16 MiB independent blocks -- the budget-clean dataset"
-TIER=fast BLOCK=16384 OUT=results/lzbench_fast_b16384.csv FILES="$AGG" bash bench/bench_lzbench.sh
+TIER=fastblock BLOCK=16384 OUT=results/lzbench_fastblock_b16384.csv FILES="$AGG" bash bench/bench_lzbench.sh
 
 stage "effort tier: expensive encoders, quick decoders (whole stream)"
 TIER=effort FILES="$AGG" bash bench/bench_lzbench.sh

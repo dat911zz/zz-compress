@@ -37,10 +37,22 @@ CEILING="memcpy/xz,6,9/lzma,9/csc,1,5/lzham24,0,4/bzip2,9/bzip3,1,4\
 
 ZPAQ="memcpy/zpaq,1,3,5"
 
+# The block-mode run exists to put every codec on a footing where its decoder
+# window is bounded by construction, so codecs whose window could not be
+# established from source can legitimately enter the frontier. It does not need
+# the full breadth of the whole-stream tier, which already showed which families
+# are nowhere near the frontier on any corpus -- so this is the plausible
+# frontier set plus a few controls, and it costs a third of the time.
+FASTBLOCK="memcpy/lz4/lz4fast,3,9/lz4hc,1,4,9,12/lzo1x,1/snappy\
+/lzsse4,16/lzsse8,1,16/lzfse/density,2/misa77,-1,1,2,3,4/lzav,1,2/aceapex,1,2\
+/lizard,10,12,15,19,20,22,30,32,40,42/zstd_fast,-3,-1/zstd,1,2,3,5,7,9,12,15,19\
+/zxc,1,3,5,7/libdeflate,1,6,12/zlib-ng,6"
+
 BLOCKSWEEP="memcpy/lz4/lz4hc,9/lizard,12/lizard,22/zstd,1,3,9,15,19/brotli22,9,11/libdeflate,6"
 
 case "$TIER" in
   fast)    SET="$FAST";    ITER="-t0,3 -i1,5 -p3" ;;
+  fastblock) SET="$FASTBLOCK"; ITER="-t0,2 -i1,5 -p3" ;;
   effort)  SET="$EFFORT";  ITER="-t0,2 -i1,5 -p3" ;;
   ceiling) SET="$CEILING"; ITER="-t0,2 -i1,3 -p3" ;;
   zpaq)    SET="$ZPAQ";    ITER="-t0,0 -i1,1 -p1" ;;
