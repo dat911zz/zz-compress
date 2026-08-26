@@ -62,6 +62,7 @@ figures: collect
 
 tables: collect
 	python3 bench/tables.py
+	python3 bench/recommend.py
 
 verify: collect tables
 	python3 bench/verify.py
