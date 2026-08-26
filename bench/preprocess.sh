@@ -1,6 +1,19 @@
 #!/usr/bin/env bash
 # Phase 3: does a domain pre-filter still pay once the decoder has to undo it?
 #
+# NOTE ON WHAT THIS MEASURES, AND WHAT IT DOES NOT.
+#
+# Everything here runs as a shell pipeline, so every stage pays two syscall-driven
+# copies. A bare `cat` peaks near 1.1 GB/s on this machine, which puts a hard cap
+# on any figure below well under the throughput target -- and the same filter and
+# codec measured in memory by bench/prefilter_fast.sh come out several times
+# faster.
+#
+# That does not make these numbers wrong; it makes them a different question. They
+# are what a naive shell implementation actually delivers, and the gap between the
+# two is worth knowing before someone builds the pipeline that way. For the
+# question of what a codec and filter *can* do, read prefilter_fast.csv instead.
+#
 # The headline column is `e2e_dspeed_mbs` = original_bytes / (decompress + inverse).
 # A filter that lifts the ratio but drags the end-to-end decode below the target
 # has not helped; only this combined figure can show that, so it is the one the

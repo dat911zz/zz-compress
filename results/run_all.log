@@ -164,3 +164,82 @@ wrote /home/user/zz-compress/results/prefilter_fast.csv (88 rows)
   16384KiB L3   fastcover   112640 B dict  ratio 10.429  break-even    746523754 B  OK
   16384KiB L3   cover       112640 B dict  ratio 10.449  break-even    336037084 B  OK
   16384KiB L19  none             0 B dict  ratio 14.645  break-even            - B  OK
+  16384KiB L19  fastcover    16384 B dict  ratio 12.716  break-even        never B  OK
+  16384KiB L19  fastcover   112640 B dict  ratio 13.572  break-even        never B  OK
+  16384KiB L19  cover       112640 B dict  ratio 13.615  break-even        never B  OK
+   1024KiB L3   none             0 B dict  ratio  9.150  break-even            - B  OK
+   1024KiB L3   fastcover    16384 B dict  ratio  9.373  break-even      6285137 B  OK
+   1024KiB L3   fastcover   112640 B dict  ratio  9.629  break-even     20704950 B  OK
+   1024KiB L3   cover       112640 B dict  ratio  9.787  break-even     15835366 B  OK
+   1024KiB L19  none             0 B dict  ratio 10.867  break-even            - B  OK
+   1024KiB L19  fastcover    16384 B dict  ratio 10.613  break-even        never B  OK
+   1024KiB L19  fastcover   112640 B dict  ratio 11.400  break-even     26215935 B  OK
+   1024KiB L19  cover       112640 B dict  ratio 11.587  break-even     19712732 B  OK
+     64KiB L3   none             0 B dict  ratio  6.158  break-even            - B  OK
+     64KiB L3   fastcover    16384 B dict  ratio  7.589  break-even       534997 B  OK
+     64KiB L3   fastcover   112640 B dict  ratio  8.122  break-even      2868604 B  OK
+     64KiB L3   cover       112640 B dict  ratio  8.355  break-even      2637660 B  OK
+     64KiB L19  none             0 B dict  ratio  6.793  break-even            - B  OK
+     64KiB L19  fastcover    16384 B dict  ratio  8.524  break-even       548314 B  OK
+     64KiB L19  fastcover   112640 B dict  ratio  9.604  break-even      2614949 B  OK
+     64KiB L19  cover       112640 B dict  ratio  9.877  break-even      2451300 B  OK
+== power.csv  measured 78643200 bytes, trained on 1600 x 16 KiB samples
+  16384KiB L3   none             0 B dict  ratio  5.849  break-even            - B  OK
+  16384KiB L3   fastcover    16384 B dict  ratio  5.839  break-even        never B  OK
+  16384KiB L3   fastcover   112640 B dict  ratio  5.837  break-even        never B  OK
+  16384KiB L3   cover       112640 B dict  ratio  5.837  break-even        never B  OK
+  16384KiB L19  none             0 B dict  ratio  9.577  break-even            - B  OK
+  16384KiB L19  fastcover    16384 B dict  ratio  9.418  break-even        never B  OK
+  16384KiB L19  fastcover   112640 B dict  ratio  9.561  break-even        never B  OK
+  16384KiB L19  cover       112640 B dict  ratio  9.562  break-even        never B  OK
+   1024KiB L3   none             0 B dict  ratio  5.905  break-even            - B  OK
+   1024KiB L3   fastcover    16384 B dict  ratio  5.850  break-even        never B  OK
+   1024KiB L3   fastcover   112640 B dict  ratio  5.826  break-even        never B  OK
+   1024KiB L3   cover       112640 B dict  ratio  5.819  break-even        never B  OK
+   1024KiB L19  none             0 B dict  ratio  9.415  break-even            - B  OK
+   1024KiB L19  fastcover    16384 B dict  ratio  9.556  break-even     10471399 B  OK
+   1024KiB L19  fastcover   112640 B dict  ratio  9.688  break-even     37622229 B  OK
+   1024KiB L19  cover       112640 B dict  ratio  9.681  break-even     38680695 B  OK
+     64KiB L3   none             0 B dict  ratio  6.184  break-even            - B  OK
+     64KiB L3   fastcover    16384 B dict  ratio  6.013  break-even        never B  OK
+     64KiB L3   fastcover   112640 B dict  ratio  5.887  break-even        never B  OK
+     64KiB L3   cover       112640 B dict  ratio  5.918  break-even        never B  OK
+     64KiB L19  none             0 B dict  ratio  9.175  break-even            - B  OK
+     64KiB L19  fastcover    16384 B dict  ratio  9.484  break-even      4604167 B  OK
+     64KiB L19  fastcover   112640 B dict  ratio  9.408  break-even     41750940 B  OK
+     64KiB L19  cover       112640 B dict  ratio  9.351  break-even     54818075 B  OK
+== silesia.tar  measured 78643200 bytes, trained on 1600 x 16 KiB samples
+  16384KiB L3   none             0 B dict  ratio  4.410  break-even            - B  OK
+  16384KiB L3   fastcover    16384 B dict  ratio  4.383  break-even        never B  OK
+  16384KiB L3   fastcover   112640 B dict  ratio  4.384  break-even        never B  OK
+  16384KiB L3   cover       112640 B dict  ratio  4.384  break-even        never B  OK
+  16384KiB L19  none             0 B dict  ratio  5.689  break-even            - B  OK
+  16384KiB L19  fastcover    16384 B dict  ratio  5.177  break-even        never B  OK
+  16384KiB L19  fastcover   112640 B dict  ratio  5.332  break-even        never B  OK
+  16384KiB L19  cover       112640 B dict  ratio  5.332  break-even        never B  OK
+   1024KiB L3   none             0 B dict  ratio  4.348  break-even            - B  OK
+   1024KiB L3   fastcover    16384 B dict  ratio  4.313  break-even        never B  OK
+   1024KiB L3   fastcover   112640 B dict  ratio  4.324  break-even        never B  OK
+   1024KiB L3   cover       112640 B dict  ratio  4.323  break-even        never B  OK
+   1024KiB L19  none             0 B dict  ratio  5.255  break-even            - B  OK
+   1024KiB L19  fastcover    16384 B dict  ratio  5.121  break-even        never B  OK
+   1024KiB L19  fastcover   112640 B dict  ratio  5.244  break-even        never B  OK
+   1024KiB L19  cover       112640 B dict  ratio  5.243  break-even        never B  OK
+     64KiB L3   none             0 B dict  ratio  4.057  break-even            - B  OK
+     64KiB L3   fastcover    16384 B dict  ratio  4.081  break-even     11396697 B  OK
+     64KiB L3   fastcover   112640 B dict  ratio  4.139  break-even     22962551 B  OK
+     64KiB L3   cover       112640 B dict  ratio  4.133  break-even     24801568 B  OK
+     64KiB L19  none             0 B dict  ratio  4.665  break-even            - B  OK
+     64KiB L19  fastcover    16384 B dict  ratio  4.742  break-even      4689526 B  OK
+     64KiB L19  fastcover   112640 B dict  ratio  4.830  break-even     15377980 B  OK
+     64KiB L19  cover       112640 B dict  ratio  4.823  break-even     16052422 B  OK
+wrote /home/user/zz-compress/results/dictionary.csv (96 rows)
+
+######## Phase 3: domain pre-filters against the CLI codecs ######## 20:09:26
+== numeric CSV: column-major rewrite (power.csv, 9 ';'-separated fields)
+  power.csv            -              zstd-1         ratio  6.573  d_raw   396.9  d_e2e   396.9 MB/s  OK
+  power.csv            csvsplit9;     zstd-1         ratio 10.806  d_raw   436.8  d_e2e   170.8 MB/s  OK
+  power.csv            -              zstd-9         ratio  7.643  d_raw   396.6  d_e2e   396.6 MB/s  OK
+  power.csv            csvsplit9;     zstd-9         ratio 12.987  d_raw   503.6  d_e2e   176.2 MB/s  OK
+  power.csv            -              zstd-19-w24    ratio  9.703  d_raw   360.2  d_e2e   360.2 MB/s  OK
+  power.csv            csvsplit9;     zstd-19-w24    ratio 17.119  d_raw   460.6  d_e2e   173.6 MB/s  OK

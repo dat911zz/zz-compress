@@ -14,6 +14,10 @@
 # runs on the 10 MiB samples: the context-mixing and BWT references decode far
 # below the target anyway, so measuring them at full scale would buy hours of
 # wall clock and change no conclusion. Sample size is recorded in every row.
+# NOTE: editing this file while it is running changes nothing. bash holds an open
+# descriptor on the inode it started from, so a replace-and-rename leaves the
+# running instance on the old content -- which is what makes such an edit safe,
+# and equally what makes it ineffective. To change a run in flight, stop it.
 set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
