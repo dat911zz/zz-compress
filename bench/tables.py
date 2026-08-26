@@ -48,7 +48,7 @@ def md(headers, body, align=None):
     return "\n".join(out)
 
 
-def t_speed_tiers(all_rows, tiers=(1000, 700, 400, 200, 100, 0)):
+def t_speed_tiers(all_rows, tiers=(2000, 1500, 1000, 700, 400, 200, 0)):
     """Best in-budget ratio available at or above each decode-speed floor."""
     out = []
     by_file = collections.defaultdict(list)
@@ -127,6 +127,159 @@ def t_entropy(path=RES / "entropy.csv"):
               ["---", "--:", "--:", "--:", "--:"])
 
 
+
+
+def t_prefilter(path=RES / "prefilter_fast.csv"):
+    """Pre-filters paired with fast codecs, ranked on end-to-end decode."""
+    if not path.exists():
+        return "_(results/prefilter_fast.csv not present)_"
+    by = collections.defaultdict(list)
+    for r in csv.DictReader(open(path, newline="")):
+        by[r["file"]].append(r)
+    out = []
+    for fname, rs in by.items():
+        base = {r["codec"]: r for r in rs if r["filter"] == "none"}
+        body = []
+        for r in sorted(rs, key=lambda x: -float(x["ratio_vs_original"])):
+            if r["filter"] == "none":
+                continue
+            b = base.get(r["codec"])
+            gain = (f"{100*(float(r['ratio_vs_original'])/float(b['ratio_vs_original'])-1):+.0f}%"
+                    if b else "—")
+            body.append([f"`{r['filter']}`", f"`{r['codec']}`",
+                         f"{float(r['ratio_vs_original']):.3f}",
+                         f"{float(b['ratio_vs_original']):.3f}" if b else "—", gain,
+                         f"{float(r['codec_dspeed_mbs']):,.0f}".replace(",", " "),
+                         f"{float(r['inv_speed_mbs']):,.0f}".replace(",", " ") if r["inv_speed_mbs"] else "—",
+                         f"**{float(r['e2e_dspeed_mbs']):,.0f}**".replace(",", " "),
+                         "yes" if r["meets_1gbs"] == "yes" else "no"])
+        if body:
+            out.append((fname, md(
+                ["filter", "codec", "ratio", "ratio unfiltered", "gain",
+                 "codec decode", "inverse", "end-to-end decode", "≥ 1 GB/s"],
+                body, ["---", "---", "--:", "--:", "--:", "--:", "--:", "--:", ":-:"])))
+    return out
+
+
+def t_dictionary(path=RES / "dictionary.csv"):
+    """Where a trained dictionary starts to earn its keep, by block size."""
+    if not path.exists():
+        return "_(results/dictionary.csv not present)_"
+    rows = list(csv.DictReader(open(path, newline="")))
+    out = []
+    for fname in sorted({r["file"] for r in rows}):
+        body = []
+        for bkib in sorted({int(r["block_kib"]) for r in rows if r["file"] == fname},
+                           reverse=True):
+            for level in sorted({int(r["level"]) for r in rows if r["file"] == fname}):
+                sel = [r for r in rows if r["file"] == fname
+                       and int(r["block_kib"]) == bkib and int(r["level"]) == level]
+                if not sel:
+                    continue
+                none = next((r for r in sel if r["trainer"] == "none"), None)
+                for r in sorted(sel, key=lambda x: (x["trainer"], int(x["dict_target_kib"]))):
+                    if r["trainer"] == "none":
+                        continue
+                    gain = (f"{100*(float(r['amortised_ratio'])/float(none['amortised_ratio'])-1):+.1f}%"
+                            if none else "—")
+                    body.append([f"{bkib} KiB", f"-{level}",
+                                 f"{r['trainer']} {r['dict_target_kib']}K",
+                                 f"{int(r['dict_bytes']):,}".replace(",", " "),
+                                 f"{float(none['amortised_ratio']):.3f}" if none else "—",
+                                 f"{float(r['ratio_excl_dict']):.3f}",
+                                 f"**{float(r['amortised_ratio']):.3f}**", gain,
+                                 r["roundtrip"]])
+        if body:
+            out.append((fname, md(
+                ["block", "level", "dictionary", "dict bytes", "ratio without",
+                 "ratio excl. dict", "ratio amortised", "net gain", "round trip"],
+                body, ["--:", "--:", "---", "--:", "--:", "--:", "--:", "--:", ":-:"])))
+    return out
+
+
+def t_ceiling(all_rows, ceiling_files=("enwik8.10m", "gharchive.10m",
+                                       "power.10m", "silesia.10m")):
+    """How much ratio the speed and memory budgets leave on the table."""
+    body = []
+    for fname in ceiling_files:
+        rs = [r for r in all_rows if r["file"] == fname]
+        if not rs:
+            continue
+        best = max(rs, key=lambda r: r["_ratio"])
+        stem = fname.split(".")[0]
+        fast = [r for r in all_rows
+                if r["file"].startswith(stem) and r["within_budget"] == "yes"
+                and r["_d"] >= 1000]
+        anyspeed = [r for r in all_rows
+                    if r["file"].startswith(stem) and r["within_budget"] == "yes"]
+        f1 = max(fast, key=lambda r: r["_ratio"]) if fast else None
+        fa = max(anyspeed, key=lambda r: r["_ratio"]) if anyspeed else None
+        body.append([
+            stem,
+            f"`{best['config']}`", f"{best['_ratio']:.3f}", f"{best['_d']:,.0f}".replace(",", " "),
+            f"{fa['_ratio']:.3f}" if fa else "—",
+            f"{fa['_ratio']/best['_ratio']*100:.0f}%" if fa else "—",
+            f"{f1['_ratio']:.3f}" if f1 else "—",
+            f"{f1['_ratio']/best['_ratio']*100:.0f}%" if f1 else "—",
+        ])
+    return md(["corpus", "strongest coder measured", "its ratio", "its decode MB/s",
+               "best within 16 MiB", "% of ceiling", "best at ≥ 1 GB/s", "% of ceiling"],
+              body, ["---", "---", "--:", "--:", "--:", "--:", "--:", "--:"])
+
+
+def t_threads(pattern="lzbench_mt_T*.csv"):
+    """Aggregate throughput when independent blocks are decoded in parallel."""
+    files = sorted(RES.glob(pattern))
+    if not files:
+        return "_(no results/lzbench_mt_T*.csv present)_"
+    data = collections.defaultdict(dict)
+    for p in files:
+        T = int(re.search(r"_T(\d+)", p.stem).group(1))
+        for r in csv.DictReader(open(p, newline="")):
+            if not r.get("Compressor name") or r["Compressor name"] == "memcpy":
+                continue
+            f = pathlib.Path(r["Filename"]).name
+            data[(f, r["Compressor name"])][T] = float(r["Decompression speed"])
+    Ts = sorted({T for v in data.values() for T in v})
+    body = []
+    for (f, codec), v in sorted(data.items()):
+        if len(v) < len(Ts):
+            continue
+        row = [f, f"`{codec}`"] + [f"{v[T]:,.0f}".replace(",", " ") for T in Ts]
+        row.append(f"{v[Ts[-1]]/v[Ts[0]]:.2f}x")
+        body.append(row)
+    return md(["file", "codec"] + [f"{T} thread{'s' if T > 1 else ''} MB/s" for T in Ts]
+              + [f"scaling {Ts[0]}→{Ts[-1]}"],
+              body, ["---", "---"] + ["--:"] * (len(Ts) + 1))
+
+
+def t_blocksize(all_rows):
+    """What smaller blocks cost in ratio, and what they buy in parallelism."""
+    rows = [r for r in all_rows if r["source"] == "lzbench"]
+    blocks = sorted({int(r["block_kib"]) for r in rows}, reverse=True)
+    if len(blocks) < 2:
+        return "_(no block-size sweep present)_"
+    body = []
+    for fname in sorted({r["file"] for r in rows if r["file"] in FILE_LABEL}):
+        for codec in sorted({r["config"] for r in rows
+                             if r["file"] == fname and int(r["block_kib"]) > 0}):
+            cells, base = [], None
+            for b in blocks:
+                sel = [r for r in rows if r["file"] == fname
+                       and r["config"] == codec and int(r["block_kib"]) == b]
+                if not sel:
+                    cells.append("—"); continue
+                v = sel[0]["_ratio"]
+                if base is None:
+                    base = v
+                cells.append(f"{v:.3f}")
+            if base and any(c != "—" for c in cells[1:]):
+                body.append([fname, f"`{codec}`"] + cells)
+    return md(["file", "codec"] + [f"{b} KiB blocks" if b else "whole stream"
+                                   for b in blocks],
+              body, ["---", "---"] + ["--:"] * len(blocks))
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(ROOT / "report/tables.md"))
@@ -145,6 +298,39 @@ if __name__ == "__main__":
     parts.append("\n\n## Cost of the 16 MiB decoder budget\n")
     parts.append("_source: `results/all_results.csv`_\n")
     parts.append(t_over_budget(all_rows))
+    parts.append("\n\n## Domain pre-filters, scored on end-to-end decode\n")
+    parts.append("_source: `results/prefilter_fast.csv`. End-to-end decode is the "
+                 "codec and the inverse filter back to back — the figure the "
+                 "throughput target applies to._\n")
+    pf = t_prefilter()
+    if isinstance(pf, str):
+        parts.append(pf)
+    else:
+        for fname, table in pf:
+            parts.append(f"\n### {FILE_LABEL.get(fname, fname)}\n"); parts.append(table)
+
+    parts.append("\n\n## Trained dictionaries, by block size\n")
+    parts.append("_source: `results/dictionary.csv`. Trained on a disjoint prefix; "
+                 "the dictionary is charged once against the whole measured stream._\n")
+    dt = t_dictionary()
+    if isinstance(dt, str):
+        parts.append(dt)
+    else:
+        for fname, table in dt:
+            parts.append(f"\n### {FILE_LABEL.get(fname, fname)}\n"); parts.append(table)
+
+    parts.append("\n\n## Distance to the empirical ceiling\n")
+    parts.append("_source: `results/all_results.csv`, ceiling runs on 10 MiB samples_\n")
+    parts.append(t_ceiling(all_rows))
+
+    parts.append("\n\n## Parallel decode of independent blocks\n")
+    parts.append("_source: `results/lzbench_mt_T*.csv`_\n")
+    parts.append(t_threads())
+
+    parts.append("\n\n## Ratio cost of smaller blocks\n")
+    parts.append("_source: `results/all_results.csv`_\n")
+    parts.append(t_blocksize(all_rows))
+
     parts.append("\n\n## Entropy bounds — plug-in / MDL-corrected, bits per byte\n")
     parts.append("_source: `results/entropy.csv`. The plug-in figure is biased "
                  "downwards; the MDL figure charges for the model._\n")
