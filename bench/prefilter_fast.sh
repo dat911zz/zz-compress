@@ -33,6 +33,11 @@ REPS="${REPS:-7}"
 SET="${SET:-memcpy/lz4/lz4hc,9/lzsse4,16/lzsse8,16/zxc,1,5,7/misa77,1,3/lizard,12,22/zstd,1,3,9,19/libdeflate,6/openzl_serial/openzl_le_u16/openzl_le_i16/openzl_le_u32/openzl_le_i32/openzl_zstd,19}"
 
 mkdir -p "$WORK" "$FILT" "$(dirname "$OUT")"
+FAILLOG="$ROOT/results/roundtrip_failures.txt"
+
+# Every rejection goes to the same ledger the codec-level failures use, so the
+# report has one place that lists everything excluded and why.
+note_failure() { printf 'prefilter\t%s\t%s\n' "$1" "$2" >> "$FAILLOG"; }
 
 # Filters compose: "delta 2+shuffle 2" applies delta first, then shuffle, and its
 # inverse "unshuffle 2+undelta 2" undoes them in reverse. Composition matters
@@ -113,14 +118,23 @@ for spec in "${CASES[@]}"; do
   else
     ftag="$fwd"
     tag=$(tr -cd 'a-z0-9' <<< "$fwd")
+    # Always regenerate. Caching by name alone is not safe here: the same name
+    # describes a different file the moment the corpus changes, and a stale
+    # entry from a smaller sample silently fails the round-trip check against
+    # the full stream. Filtering 100 MiB costs well under a second.
     target="$FILT/${fname}.${tag}"
-    [[ -s "$target" ]] || apply_chain "$fwd" "$src" "$target" || \
-      { echo "  FORWARD FAIL: $fname '$fwd'"; continue; }
+    rm -f "$target"
+    apply_chain "$fwd" "$src" "$target" || \
+      { echo "  FORWARD FAIL: $fname '$fwd'"
+        note_failure "$fname" "forward filter '$fwd' failed"; continue; }
     # never build a ratio on a transform that is not exact
     apply_chain "$inv" "$target" "$WORK/check.bin" || \
-      { echo "  INVERSE FAIL: $fname '$inv'"; continue; }
+      { echo "  INVERSE FAIL: $fname '$inv'"
+        note_failure "$fname" "inverse filter '$inv' failed"; continue; }
     if ! cmp -s "$WORK/check.bin" "$src"; then
-      echo "  ROUNDTRIP FAIL: $fname '$fwd' -> '$inv'"; continue
+      echo "  ROUNDTRIP FAIL: $fname '$fwd' -> '$inv'"
+      note_failure "$fname" "'$fwd' -> '$inv' did not reproduce the input"
+      continue
     fi
     inv_speed=$(inverse_mbs "$inv" "$target" "$REPS")
   fi
