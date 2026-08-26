@@ -28,9 +28,15 @@ FAST="memcpy/lz4/lz4fast,3,9,17/lz4hc,1,4,9\
 /zstd_fast,-5,-3,-1/zstd,1,2,3,5,7,9,12,15\
 /zxc,1,3,5,7/libdeflate,1,6,12/zlib-ng,1,6,9/zlib,6"
 
-EFFORT="memcpy/lz4hc,12/lizard,49/zstd,17,19,22/zstd24,16,19,22/zstd24LDM,19,22\
-/zstd22,19,22/brotli22,5,9,11/brotli24,5,9,11/openzl_serial/openzl_zstd,19\
-/lzsse8,17/misa77,4/zxc,7"
+# lizard,49 and lzsse8,17 are the extreme effort levels of families whose next
+# level down is already measured in the fast tier, and misa77,4 / zxc,7 are
+# already in the block-mode run. They dominated the wall clock and would have
+# changed no conclusion, so this set is the configurations that answer something
+# the other tiers cannot: maximum encoder effort at a pinned decoder window, and
+# the stock high levels whose window breaks the budget (which is what makes the
+# cost of that budget measurable at all).
+EFFORT="memcpy/lz4hc,12/zstd,17,19,22/zstd24,16,19,22/zstd24LDM,19,22\
+/zstd22,19,22/brotli22,9,11/brotli24,9,11/openzl_serial/openzl_zstd,19"
 
 CEILING="memcpy/xz,6,9/lzma,9/csc,1,5/lzham24,0,4/bzip2,9/bzip3,1,4\
 /bsc0/bsc5/kanzi,1,3,5,7,9/ppmd8,4,9/fastlzma2,10/lzlib,9/brotli24,11/zstd24,22"

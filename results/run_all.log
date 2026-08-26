@@ -109,3 +109,10 @@ ValueError: max() arg is an empty sequence
 
 ######## effort tier: expensive encoders, quick decoders (whole stream) ######## 18:03:39
 == [effort] enwik8 (100000000 bytes)
+== [effort] gharchive.ndjson (104857600 bytes)
+Terminated
+== [effort] power.csv (104857600 bytes)
+Terminated
+
+######## Phase 3b: pre-filters paired with the codecs that clear the target ######## 18:41:34
+== power.csv  filter='none'  inverse=n/a MB/s

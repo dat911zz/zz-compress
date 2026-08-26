@@ -24,6 +24,20 @@ if pgrep -f run_all.sh >/dev/null; then
   exit 1
 fi
 
+echo "######## catch-up: effort tier ########"
+# The first attempt ran with the broken awk filter and wrote a header and nothing
+# else, for fifty minutes per file. The set is trimmed to the configurations the
+# other tiers cannot supply: maximum encoder effort at a pinned decoder window,
+# and the stock high levels whose window breaks the budget.
+TIER=effort FILES="enwik8 gharchive.ndjson power.csv silesia.tar" \
+  bash bench/bench_lzbench.sh
+
+echo "######## catch-up: pre-filters with fast codecs ########"
+# The first attempt overlapped an orphaned benchmark process for its opening
+# seconds, which would have flattered the filtered variants against a depressed
+# baseline.
+bash bench/prefilter_fast.sh
+
 echo "######## catch-up: zpaq ceiling on the 10 MiB samples ########"
 CORPUS=data/samples TIER=zpaq bash bench/bench_lzbench.sh
 
