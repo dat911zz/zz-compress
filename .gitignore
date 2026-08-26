@@ -1,0 +1,9 @@
+data/
+*.zst
+*.lz4
+*.br
+*.xz
+*.zpaq
+*.tmp
+__pycache__/
+third_party/

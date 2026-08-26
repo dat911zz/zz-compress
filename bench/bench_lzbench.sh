@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+# In-memory codec sweep via lzbench. This is the authoritative speed measurement:
+# the CLI harness pays fork/exec and page-cache costs that are a large share of
+# the total once a codec passes ~1 GB/s, which is exactly the regime we care about.
+#
+# Tiers:
+#   fast    codecs that plausibly clear 1 GB/s decode -- the answer to the brief
+#   effort  asymmetric candidates: expensive encoder, still-quick decoder
+#   ceiling high-ratio references that define how much is left on the table
+set -uo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+export LD_LIBRARY_PATH="$ROOT/third_party/lzbench/misc/density/src/target/release:${LD_LIBRARY_PATH:-}"
+LZB="$ROOT/third_party/lzbench/lzbench"
+CORPUS="${CORPUS:-$ROOT/data/corpus}"
+TIER="${TIER:-fast}"
+OUT="${OUT:-$ROOT/results/lzbench_$TIER.csv}"
+PIN="${PIN:-taskset -c 0}"
+
+# --- codec sets -------------------------------------------------------------
+# Every window-bounded variant is chosen so the decoder stays within 16 MiB:
+#   zstd24* = 16 MiB window, brotli24 = 16 MiB, brotli22 = 4 MiB, lz4 = 64 KiB.
+FAST="memcpy/lz4/lz4fast,3,9,17/lz4hc,1,4,9\
+/lzo1x,1,999/snappy/lzsse4,16/lzsse8,1,16/lzvn/lzfse\
+/density,1,2,3/misa77,-1,1,2,3,4/lzav,1,2/aceapex,1,2/quicklz,1,3/fastlz,1,2\
+/memlz/gipfeli/yappy,1,12/tamp,10,15\
+/lizard,10,12,15,19,20,22,29,30,32,39,40,42\
+/zstd_fast,-5,-3,-1/zstd,1,2,3,5,7,9,12,15\
+/zxc,1,3,5,7/libdeflate,1,6,12/zlib-ng,1,6,9/zlib,6"
+
+EFFORT="memcpy/lz4hc,12/lizard,49/zstd,17,19,22/zstd24,16,19,22/zstd24LDM,19,22\
+/zstd22,19,22/brotli22,5,9,11/brotli24,5,9,11/openzl_serial/openzl_zstd,19\
+/lzsse8,17/misa77,4/zxc,7"
+
+CEILING="memcpy/xz,6,9/lzma,9/csc,1,5/lzham24,0,4/bzip2,9/bzip3,1,4\
+/bsc0/bsc5/kanzi,1,3,5,7,9/ppmd8,4,9/fastlzma2,10/lzlib,9/brotli24,11/zstd24,22"
+
+ZPAQ="memcpy/zpaq,1,3,5"
+
+case "$TIER" in
+  fast)    SET="$FAST";    ITER="-t0,3 -i1,5 -p3" ;;
+  effort)  SET="$EFFORT";  ITER="-t0,3 -i1,5 -p3" ;;
+  ceiling) SET="$CEILING"; ITER="-t0,2 -i1,3 -p3" ;;
+  zpaq)    SET="$ZPAQ";    ITER="-t0,0 -i1,1 -p1" ;;
+  *) echo "unknown TIER=$TIER" >&2; exit 2 ;;
+esac
+
+# BLOCK (in KiB) splits the input into independently-coded blocks. Setting it to
+# 16384 is how the 16 MiB decoder budget is enforced uniformly across codecs that
+# expose no window knob: no match can reach further back than one block, and each
+# block decodes on its own -- which is also what the "many parallel threads"
+# requirement needs. BLOCK=0 (whole file) is kept as the reference case.
+BLOCK="${BLOCK:-0}"
+BLKARG=""
+[[ "$BLOCK" != "0" ]] && BLKARG="-b$BLOCK"
+
+FILES="${FILES:-$(cd "$CORPUS" && ls)}"
+mkdir -p "$(dirname "$OUT")"
+: > "$OUT"
+first=1
+for f in $FILES; do
+  [[ -f "$CORPUS/$f" ]] || { echo "skip missing $f" >&2; continue; }
+  echo "== [$TIER] $f ($(stat -c%s "$CORPUS/$f") bytes)" >&2
+  # lzbench verifies the roundtrip itself and prints ERROR on any mismatch
+  $PIN "$LZB" -o4 $ITER $BLKARG -e"$SET" "$CORPUS/$f" 2>>"${OUT%.csv}.log" \
+    | awk -v first="$first" 'NR==1{ if(first) print; next } {print}' >> "$OUT"
+  first=0
+done
+echo "wrote $OUT ($(( $(wc -l < "$OUT") - 1 )) rows)" >&2
+grep -i error "${OUT%.csv}.log" 2>/dev/null | head -5
