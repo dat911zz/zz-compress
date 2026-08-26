@@ -215,3 +215,75 @@ lzbench,fast,lzbench_fast.csv,power.csv,zlib-ng,2.3.3,zlib-ng 2.3.3 -1,1,0,10485
 lzbench,fast,lzbench_fast.csv,power.csv,zlib-ng,2.3.3,zlib-ng 2.3.3 -6,6,0,104857600,16710508,6.2749,1.2749,51.35,616.11,32768,,RFC 1951,OK,yes
 lzbench,fast,lzbench_fast.csv,power.csv,zlib-ng,2.3.3,zlib-ng 2.3.3 -9,9,0,104857600,15288175,6.8587,1.1664,18.12,581.79,32768,,RFC 1951,OK,yes
 lzbench,fast,lzbench_fast.csv,power.csv,zlib,1.3.2,zlib 1.3.2 -6,6,0,104857600,16216655,6.466,1.2372,22.53,402.28,32768,,RFC 1951,OK,yes
+lzbench,fast,lzbench_fast.csv,silesia.tar,memcpy,,memcpy,,0,104857600,104857600,1.0,8.0,5347.30,6356.97,,,not established,OK,unknown
+lzbench,fast,lzbench_fast.csv,silesia.tar,lz4,1.10.0,lz4 1.10.0,,0,104857600,43825120,2.3926,3.3436,535.01,2336.48,65536,,format: 16-bit offset,OK,yes
+lzbench,fast,lzbench_fast.csv,silesia.tar,lz4,1.10.0,lz4 1.10.0 --fast -3,3,0,104857600,46317914,2.2639,3.5338,605.07,2352.14,65536,,format: 16-bit offset,OK,yes
+lzbench,fast,lzbench_fast.csv,silesia.tar,lz4,1.10.0,lz4 1.10.0 --fast -9,9,0,104857600,51644591,2.0304,3.9402,733.86,2541.01,65536,,format: 16-bit offset,OK,yes
+lzbench,fast,lzbench_fast.csv,silesia.tar,lz4,1.10.0,lz4 1.10.0 --fast -17,17,0,104857600,56459368,1.8572,4.3075,837.46,2658.14,65536,,format: 16-bit offset,OK,yes
+lzbench,fast,lzbench_fast.csv,silesia.tar,lz4hc,1.10.0,lz4hc 1.10.0 -1,1,0,104857600,39320397,2.6667,2.9999,224.70,2135.03,65536,,format: 16-bit offset,OK,yes
+lzbench,fast,lzbench_fast.csv,silesia.tar,lz4hc,1.10.0,lz4hc 1.10.0 -4,4,0,104857600,35522379,2.9519,2.7101,68.15,2295.67,65536,,format: 16-bit offset,OK,yes
+lzbench,fast,lzbench_fast.csv,silesia.tar,lz4hc,1.10.0,lz4hc 1.10.0 -9,9,0,104857600,34421567,3.0463,2.6262,27.12,2469.46,65536,,format: 16-bit offset,OK,yes
+lzbench,fast,lzbench_fast.csv,silesia.tar,lzo1x,2.10,lzo1x 2.10 -1,1,0,104857600,43239111,2.4251,3.2989,441.12,619.76,,,not established,OK,unknown
+lzbench,fast,lzbench_fast.csv,silesia.tar,lzo1x,2.10,lzo1x 2.10 -999,999,0,104857600,32932270,3.184,2.5125,5.91,591.43,,,not established,OK,unknown
+lzbench,fast,lzbench_fast.csv,silesia.tar,snappy,1.2.2,snappy 1.2.2,,0,104857600,44392752,2.362,3.3869,499.43,959.35,,,not established,OK,unknown
+lzbench,fast,lzbench_fast.csv,silesia.tar,lzsse4,2019-04-18,lzsse4 2019-04-18 -16,16,0,104857600,34166609,3.069,2.6067,3.03,3007.79,65536,,lzsse4.cpp WINDOW_BITS,OK,yes
+lzbench,fast,lzbench_fast.csv,silesia.tar,lzsse8,2019-04-18,lzsse8 2019-04-18 -1,1,0,104857600,37272306,2.8133,2.8437,5.14,2671.96,65536,,lzsse4.cpp WINDOW_BITS,OK,yes
+lzbench,fast,lzbench_fast.csv,silesia.tar,lzsse8,2019-04-18,lzsse8 2019-04-18 -16,16,0,104857600,33965598,3.0872,2.5914,3.00,3047.39,65536,,lzsse4.cpp WINDOW_BITS,OK,yes
+lzbench,fast,lzbench_fast.csv,silesia.tar,lzvn,2017-03-08,lzvn 2017-03-08,,0,104857600,34925813,3.0023,2.6646,56.77,767.89,,,not established,OK,unknown
+lzbench,fast,lzbench_fast.csv,silesia.tar,lzfse,2017-03-08,lzfse 2017-03-08,,0,104857600,29456702,3.5597,2.2474,62.52,579.03,,,not established,OK,unknown
+lzbench,fast,lzbench_fast.csv,silesia.tar,density,0.16.6,density 0.16.6 -1,1,0,104857600,63893088,1.6411,4.8747,1100.53,1406.95,,,not established,OK,unknown
+lzbench,fast,lzbench_fast.csv,silesia.tar,density,0.16.6,density 0.16.6 -2,2,0,104857600,46528634,2.2536,3.5499,524.72,672.32,,,not established,OK,unknown
+lzbench,fast,lzbench_fast.csv,silesia.tar,density,0.16.6,density 0.16.6 -3,3,0,104857600,41469066,2.5286,3.1638,342.19,474.41,,,not established,OK,unknown
+lzbench,fast,lzbench_fast.csv,silesia.tar,misa77,0.6.0,misa77 0.6.0 --1,1,0,104857600,44961141,2.3322,3.4303,270.54,3495.62,,,unbounded without blocking,OK,unknown
+lzbench,fast,lzbench_fast.csv,silesia.tar,misa77,0.6.0,misa77 0.6.0 -1,1,0,104857600,40790473,2.5706,3.1121,52.37,4041.91,,,unbounded without blocking,OK,unknown
+lzbench,fast,lzbench_fast.csv,silesia.tar,misa77,0.6.0,misa77 0.6.0 -2,2,0,104857600,38774664,2.7043,2.9583,37.02,3994.50,,,unbounded without blocking,OK,unknown
+lzbench,fast,lzbench_fast.csv,silesia.tar,misa77,0.6.0,misa77 0.6.0 -3,3,0,104857600,36051785,2.9085,2.7505,9.28,3877.50,,,unbounded without blocking,OK,unknown
+lzbench,fast,lzbench_fast.csv,silesia.tar,misa77,0.6.0,misa77 0.6.0 -4,4,0,104857600,33888003,3.0942,2.5854,3.71,2208.01,,,unbounded without blocking,OK,unknown
+lzbench,fast,lzbench_fast.csv,silesia.tar,lzav,5.16,lzav 5.16 -1,1,0,104857600,37265094,2.8138,2.8431,274.33,1371.22,2097152,,lzav.h LZAV_WIN_LEN,OK,yes
+lzbench,fast,lzbench_fast.csv,silesia.tar,lzav,5.16,lzav 5.16 -2,2,0,104857600,32704878,3.2062,2.4952,29.86,1192.72,2097152,,lzav.h LZAV_WIN_LEN,OK,yes
+lzbench,fast,lzbench_fast.csv,silesia.tar,aceapex,1.0.1,aceapex 1.0.1 -1,1,0,104857600,29070625,3.607,2.2179,33.46,511.08,,,not established,OK,unknown
+lzbench,fast,lzbench_fast.csv,silesia.tar,aceapex,1.0.1,aceapex 1.0.1 -2,2,0,104857600,28998295,3.616,2.2124,19.86,515.50,,,not established,OK,unknown
+lzbench,fast,lzbench_fast.csv,silesia.tar,quicklz,1.5.1,quicklz 1.5.1 beta 7 -1,1,0,104857600,41510421,2.5261,3.167,427.37,546.72,,,not established,OK,unknown
+lzbench,fast,lzbench_fast.csv,silesia.tar,quicklz,1.5.1,quicklz 1.5.1 beta 7 -3,3,0,104857600,36374289,2.8827,2.7751,49.95,802.74,,,not established,OK,unknown
+lzbench,fast,lzbench_fast.csv,silesia.tar,fastlz,0.5.0,fastlz 0.5.0 -1,1,0,104857600,45702169,2.2944,3.4868,284.18,664.76,,,not established,OK,unknown
+lzbench,fast,lzbench_fast.csv,silesia.tar,fastlz,0.5.0,fastlz 0.5.0 -2,2,0,104857600,44706995,2.3454,3.4109,254.17,570.65,,,not established,OK,unknown
+lzbench,fast,lzbench_fast.csv,silesia.tar,memlz,0.2,memlz 0.2 beta,,0,104857600,56878572,1.8435,4.3395,1385.97,2044.46,,,not established,OK,unknown
+lzbench,fast,lzbench_fast.csv,silesia.tar,gipfeli,2016-07-13,gipfeli 2016-07-13,,0,104857600,39086913,2.6827,2.9821,281.29,431.58,,,not established,OK,unknown
+lzbench,fast,lzbench_fast.csv,silesia.tar,yappy,2014-03-22,yappy 2014-03-22 -1,1,0,104857600,49272093,2.1281,3.7592,132.38,1848.65,,,not established,OK,unknown
+lzbench,fast,lzbench_fast.csv,silesia.tar,yappy,2014-03-22,yappy 2014-03-22 -12,12,0,104857600,42213072,2.484,3.2206,23.88,2083.80,,,not established,OK,unknown
+lzbench,fast,lzbench_fast.csv,silesia.tar,tamp,2.2.4,tamp 2.2.4 -10,10,0,104857600,44319452,2.3659,3.3813,10.08,146.16,,,not established,OK,unknown
+lzbench,fast,lzbench_fast.csv,silesia.tar,tamp,2.2.4,tamp 2.2.4 -15,15,0,104857600,41625428,2.5191,3.1758,0.72,171.70,,,not established,OK,unknown
+lzbench,fast,lzbench_fast.csv,silesia.tar,lizard,2.1,lizard 2.1 -10,10,0,104857600,45972910,2.2809,3.5075,375.07,1740.57,65536,,lizard_common.h WINDOWLOG,OK,yes
+lzbench,fast,lzbench_fast.csv,silesia.tar,lizard,2.1,lizard 2.1 -12,12,0,104857600,38446013,2.7274,2.9332,135.00,1668.55,65536,,lizard_common.h WINDOWLOG,OK,yes
+lzbench,fast,lzbench_fast.csv,silesia.tar,lizard,2.1,lizard 2.1 -15,15,0,104857600,36043906,2.9092,2.7499,61.91,1795.55,65536,,lizard_common.h WINDOWLOG,OK,yes
+lzbench,fast,lzbench_fast.csv,silesia.tar,lizard,2.1,lizard 2.1 -19,19,0,104857600,34275788,3.0592,2.615,2.16,1655.17,65536,,lizard_common.h WINDOWLOG,OK,yes
+lzbench,fast,lzbench_fast.csv,silesia.tar,lizard,2.1,lizard 2.1 -20,20,0,104857600,43136819,2.4308,3.2911,322.76,1120.33,4194304,,lizard_common.h WINDOWLOG,OK,yes
+lzbench,fast,lzbench_fast.csv,silesia.tar,lizard,2.1,lizard 2.1 -22,22,0,104857600,36533011,2.8702,2.7872,103.44,1128.87,4194304,,lizard_common.h WINDOWLOG,OK,yes
+lzbench,fast,lzbench_fast.csv,silesia.tar,lizard,2.1,lizard 2.1 -29,29,0,104857600,29168922,3.5948,2.2254,1.08,1126.07,4194304,,lizard_common.h WINDOWLOG,OK,yes
+lzbench,fast,lzbench_fast.csv,silesia.tar,lizard,2.1,lizard 2.1 -30,30,0,104857600,36139280,2.9015,2.7572,292.80,842.77,65536,,lizard_common.h WINDOWLOG,OK,yes
+lzbench,fast,lzbench_fast.csv,silesia.tar,lizard,2.1,lizard 2.1 -32,32,0,104857600,33409522,3.1386,2.5489,137.14,879.49,65536,,lizard_common.h WINDOWLOG,OK,yes
+lzbench,fast,lzbench_fast.csv,silesia.tar,lizard,2.1,lizard 2.1 -39,39,0,104857600,30690535,3.4166,2.3415,2.05,1143.78,65536,,lizard_common.h WINDOWLOG,OK,yes
+lzbench,fast,lzbench_fast.csv,silesia.tar,lizard,2.1,lizard 2.1 -40,40,0,104857600,35566244,2.9482,2.7135,235.23,760.56,4194304,,lizard_common.h WINDOWLOG,OK,yes
+lzbench,fast,lzbench_fast.csv,silesia.tar,lizard,2.1,lizard 2.1 -42,42,0,104857600,31846944,3.2925,2.4297,96.26,848.74,4194304,,lizard_common.h WINDOWLOG,OK,yes
+lzbench,fast,lzbench_fast.csv,silesia.tar,zstd,1.5.7,zstd 1.5.7 --fast --5,5,0,104857600,45627240,2.2981,3.4811,491.02,1299.48,2097152,,zstd --show-default-cparams,OK,yes
+lzbench,fast,lzbench_fast.csv,silesia.tar,zstd,1.5.7,zstd 1.5.7 --fast --3,3,0,104857600,40806535,2.5696,3.1133,449.11,1192.83,2097152,,zstd --show-default-cparams,OK,yes
+lzbench,fast,lzbench_fast.csv,silesia.tar,zstd,1.5.7,zstd 1.5.7 --fast --1,1,0,104857600,36370719,2.883,2.7749,380.42,1103.85,524288,,zstd --show-default-cparams,OK,yes
+lzbench,fast,lzbench_fast.csv,silesia.tar,zstd,1.5.7,zstd 1.5.7 -1,1,0,104857600,30860767,3.3978,2.3545,360.45,949.41,524288,,zstd --show-default-cparams,OK,yes
+lzbench,fast,lzbench_fast.csv,silesia.tar,zstd,1.5.7,zstd 1.5.7 -2,2,0,104857600,29249319,3.585,2.2315,269.00,812.37,1048576,,zstd --show-default-cparams,OK,yes
+lzbench,fast,lzbench_fast.csv,silesia.tar,zstd,1.5.7,zstd 1.5.7 -3,3,0,104857600,28265322,3.7098,2.1565,189.19,750.27,2097152,,zstd --show-default-cparams,OK,yes
+lzbench,fast,lzbench_fast.csv,silesia.tar,zstd,1.5.7,zstd 1.5.7 -5,5,0,104857600,27097224,3.8697,2.0674,103.84,695.02,2097152,,zstd --show-default-cparams,OK,yes
+lzbench,fast,lzbench_fast.csv,silesia.tar,zstd,1.5.7,zstd 1.5.7 -7,7,0,104857600,26018576,4.0301,1.9851,56.17,698.07,2097152,,zstd --show-default-cparams,OK,yes
+lzbench,fast,lzbench_fast.csv,silesia.tar,zstd,1.5.7,zstd 1.5.7 -9,9,0,104857600,25503113,4.1116,1.9457,42.18,702.99,4194304,,zstd --show-default-cparams,OK,yes
+lzbench,fast,lzbench_fast.csv,silesia.tar,zstd,1.5.7,zstd 1.5.7 -12,12,0,104857600,25073154,4.1821,1.9129,17.18,673.54,4194304,,zstd --show-default-cparams,OK,yes
+lzbench,fast,lzbench_fast.csv,silesia.tar,zstd,1.5.7,zstd 1.5.7 -15,15,0,104857600,24708328,4.2438,1.8851,4.10,622.22,4194304,,zstd --show-default-cparams,OK,yes
+lzbench,fast,lzbench_fast.csv,silesia.tar,zxc,0.13.2,zxc 0.13.2 -1,1,0,104857600,57764420,1.8153,4.4071,494.64,3473.54,2097152,,zxc_constants.h ZXC_BLOCK_SIZE_MAX,OK,yes
+lzbench,fast,lzbench_fast.csv,silesia.tar,zxc,0.13.2,zxc 0.13.2 -3,3,0,104857600,41447238,2.5299,3.1622,141.50,2452.87,2097152,,zxc_constants.h ZXC_BLOCK_SIZE_MAX,OK,yes
+lzbench,fast,lzbench_fast.csv,silesia.tar,zxc,0.13.2,zxc 0.13.2 -5,5,0,104857600,37651070,2.785,2.8725,62.88,2483.17,2097152,,zxc_constants.h ZXC_BLOCK_SIZE_MAX,OK,yes
+lzbench,fast,lzbench_fast.csv,silesia.tar,zxc,0.13.2,zxc 0.13.2 -7,7,0,104857600,31412928,3.338,2.3966,4.54,1810.75,2097152,,zxc_constants.h ZXC_BLOCK_SIZE_MAX,OK,yes
+lzbench,fast,lzbench_fast.csv,silesia.tar,libdeflate,1.25,libdeflate 1.25 -1,1,0,104857600,31976962,3.2792,2.4396,184.13,765.15,32768,,RFC 1951,OK,yes
+lzbench,fast,lzbench_fast.csv,silesia.tar,libdeflate,1.25,libdeflate 1.25 -6,6,0,104857600,29396556,3.567,2.2428,78.17,801.01,32768,,RFC 1951,OK,yes
+lzbench,fast,lzbench_fast.csv,silesia.tar,libdeflate,1.25,libdeflate 1.25 -12,12,0,104857600,28108665,3.7304,2.1445,3.22,814.79,32768,,RFC 1951,OK,yes
+lzbench,fast,lzbench_fast.csv,silesia.tar,zlib-ng,2.3.3,zlib-ng 2.3.3 -1,1,0,104857600,40682035,2.5775,3.1038,180.71,401.46,32768,,RFC 1951,OK,yes
+lzbench,fast,lzbench_fast.csv,silesia.tar,zlib-ng,2.3.3,zlib-ng 2.3.3 -6,6,0,104857600,30057424,3.4886,2.2932,57.46,422.91,32768,,RFC 1951,OK,yes
+lzbench,fast,lzbench_fast.csv,silesia.tar,zlib-ng,2.3.3,zlib-ng 2.3.3 -9,9,0,104857600,29540674,3.5496,2.2538,20.46,432.04,32768,,RFC 1951,OK,yes
+lzbench,fast,lzbench_fast.csv,silesia.tar,zlib,1.3.2,zlib 1.3.2 -6,6,0,104857600,29830782,3.5151,2.2759,23.50,310.55,32768,,RFC 1951,OK,yes

@@ -101,22 +101,46 @@ little per match — a match is a length, an offset and a `memcpy`. As the ratio
 rises, a larger share of the output arrives as cheap match copies, and the same
 decoder gets faster.
 
-Measured as a paired comparison rather than asserted: **every one of the 71
-configurations in the fast tier decodes faster on the GitHub event log than on
-enwik8, median 2.01×**, as the median ratio goes from 2.25 to 5.97
-(`results/paired_speed_stats.json`, figure `report/figs/paired_decode_speed_*.png`).
+Measured as a paired comparison rather than asserted. Taking each of the 71
+configurations in the fast tier and moving it from enwik8 to a more redundant
+corpus (`results/paired_speed_stats.json`, figure
+`report/figs/paired_decode_speed_*.png`):
+
+| moved from enwik8 to | median ratio | codecs that got faster | median speed-up |
+|---|--:|--:|--:|
+| gharchive.ndjson | 2.25 → 5.97 | 71 of 71 | 2.01× |
+| power.csv | 2.25 → 4.66 | 58 of 71 | 1.44× |
+| silesia.tar | 2.25 → 2.88 | 69 of 71 | 1.34× |
+
+The ordering is the mechanism showing through: the corpus whose ratio rises most
+is the one whose decode speed rises most. Across all 426 paired points — one per
+configuration per corpus pair — the **Spearman correlation between the ratio
+change and the decode-speed change is 0.800, and the two move in the same
+direction 88% of the time** (`results/ratio_speed_correlation.json`).
 
 The consequence for the brief is direct:
 
-* On dense text (enwik8), the 1 GB/s floor costs real ratio. The best
-  configuration within the memory budget at any speed reaches 3.398; the best at
-  ≥ 1 GB/s reaches 2.711 — **a 20% loss for insisting on the floor**.
-* On the repetitive event log, the floor costs **nothing at all**. `zstd -15` is
-  simultaneously the highest-ratio configuration in the tier *and* decodes at
-  1 446 MB/s. There is no trade-off to make.
+What the floor actually costs, per corpus:
 
-A single recommended configuration therefore cannot serve both, and §6 gives one
-per data shape rather than one overall.
+| corpus | best at ≥ 1 GB/s | ratio | best at any speed | ratio | cost of the floor |
+|---|---|--:|---|--:|--:|
+| enwik8 — Wikipedia XML | `zxc -7` | 2.711 | `zstd -15` | 3.398 | **−20%** |
+| gharchive.ndjson — event log | `zstd -15` | 13.009 | `zstd -15` | 13.009 | **0%** |
+| power.csv — numeric time-series | `libdeflate -12` | 7.773 | `libdeflate -12` | 7.773 | **0%** |
+| silesia.tar — mixed | `lizard -29` | 3.595 | `zstd -15` | 4.244 | **−15%** |
+
+**On two of the four corpora the 1 GB/s floor is free**: the highest-ratio
+configuration in the whole tier already clears it. On dense text and on the mixed
+binary corpus it costs 15–20%.
+
+Note also that the four corpora have four different winners. A single
+recommended configuration cannot serve them, which is why §5 gives one per data
+shape rather than one overall.
+
+The asymmetry the brief asks for is visible throughout that table: `lizard -29`
+compresses at 1.1 MB/s, `libdeflate -12` at 2.5 MB/s, `lzsse4 -16` at 0.9 MB/s.
+These are encoders nobody would run interactively, paired with decoders above
+1 GB/s — which is exactly the shape a write-once, read-many system wants.
 
 ### 4.2 The 16 MiB budget binds zstd at level 19
 

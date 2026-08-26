@@ -43,3 +43,16 @@ libdeflate-gzip -12 (or libdeflate's API); output is plain DEFLATE
 lz4 -9 -c < in > out   /   lz4 -dc < in > out
 ```
 
+
+### silesia.tar
+
+| what | configuration | ratio | decode MB/s | format maturity |
+|---|---|--:|--:|---|
+| best ratio at the target | `lizard 2.1 -29` | 3.595 | 1 126 | library with a CLI upstream, format stable since 2.0 but little deployed |
+| best ratio at the target, stable format only | `lz4hc 1.10.0 -9` | 3.046 | 2 469 | stable format, widely deployed |
+| best ratio at any speed | `zstd 1.5.7 -15` | 4.244 | 622 | stable format, widely deployed |
+
+```
+lz4 -9 -c < in > out   /   lz4 -dc < in > out
+```
+

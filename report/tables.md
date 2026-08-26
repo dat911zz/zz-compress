@@ -41,6 +41,18 @@ _source: `results/all_results.csv` (within the 16 MiB decoder budget)_
 | **≥ 200** | `libdeflate 1.25 -12` | 7.773 | 1.029 | 1 261 |
 | **any speed** | `libdeflate 1.25 -12` | 7.773 | 1.029 | 1 261 |
 
+### silesia.tar (mixed corpus)
+
+| decode floor (MB/s) | best config within 16 MiB | ratio | bits/byte | measured decode MB/s |
+|---|---|--:|--:|--:|
+| **≥ 2 000** | `lzsse8 2019-04-18 -16` | 3.087 | 2.591 | 3 047 |
+| **≥ 1 500** | `zxc 0.13.2 -7` | 3.338 | 2.397 | 1 811 |
+| **≥ 1 000** | `lizard 2.1 -29` | 3.595 | 2.225 | 1 126 |
+| **≥ 700** | `zstd 1.5.7 -9` | 4.112 | 1.946 | 703 |
+| **≥ 400** | `zstd 1.5.7 -15` | 4.244 | 1.885 | 622 |
+| **≥ 200** | `zstd 1.5.7 -15` | 4.244 | 1.885 | 622 |
+| **any speed** | `zstd 1.5.7 -15` | 4.244 | 1.885 | 622 |
+
 
 ## Pareto frontier within budget
 
@@ -81,6 +93,20 @@ _source: `results/all_results.csv` (within the 16 MiB decoder budget)_
 | `zxc 0.13.2 -7` | 6.131 | 1.305 | 2.8 | 2 474 | 2048 KiB |
 | `libdeflate 1.25 -6` | 6.831 | 1.171 | 68.1 | 1 266 | 32 KiB |
 | `libdeflate 1.25 -12` | 7.773 | 1.029 | 2.5 | 1 261 | 32 KiB |
+
+### silesia.tar (mixed corpus)
+
+| config | ratio | bits/byte | compress MB/s | decode MB/s | decoder window |
+|---|--:|--:|--:|--:|--:|
+| `zxc 0.13.2 -1` | 1.815 | 4.407 | 494.6 | 3 474 | 2048 KiB |
+| `lzsse8 2019-04-18 -16` | 3.087 | 2.591 | 3.0 | 3 047 | 64 KiB |
+| `zxc 0.13.2 -7` | 3.338 | 2.397 | 4.5 | 1 811 | 2048 KiB |
+| `lizard 2.1 -39` | 3.417 | 2.341 | 2.0 | 1 144 | 64 KiB |
+| `lizard 2.1 -29` | 3.595 | 2.225 | 1.1 | 1 126 | 4096 KiB |
+| `libdeflate 1.25 -12` | 3.730 | 2.144 | 3.2 | 815 | 32 KiB |
+| `zstd 1.5.7 -9` | 4.112 | 1.946 | 42.2 | 703 | 4096 KiB |
+| `zstd 1.5.7 -12` | 4.182 | 1.913 | 17.2 | 674 | 4096 KiB |
+| `zstd 1.5.7 -15` | 4.244 | 1.885 | 4.1 | 622 | 4096 KiB |
 
 
 ## Cost of the 16 MiB decoder budget

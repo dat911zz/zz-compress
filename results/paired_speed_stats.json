@@ -7,5 +7,23 @@
     "median_speedup": 2.0128681637879877,
     "base_median_ratio": 2.2483,
     "other_median_ratio": 5.9718
+  },
+  {
+    "base": "enwik8",
+    "other": "power.csv",
+    "n": 71,
+    "faster": 58,
+    "median_speedup": 1.4432373295338896,
+    "base_median_ratio": 2.2483,
+    "other_median_ratio": 4.663
+  },
+  {
+    "base": "enwik8",
+    "other": "silesia.tar",
+    "n": 71,
+    "faster": 69,
+    "median_speedup": 1.3370706023506937,
+    "base_median_ratio": 2.2483,
+    "other_median_ratio": 2.883
   }
 ]
