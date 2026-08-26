@@ -79,3 +79,33 @@ wrote results/lzbench_samples_b16384.csv (212 rows)
 == [ceiling] gharchive.10m (10485760 bytes)
 == [ceiling] power.10m (10485760 bytes)
 == [ceiling] silesia.10m (10485760 bytes)
+wrote /home/user/zz-compress/results/lzbench_ceiling.csv (72 rows)
+
+######## zpaq context-mixing ceiling, 10 MiB samples ######## 17:58:11
+== [zpaq] enwik8.10m (10485760 bytes)
+== [zpaq] gharchive.10m (10485760 bytes)
+== [zpaq] power.10m (10485760 bytes)
+== [zpaq] silesia.10m (10485760 bytes)
+wrote /home/user/zz-compress/results/lzbench_zpaq.csv (0 rows)
+
+######## checkpoint 1: collect, figures, tables ######## 18:03:32
+wrote /home/user/zz-compress/results/all_results.csv (784 rows)
+enwik8: 123 configs, frontier 13 points -> figs/pareto_enwik8_*.png
+enwik8.10m: 74 configs, frontier 10 points -> figs/pareto_enwik8_10m_*.png
+gharchive.10m: 74 configs, frontier 5 points -> figs/pareto_gharchive_10m_*.png
+gharchive.ndjson: 123 configs, frontier 11 points -> figs/pareto_gharchive_ndjson_*.png
+power.10m: 74 configs, frontier 10 points -> figs/pareto_power_10m_*.png
+power.csv: 123 configs, frontier 7 points -> figs/pareto_power_csv_*.png
+silesia.10m: 52 configs, frontier 10 points -> figs/pareto_silesia_10m_*.png
+silesia.tar: 123 configs, frontier 16 points -> figs/pareto_silesia_tar_*.png
+Traceback (most recent call last):
+  File "/home/user/zz-compress/bench/plot.py", line 410, in <module>
+    out, stats = draw_paired_speed(args.csv, outdir, mode, args.target_mbs)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/zz-compress/bench/plot.py", line 263, in draw_paired_speed
+    lim = max(xs + ys) * 1.08
+          ^^^^^^^^^^^^
+ValueError: max() arg is an empty sequence
+
+######## effort tier: expensive encoders, quick decoders (whole stream) ######## 18:03:39
+== [effort] enwik8 (100000000 bytes)

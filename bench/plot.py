@@ -237,8 +237,11 @@ def draw_paired_speed(csv_path, outdir, mode, target_mbs=1000.0, base="enwik8"):
                 continue
     if base not in by:
         return None, []
-    others = [f for f in FILE_LABEL if f in by and f != base] + \
-             [f for f in sorted(by) if f not in FILE_LABEL and f != base]
+    # Only the named corpora take part: the 10 MiB ceiling samples share no
+    # configuration list with the full streams, and pairing them would compare
+    # different measurements as if they were the same one.
+    others = [f for f in FILE_LABEL if f in by and f != base
+              and len(set(by[base]) & set(by[f])) >= 10]
     if not others:
         return None, []
 

@@ -90,7 +90,7 @@ for f in $FILES; do
   # They are split out here rather than filtered away: a codec that fails must be
   # excluded from every table AND recorded, not silently dropped.
   $PIN stdbuf -oL "$LZB" -o4 $ITER $BLKARG $THRARG -e"$SET" "$CORPUS/$f" 2>>"${OUT%.csv}.log" \
-    | awk -v first="$first" -v fail="$ROOT/results/roundtrip_failures.txt" \
+    | awk -F, -v first="$first" -v fail="$ROOT/results/roundtrip_failures.txt" \
           -v src="$f" -v tier="$TIER" '
         /^ERROR/ { print tier"\t"src"\t"$0 >> fail; next }
         NR==1    { if (first) print; next }
@@ -98,5 +98,12 @@ for f in $FILES; do
       ' >> "$OUT"
   first=0
 done
-echo "wrote $OUT ($(( $(wc -l < "$OUT") - 1 )) rows)" >&2
+n_rows=$(( $(wc -l < "$OUT") - 1 ))
+echo "wrote $OUT ($n_rows rows)" >&2
+if (( n_rows <= 0 )); then
+  # A stage that measures nothing must not read like a stage that succeeded:
+  # a silent empty file passes straight through the collector and simply omits
+  # the codecs it was supposed to establish.
+  echo "######## WARNING: tier '$TIER' produced NO ROWS -- $OUT is empty ########" >&2
+fi
 grep -i error "${OUT%.csv}.log" 2>/dev/null | head -5
