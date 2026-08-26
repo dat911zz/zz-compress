@@ -198,6 +198,20 @@ _source: `results/prefilter_fast.csv`. End-to-end decode is the codec and the in
 
 
 
+## Pre-filters with the strong codecs, as a shell pipeline
+
+_source: `results/preprocess.csv`. The throughput columns here are bounded by what a shell pipeline can move — a bare `cat` peaks near 1.1 GB/s on this machine — so read them as what a naive implementation delivers, not as codec capability. The ratios do not have that caveat._
+
+| file | filter | codec | ratio unfiltered | ratio filtered | gain | pipeline MB/s unfiltered | pipeline MB/s filtered | round trip |
+|---|---|---|--:|--:|--:|--:|--:|:-:|
+| power.csv | `csvsplit 9 ;` | `brotli-11-w24` | 10.371 | **18.162** | +75% | 322 | 154 | OK |
+| power.csv | `csvsplit 9 ;` | `xz-9e-d16m` | 11.054 | **18.948** | +71% | 100 | 108 | OK |
+| power.csv | `csvsplit 9 ;` | `zstd-1` | 6.573 | **10.806** | +64% | 397 | 171 | OK |
+| power.csv | `csvsplit 9 ;` | `zstd-19-w24` | 9.703 | **17.119** | +76% | 360 | 174 | OK |
+| power.csv | `csvsplit 9 ;` | `zstd-22-w24` | 9.717 | **17.240** | +77% | 331 | 175 | OK |
+| power.csv | `csvsplit 9 ;` | `zstd-9` | 7.643 | **12.987** | +70% | 397 | 176 | OK |
+
+
 ## Trained dictionaries, by block size
 
 _source: `results/dictionary.csv`. Trained on a disjoint prefix. `break-even stream` is how much data must pass through before the dictionary has paid for its own bytes — the figure that decides whether to ship one, since an amortised ratio depends on how much data happened to be measured._

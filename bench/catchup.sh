@@ -38,6 +38,12 @@ echo "######## catch-up: pre-filters with fast codecs ########"
 # baseline.
 bash bench/prefilter_fast.sh
 
+echo "######## catch-up: pre-filters against the CLI codecs ########"
+# The first attempt died after its first corpus: the script was rewritten in
+# place while bash was executing it, which moves the byte offset its open
+# descriptor is reading from and leaves it resuming mid-token.
+bash bench/preprocess.sh
+
 echo "######## catch-up: pre-filter throughput on the real corpora ########"
 bash bench/filter_speed.sh
 

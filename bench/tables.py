@@ -200,6 +200,41 @@ def t_prefilter(path=RES / "prefilter_fast.csv"):
     return out
 
 
+def t_preprocess(path=RES / "preprocess.csv"):
+    """Pre-filters against the strong CLI codecs, as a shell pipeline.
+
+    Reported separately from the in-memory results because it answers a different
+    question. Every stage here pays two syscall-driven copies, so its end-to-end
+    column is bounded by what a shell pipeline can move -- around 1 GB/s on this
+    machine before any work is done. The ratios are unaffected by that and are
+    the highest in the study for the corpora it covers.
+    """
+    if not path.exists():
+        return "_(results/preprocess.csv not present)_"
+    import collections as _c
+    by = _c.defaultdict(dict)
+    for r in csv.DictReader(open(path, newline="")):
+        by[(r["file"], r["codec_label"])][r["filter"]] = r
+    body = []
+    for (fname, codec), d in sorted(by.items()):
+        base = d.get("-")
+        for filt, r in sorted(d.items()):
+            if filt == "-" or not base:
+                continue
+            b = float(base["ratio"]); v = float(r["ratio"])
+            body.append([fname, f"`{filt}`", f"`{codec}`", f"{b:.3f}",
+                         f"**{v:.3f}**", f"{100*(v/b-1):+.0f}%",
+                         f"{float(base['e2e_dspeed_mbs']):,.0f}".replace(",", " "),
+                         f"{float(r['e2e_dspeed_mbs']):,.0f}".replace(",", " "),
+                         r["roundtrip"]])
+    if not body:
+        return "_(no filtered/unfiltered pairs in results/preprocess.csv)_"
+    return md(["file", "filter", "codec", "ratio unfiltered", "ratio filtered",
+               "gain", "pipeline MB/s unfiltered", "pipeline MB/s filtered",
+               "round trip"],
+              body, ["---", "---", "---", "--:", "--:", "--:", "--:", "--:", ":-:"])
+
+
 def t_dictionary(path=RES / "dictionary.csv"):
     """Where a trained dictionary starts to earn its keep, by block size."""
     if not path.exists():
@@ -437,6 +472,14 @@ if __name__ == "__main__":
     else:
         for fname, table in pf:
             parts.append(f"\n### {FILE_LABEL.get(fname, fname)}\n"); parts.append(table)
+
+    parts.append("\n\n## Pre-filters with the strong codecs, as a shell pipeline\n")
+    parts.append("_source: `results/preprocess.csv`. The throughput columns here "
+                 "are bounded by what a shell pipeline can move — a bare `cat` "
+                 "peaks near 1.1 GB/s on this machine — so read them as what a "
+                 "naive implementation delivers, not as codec capability. The "
+                 "ratios do not have that caveat._\n")
+    parts.append(t_preprocess())
 
     parts.append("\n\n## Trained dictionaries, by block size\n")
     parts.append("_source: `results/dictionary.csv`. Trained on a disjoint prefix. "
