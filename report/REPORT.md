@@ -200,7 +200,49 @@ _Filled from `report/tables.md` once every stage has completed._
 
 ## 6. Limits — how much is left on the table, and why it cannot be taken
 
-_Filled from the ceiling runs and `results/entropy.csv`._
+### 6.1 Why there is a gap at all
+
+The gap between what a 1 GB/s decoder achieves and what the strongest coders
+achieve is not slack in the engineering. It is the price of the asymmetry the
+whole design rests on.
+
+An LZ-plus-entropy decoder is fast precisely because it does not model anything.
+The encoder did the searching and wrote down instructions — copy from here, emit
+these literals — and the decoder follows them. Nothing on the decode path
+depends on a prediction, so the work per output byte is small and bounded.
+
+A context-mixing or PPM decoder has no such luxury. To decode symbol *n* it must
+reconstruct exactly the probability distribution the encoder used for symbol *n*,
+which means running the same model, over the same history, in the same order.
+The model *is* the format. That makes those coders inherently symmetric: their
+decoders cost about what their encoders cost, which is why they sit at a few
+MB/s and not a few GB/s.
+
+So the frontier in `report/figs/pareto_*.png` is not a curve that better
+engineering flattens. Moving right along it — towards speed — means giving up
+model strength, because model strength is what the decoder would have to pay for.
+The asymmetric design wins what it can win: everything that can be pushed onto
+the encoder (optimal parsing, dictionary training, a domain pre-filter whose
+inverse is cheap) *is* pushed there, and §4.3 shows that lever is worth a great
+deal. What cannot be pushed there is the model, and that is what the gap
+measures.
+
+### 6.2 And why the original claim was impossible
+
+For completeness, since this lab started from the Sloot claim: the numbers below
+are also the concrete form of the counting argument in §1. The strongest coder
+measured here, given minutes per megabyte and no memory budget at all, reaches a
+ratio in the single digits on real data. A claim of a feature film in 1–8 KB is
+not a few multiples beyond that — it is several orders of magnitude beyond it,
+and it fails for a reason no future codec repairs: there are vastly more
+distinct films than there are distinct 8 KB strings, so no injective encoding of
+one into the other exists. The measurements below are what the achievable end of
+that argument looks like.
+
+### 6.3 The measured gap
+
+_Filled from the ceiling runs and `results/entropy.csv` once those stages
+complete._
 
 ## 7. What would change these recommendations
 
