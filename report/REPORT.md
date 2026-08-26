@@ -259,7 +259,39 @@ free, and reach for a dictionary only if something forces the blocks smaller.
 
 ## 5. Recommended configurations
 
-_Filled from `report/tables.md` once every stage has completed._
+The concrete configurations, with the command to run each, are generated into
+**`report/recommendations.md`** from `results/all_results.csv`. What follows is
+how to read them.
+
+**There is no single answer, and that is the finding, not a hedge.** The four
+corpora produce four different winners, because the decode floor costs a
+different amount on each (§4.1). Pick by the shape of the data:
+
+| if the data looks like | use | why |
+|---|---|---|
+| repetitive logs, NDJSON, telemetry | `zstd -19`, 16 MiB blocks | the floor is free here — it is both the highest-ratio and a >1 GB/s configuration |
+| fixed-width numeric or image samples | a byte-lane transpose, then `lz4hc -9` | §4.3: beats a stronger codec on ratio *and* decode at once |
+| delimited numeric text (CSV) | `libdeflate -12`, or the columnar rewrite if the floor can drop to ~700 MB/s | the columnar transform nearly doubles the ratio but its inverse caps the pair below the target |
+| dense natural-language text | `lz4hc -9` for a stable format; `zxc -7` if a pre-1.0 dependency is acceptable | this is where the floor costs the most, about 26% |
+| mixed or unknown | `lz4hc -9`, and re-measure — §7 | nothing generalises here except the method |
+
+Two things to hold on to when reading the generated table.
+
+**Format maturity is reported alongside ratio, deliberately.** Several
+configurations on the frontier are research code or pre-1.0 libraries: `lzsse`
+is from 2019, has no framing format and is SSE4.1-specific; `zxc` and `misa77`
+are pre-1.0 with no CLI here; `misa77` needs blocking before its decoder
+footprint is bounded at all. They are real measurements and they are on the
+frontier, but naming them next to zstd without saying that would misrepresent
+what adopting them costs. `recommend.py` therefore gives two answers per corpus —
+the best available, and the best with a stable format — and the gap between them
+is the price of caution, stated rather than hidden.
+
+**Encoder cost is not in the table because it was declared free.** `lizard -29`
+compresses at 1.1 MB/s and `lzsse4 -16` at 0.9 MB/s. If encoder time turns out
+not to be free after all — a stream that must be compressed as fast as it
+arrives, for instance — then this whole study is answering the wrong question,
+and the constraint to revisit is that one, not the codec choice.
 
 ## 6. Limits — how much is left on the table, and why it cannot be taken
 

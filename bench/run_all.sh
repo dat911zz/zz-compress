@@ -60,9 +60,6 @@ bash bench/prefilter_fast.sh
 stage "Phase 3: trained dictionaries in block mode"
 bash bench/dict.sh $AGG
 
-stage "Phase 3: domain pre-filters against the CLI codecs"
-bash bench/preprocess.sh
-
 stage "checkpoint 2: collect, figures, tables"
 checkpoint
 
@@ -84,6 +81,9 @@ FILES="$AGG" bash bench/bench_cli.sh
 
 stage "fast tier on individual Silesia members (per-domain breakdown)"
 TIER=fastblock BLOCK=16384 FILES="$MEMBERS" OUT=results/lzbench_members_b16384.csv bash bench/bench_lzbench.sh
+
+stage "Phase 3: domain pre-filters against the CLI codecs"
+bash bench/preprocess.sh
 
 stage "build-flag check: does -march=native move anything?"
 bash bench/march_native.sh || echo "(march=native stage failed; primary results unaffected)"
