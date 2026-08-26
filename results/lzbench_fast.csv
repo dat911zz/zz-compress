@@ -143,3 +143,75 @@ zlib-ng 2.3.3 -1,292.27,549.51,104857600,22908390,21.85,/home/user/zz-compress/d
 zlib-ng 2.3.3 -6,109.36,627.26,104857600,15572836,14.85,/home/user/zz-compress/data/corpus/gharchive.ndjson
 zlib-ng 2.3.3 -9,55.97,599.48,104857600,15439006,14.72,/home/user/zz-compress/data/corpus/gharchive.ndjson
 zlib 1.3.2 -6,55.05,471.76,104857600,15428126,14.71,/home/user/zz-compress/data/corpus/gharchive.ndjson
+memcpy,5842.20,5521.54,104857600,104857600,100.00,/home/user/zz-compress/data/corpus/power.csv
+lz4 1.10.0,586.00,1792.71,104857600,30642172,29.22,/home/user/zz-compress/data/corpus/power.csv
+lz4 1.10.0 --fast -3,591.05,1803.84,104857600,30873846,29.44,/home/user/zz-compress/data/corpus/power.csv
+lz4 1.10.0 --fast -9,574.01,1808.88,104857600,31839226,30.36,/home/user/zz-compress/data/corpus/power.csv
+lz4 1.10.0 --fast -17,606.47,1812.04,104857600,33186476,31.65,/home/user/zz-compress/data/corpus/power.csv
+lz4hc 1.10.0 -1,391.91,1938.41,104857600,26617762,25.38,/home/user/zz-compress/data/corpus/power.csv
+lz4hc 1.10.0 -4,75.72,2450.50,104857600,22374676,21.34,/home/user/zz-compress/data/corpus/power.csv
+lz4hc 1.10.0 -9,19.45,2593.49,104857600,21317641,20.33,/home/user/zz-compress/data/corpus/power.csv
+lzo1x 2.10 -1,519.67,551.53,104857600,29522340,28.15,/home/user/zz-compress/data/corpus/power.csv
+lzo1x 2.10 -999,2.82,783.46,104857600,21110998,20.13,/home/user/zz-compress/data/corpus/power.csv
+snappy 1.2.2,588.45,1157.58,104857600,28995115,27.65,/home/user/zz-compress/data/corpus/power.csv
+lzsse4 2019-04-18 -16,0.94,4103.08,104857600,18849199,17.98,/home/user/zz-compress/data/corpus/power.csv
+lzsse8 2019-04-18 -1,5.36,3617.22,104857600,22484723,21.44,/home/user/zz-compress/data/corpus/power.csv
+lzsse8 2019-04-18 -16,0.95,3772.19,104857600,19365982,18.47,/home/user/zz-compress/data/corpus/power.csv
+lzvn 2017-03-08,68.16,859.95,104857600,22648157,21.60,/home/user/zz-compress/data/corpus/power.csv
+lzfse 2017-03-08,76.08,629.46,104857600,16896489,16.11,/home/user/zz-compress/data/corpus/power.csv
+density 0.16.6 -1,1599.04,1984.75,104857600,55994846,53.40,/home/user/zz-compress/data/corpus/power.csv
+density 0.16.6 -2,639.35,728.11,104857600,35442008,33.80,/home/user/zz-compress/data/corpus/power.csv
+density 0.16.6 -3,426.62,567.25,104857600,25531824,24.35,/home/user/zz-compress/data/corpus/power.csv
+misa77 0.6.0 --1,311.09,4769.57,104857600,27847099,26.56,/home/user/zz-compress/data/corpus/power.csv
+misa77 0.6.0 -1,122.16,4815.98,104857600,24826190,23.68,/home/user/zz-compress/data/corpus/power.csv
+misa77 0.6.0 -2,94.40,4869.90,104857600,23398562,22.31,/home/user/zz-compress/data/corpus/power.csv
+misa77 0.6.0 -3,10.10,5108.82,104857600,21454847,20.46,/home/user/zz-compress/data/corpus/power.csv
+misa77 0.6.0 -4,4.39,2553.44,104857600,20778708,19.82,/home/user/zz-compress/data/corpus/power.csv
+lzav 5.16 -1,369.69,1393.13,104857600,24482904,23.35,/home/user/zz-compress/data/corpus/power.csv
+lzav 5.16 -2,54.55,1282.27,104857600,22487378,21.45,/home/user/zz-compress/data/corpus/power.csv
+aceapex 1.0.1 -1,46.81,516.97,104857600,15374062,14.66,/home/user/zz-compress/data/corpus/power.csv
+aceapex 1.0.1 -2,33.05,525.36,104857600,15645427,14.92,/home/user/zz-compress/data/corpus/power.csv
+quicklz 1.5.1 beta 7 -1,584.44,855.97,104857600,26369378,25.15,/home/user/zz-compress/data/corpus/power.csv
+quicklz 1.5.1 beta 7 -3,59.25,984.52,104857600,23934637,22.83,/home/user/zz-compress/data/corpus/power.csv
+fastlz 0.5.0 -1,422.98,776.62,104857600,27623201,26.34,/home/user/zz-compress/data/corpus/power.csv
+fastlz 0.5.0 -2,356.24,645.21,104857600,27633090,26.35,/home/user/zz-compress/data/corpus/power.csv
+memlz 0.2 beta,1873.70,2888.06,104857600,37941553,36.18,/home/user/zz-compress/data/corpus/power.csv
+gipfeli 2016-07-13,403.30,523.15,104857600,24662771,23.52,/home/user/zz-compress/data/corpus/power.csv
+yappy 2014-03-22 -1,241.08,2031.58,104857600,26317177,25.10,/home/user/zz-compress/data/corpus/power.csv
+yappy 2014-03-22 -12,50.14,2250.22,104857600,22428457,21.39,/home/user/zz-compress/data/corpus/power.csv
+tamp 2.2.4 -10,18.27,188.79,104857600,26714381,25.48,/home/user/zz-compress/data/corpus/power.csv
+tamp 2.2.4 -15,1.25,208.29,104857600,28265522,26.96,/home/user/zz-compress/data/corpus/power.csv
+lizard 2.1 -10,427.45,1216.68,104857600,30629973,29.21,/home/user/zz-compress/data/corpus/power.csv
+lizard 2.1 -12,161.40,1495.07,104857600,25553818,24.37,/home/user/zz-compress/data/corpus/power.csv
+lizard 2.1 -15,54.44,1650.71,104857600,22333281,21.30,/home/user/zz-compress/data/corpus/power.csv
+lizard 2.1 -19,1.91,1590.60,104857600,20968555,20.00,/home/user/zz-compress/data/corpus/power.csv
+lizard 2.1 -20,366.13,762.97,104857600,30741767,29.32,/home/user/zz-compress/data/corpus/power.csv
+lizard 2.1 -22,173.77,967.67,104857600,26191235,24.98,/home/user/zz-compress/data/corpus/power.csv
+lizard 2.1 -29,0.27,1346.78,104857600,19065293,18.18,/home/user/zz-compress/data/corpus/power.csv
+lizard 2.1 -30,375.09,754.38,104857600,22370888,21.33,/home/user/zz-compress/data/corpus/power.csv
+lizard 2.1 -32,153.90,919.59,104857600,18640135,17.78,/home/user/zz-compress/data/corpus/power.csv
+lizard 2.1 -39,2.06,1216.51,104857600,17479457,16.67,/home/user/zz-compress/data/corpus/power.csv
+lizard 2.1 -40,342.80,748.56,104857600,24387958,23.26,/home/user/zz-compress/data/corpus/power.csv
+lizard 2.1 -42,170.08,885.13,104857600,20579242,19.63,/home/user/zz-compress/data/corpus/power.csv
+zstd 1.5.7 --fast --5,376.78,798.43,104857600,29360689,28.00,/home/user/zz-compress/data/corpus/power.csv
+zstd 1.5.7 --fast --3,372.15,798.49,104857600,25382648,24.21,/home/user/zz-compress/data/corpus/power.csv
+zstd 1.5.7 --fast --1,334.53,755.07,104857600,19694955,18.78,/home/user/zz-compress/data/corpus/power.csv
+zstd 1.5.7 -1,319.51,733.00,104857600,15977685,15.24,/home/user/zz-compress/data/corpus/power.csv
+zstd 1.5.7 -2,315.83,682.39,104857600,16330812,15.57,/home/user/zz-compress/data/corpus/power.csv
+zstd 1.5.7 -3,227.34,562.28,104857600,17829733,17.00,/home/user/zz-compress/data/corpus/power.csv
+zstd 1.5.7 -5,109.97,645.27,104857600,16858703,16.08,/home/user/zz-compress/data/corpus/power.csv
+zstd 1.5.7 -7,56.77,782.96,104857600,14889860,14.20,/home/user/zz-compress/data/corpus/power.csv
+zstd 1.5.7 -9,41.19,834.26,104857600,13750039,13.11,/home/user/zz-compress/data/corpus/power.csv
+zstd 1.5.7 -12,15.48,750.41,104857600,13865336,13.22,/home/user/zz-compress/data/corpus/power.csv
+zstd 1.5.7 -15,2.76,747.66,104857600,13924230,13.28,/home/user/zz-compress/data/corpus/power.csv
+zxc 0.13.2 -1,333.98,3075.06,104857600,35855411,34.19,/home/user/zz-compress/data/corpus/power.csv
+zxc 0.13.2 -3,152.62,2265.41,104857600,26927717,25.68,/home/user/zz-compress/data/corpus/power.csv
+zxc 0.13.2 -5,44.90,2570.77,104857600,24358071,23.23,/home/user/zz-compress/data/corpus/power.csv
+zxc 0.13.2 -7,2.76,2474.36,104857600,17102202,16.31,/home/user/zz-compress/data/corpus/power.csv
+libdeflate 1.25 -1,261.77,1479.46,104857600,19097380,18.21,/home/user/zz-compress/data/corpus/power.csv
+libdeflate 1.25 -6,68.11,1265.64,104857600,15350598,14.64,/home/user/zz-compress/data/corpus/power.csv
+libdeflate 1.25 -12,2.52,1261.13,104857600,13490738,12.87,/home/user/zz-compress/data/corpus/power.csv
+zlib-ng 2.3.3 -1,249.80,499.60,104857600,28327955,27.02,/home/user/zz-compress/data/corpus/power.csv
+zlib-ng 2.3.3 -6,51.35,616.11,104857600,16710508,15.94,/home/user/zz-compress/data/corpus/power.csv
+zlib-ng 2.3.3 -9,18.12,581.79,104857600,15288175,14.58,/home/user/zz-compress/data/corpus/power.csv
+zlib 1.3.2 -6,22.53,402.28,104857600,16216655,15.47,/home/user/zz-compress/data/corpus/power.csv

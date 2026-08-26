@@ -45,6 +45,16 @@ only the window, so its footprint is the window plus a small fixed state.
 Measured peak RSS is reported alongside, from `results/baseline_cli.csv`, so the
 real process footprint is visible too.
 
+In block mode the bound holds for every codec by construction: no match can reach
+beyond the block, so the history a decoder must retain is at most one block. The
+two shapes differ in where that history lives. A windowed codec (zstd, brotli,
+lz4) needs `min(window, block)` of history and can stream its output away as it
+goes. A codec that replays matches out of the output buffer itself — misa77
+states plainly that "decompression uses no extra memory" — needs the whole block
+resident, so at 16 MiB blocks it sits exactly at the budget rather than under it.
+That is why misa77 is marked as having no established window in the whole-stream
+runs and only qualifies in block mode.
+
 ## 3. How the numbers were produced
 
 Two measurement paths, for two different jobs.
