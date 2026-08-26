@@ -4,7 +4,7 @@
 Every table prints the results file it was built from. If a table is empty the
 reason is printed rather than the row being dropped silently.
 """
-import argparse, csv, math, pathlib, collections
+import argparse, csv, math, pathlib, collections, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RES = ROOT / "results"
@@ -256,31 +256,50 @@ def t_threads(pattern="lzbench_mt_T*.csv"):
               body, ["---", "---"] + ["--:"] * (len(Ts) + 1))
 
 
-def t_blocksize(all_rows):
-    """What smaller blocks cost in ratio, and what they buy in parallelism."""
+def t_blocksize(all_rows, target=1000.0):
+    """What cutting the stream into independent blocks costs in ratio.
+
+    Listing every codec against every block size is a data dump, not a finding.
+    What a reader has to decide is the block size, so this summarises the cost
+    distribution per size and names the worst case -- a median tells you what to
+    expect, the worst tells you what you are risking.
+    """
     rows = [r for r in all_rows if r["source"] == "lzbench"]
-    blocks = sorted({int(r["block_kib"]) for r in rows}, reverse=True)
-    if len(blocks) < 2:
-        return "_(no block-size sweep present)_"
+    whole = {(r["file"], r["config"]): r["_ratio"]
+             for r in rows if int(r["block_kib"]) == 0}
+    blocks = sorted({int(r["block_kib"]) for r in rows if int(r["block_kib"]) > 0},
+                    reverse=True)
+    if not blocks or not whole:
+        return "_(no block-mode runs to compare against the whole stream)_"
     body = []
     for fname in sorted({r["file"] for r in rows if r["file"] in FILE_LABEL}):
-        for codec in sorted({r["config"] for r in rows
-                             if r["file"] == fname and int(r["block_kib"]) > 0}):
-            cells, base = [], None
-            for b in blocks:
-                sel = [r for r in rows if r["file"] == fname
-                       and r["config"] == codec and int(r["block_kib"]) == b]
-                if not sel:
-                    cells.append("—"); continue
-                v = sel[0]["_ratio"]
-                if base is None:
-                    base = v
-                cells.append(f"{v:.3f}")
-            if base and any(c != "—" for c in cells[1:]):
-                body.append([fname, f"`{codec}`"] + cells)
-    return md(["file", "codec"] + [f"{b} KiB blocks" if b else "whole stream"
-                                   for b in blocks],
-              body, ["---", "---"] + ["--:"] * len(blocks))
+        for b in blocks:
+            deltas = []
+            for r in rows:
+                if r["file"] != fname or int(r["block_kib"]) != b:
+                    continue
+                w = whole.get((fname, r["config"]))
+                if w:
+                    deltas.append((r["_ratio"] / w - 1, r["config"]))
+            if not deltas:
+                continue
+            deltas.sort()
+            med = deltas[len(deltas) // 2][0]
+            worst, worst_cfg = deltas[0]
+            body.append([fname, f"{b} KiB", len(deltas),
+                         f"{100*med:+.1f}%", f"{100*worst:+.1f}%",
+                         f"`{short(worst_cfg)}`"])
+    return md(["file", "block size", "codecs compared", "median ratio change",
+               "worst", "worst codec"],
+              body, ["---", "--:", "--:", "--:", "--:", "---"])
+
+
+VER_RE = re.compile(r"^(?:\d[\w.]*|\d{4}-\d{2}-\d{2})$")
+
+
+def short(config):
+    parts = [t for t in config.split() if not VER_RE.match(t)]
+    return " ".join(parts) if parts else config
 
 
 def t_march(path=RES / "march_native.csv"):
@@ -363,8 +382,10 @@ if __name__ == "__main__":
     parts.append("_source: `results/lzbench_mt_T*.csv`_\n")
     parts.append(t_threads())
 
-    parts.append("\n\n## Ratio cost of smaller blocks\n")
-    parts.append("_source: `results/all_results.csv`_\n")
+    parts.append("\n\n## Ratio cost of independent blocks\n")
+    parts.append("_source: `results/all_results.csv`. Independent blocks are what "
+                 "bound the decoder's memory and allow parallel decode; this is "
+                 "what they cost against compressing the stream whole._\n")
     parts.append(t_blocksize(all_rows))
 
     parts.append("\n\n## Effect of -march=native on the build\n")

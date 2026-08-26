@@ -287,3 +287,109 @@ lzbench,fast,lzbench_fast.csv,silesia.tar,zlib-ng,2.3.3,zlib-ng 2.3.3 -1,1,0,104
 lzbench,fast,lzbench_fast.csv,silesia.tar,zlib-ng,2.3.3,zlib-ng 2.3.3 -6,6,0,104857600,30057424,3.4886,2.2932,57.46,422.91,32768,,RFC 1951,OK,yes
 lzbench,fast,lzbench_fast.csv,silesia.tar,zlib-ng,2.3.3,zlib-ng 2.3.3 -9,9,0,104857600,29540674,3.5496,2.2538,20.46,432.04,32768,,RFC 1951,OK,yes
 lzbench,fast,lzbench_fast.csv,silesia.tar,zlib,1.3.2,zlib 1.3.2 -6,6,0,104857600,29830782,3.5151,2.2759,23.50,310.55,32768,,RFC 1951,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,enwik8,memcpy,,memcpy,,16384,100000000,100000000,1.0,8.0,3057.91,3420.75,16777216,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,enwik8,lz4,1.10.0,lz4 1.10.0,,16384,100000000,57267427,1.7462,4.5814,341.72,1931.75,65536,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,enwik8,lz4,1.10.0,lz4 1.10.0 --fast -3,3,16384,100000000,63572065,1.573,5.0858,403.97,1956.55,65536,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,enwik8,lz4,1.10.0,lz4 1.10.0 --fast -9,9,16384,100000000,77199523,1.2953,6.176,558.55,2078.60,65536,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,enwik8,lz4hc,1.10.0,lz4hc 1.10.0 -1,1,16384,100000000,48696404,2.0535,3.8957,140.83,1602.46,65536,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,enwik8,lz4hc,1.10.0,lz4hc 1.10.0 -4,4,16384,100000000,42982022,2.3266,3.4386,49.39,1718.87,65536,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,enwik8,lz4hc,1.10.0,lz4hc 1.10.0 -9,9,16384,100000000,42219679,2.3686,3.3776,26.98,1781.42,65536,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,enwik8,lz4hc,1.10.0,lz4hc 1.10.0 -12,12,16384,100000000,41929943,2.3849,3.3544,12.56,1694.72,65536,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,enwik8,lzo1x,2.10,lzo1x 2.10 -1,1,16384,100000000,55796724,1.7922,4.4637,260.40,329.67,16777216,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,enwik8,snappy,1.2.2,snappy 1.2.2,,16384,100000000,55933727,1.7878,4.4747,297.64,646.91,16777216,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,enwik8,lzsse4,2019-04-18,lzsse4 2019-04-18 -16,16,16384,100000000,38494448,2.5978,3.0796,7.42,2811.99,65536,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,enwik8,lzsse8,2019-04-18,lzsse8 2019-04-18 -1,1,16384,100000000,41905101,2.3863,3.3524,10.22,2535.82,65536,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,enwik8,lzsse8,2019-04-18,lzsse8 2019-04-18 -16,16,16384,100000000,38739767,2.5813,3.0992,7.06,2675.58,65536,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,enwik8,lzfse,2017-03-08,lzfse 2017-03-08,,16384,100000000,36171236,2.7646,2.8937,45.06,401.48,16777216,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,enwik8,density,0.16.6,density 0.16.6 -2,2,16384,100000000,53746392,1.8606,4.2997,414.02,569.81,16777216,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,enwik8,misa77,0.6.0,misa77 0.6.0 --1,1,16384,100000000,54546516,1.8333,4.3637,189.26,2750.45,16777216,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,enwik8,misa77,0.6.0,misa77 0.6.0 -1,1,16384,100000000,48611540,2.0571,3.8889,35.05,3795.83,16777216,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,enwik8,misa77,0.6.0,misa77 0.6.0 -2,2,16384,100000000,45971774,2.1752,3.6777,31.02,3734.74,16777216,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,enwik8,misa77,0.6.0,misa77 0.6.0 -3,3,16384,100000000,42481933,2.3539,3.3986,8.23,3457.64,16777216,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,enwik8,misa77,0.6.0,misa77 0.6.0 -4,4,16384,100000000,41158259,2.4296,3.2927,3.46,1759.01,16777216,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,enwik8,lzav,5.16,lzav 5.16 -1,1,16384,100000000,44567030,2.2438,3.5654,195.59,928.10,2097152,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,enwik8,lzav,5.16,lzav 5.16 -2,2,16384,100000000,37484654,2.6678,2.9988,20.03,804.27,2097152,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,enwik8,aceapex,1.0.1,aceapex 1.0.1 -1,1,16384,100000000,37794888,2.6459,3.0236,26.60,407.17,16777216,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,enwik8,aceapex,1.0.1,aceapex 1.0.1 -2,2,16384,100000000,37746797,2.6492,3.0197,24.79,411.13,16777216,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,enwik8,lizard,2.1,lizard 2.1 -10,10,16384,100000000,57316416,1.7447,4.5853,254.34,1325.29,65536,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,enwik8,lizard,2.1,lizard 2.1 -12,12,16384,100000000,46598627,2.146,3.7279,89.81,1252.84,65536,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,enwik8,lizard,2.1,lizard 2.1 -15,15,16384,100000000,43990427,2.2732,3.5192,44.70,1304.49,65536,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,enwik8,lizard,2.1,lizard 2.1 -19,19,16384,100000000,41969967,2.3827,3.3576,4.97,1166.54,65536,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,enwik8,lizard,2.1,lizard 2.1 -20,20,16384,100000000,52947931,1.8886,4.2358,199.29,833.96,4194304,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,enwik8,lizard,2.1,lizard 2.1 -22,22,16384,100000000,48167178,2.0761,3.8534,69.70,823.93,4194304,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,enwik8,lizard,2.1,lizard 2.1 -30,30,16384,100000000,46958383,2.1295,3.7567,208.47,643.90,65536,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,enwik8,lizard,2.1,lizard 2.1 -32,32,16384,100000000,43322359,2.3083,3.4658,97.06,673.05,65536,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,enwik8,lizard,2.1,lizard 2.1 -40,40,16384,100000000,43118498,2.3192,3.4495,164.84,591.34,4194304,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,enwik8,lizard,2.1,lizard 2.1 -42,42,16384,100000000,40058482,2.4964,3.2047,64.33,595.36,4194304,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,enwik8,zstd,1.5.7,zstd 1.5.7 --fast --3,3,16384,100000000,56587652,1.7672,4.527,290.63,1053.59,2097152,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,enwik8,zstd,1.5.7,zstd 1.5.7 --fast --1,1,16384,100000000,51633227,1.9367,4.1307,253.36,981.55,524288,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,enwik8,zstd,1.5.7,zstd 1.5.7 -1,1,16384,100000000,40669780,2.4588,3.2536,235.34,865.05,524288,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,enwik8,zstd,1.5.7,zstd 1.5.7 -2,2,16384,100000000,37352653,2.6772,2.9882,166.51,635.61,1048576,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,enwik8,zstd,1.5.7,zstd 1.5.7 -3,3,16384,100000000,35452240,2.8207,2.8362,126.33,543.39,2097152,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,enwik8,zstd,1.5.7,zstd 1.5.7 -5,5,16384,100000000,33750651,2.9629,2.7001,71.18,501.43,2097152,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,enwik8,zstd,1.5.7,zstd 1.5.7 -7,7,16384,100000000,32066371,3.1185,2.5653,40.02,502.53,2097152,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,enwik8,zstd,1.5.7,zstd 1.5.7 -9,9,16384,100000000,31230313,3.202,2.4984,25.86,444.44,4194304,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,enwik8,zstd,1.5.7,zstd 1.5.7 -12,12,16384,100000000,30545817,3.2738,2.4437,10.35,449.77,4194304,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,enwik8,zstd,1.5.7,zstd 1.5.7 -15,15,16384,100000000,29702606,3.3667,2.3762,1.96,302.89,4194304,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,enwik8,zstd,1.5.7,zstd 1.5.7 -19,19,16384,100000000,27473746,3.6398,2.1979,1.12,299.01,8388608,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,enwik8,zxc,0.13.2,zxc 0.13.2 -1,1,16384,100000000,89686368,1.115,7.1749,601.23,3170.26,2097152,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,enwik8,zxc,0.13.2,zxc 0.13.2 -3,3,16384,100000000,52051844,1.9212,4.1641,82.28,2130.38,2097152,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,enwik8,zxc,0.13.2,zxc 0.13.2 -5,5,16384,100000000,46851713,2.1344,3.7481,45.22,2145.98,2097152,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,enwik8,zxc,0.13.2,zxc 0.13.2 -7,7,16384,100000000,36887271,2.711,2.951,8.58,1520.31,2097152,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,enwik8,libdeflate,1.25,libdeflate 1.25 -1,1,16384,100000000,39137763,2.5551,3.131,136.50,565.53,32768,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,enwik8,libdeflate,1.25,libdeflate 1.25 -6,6,16384,100000000,36594831,2.7326,2.9276,54.73,600.05,32768,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,enwik8,libdeflate,1.25,libdeflate 1.25 -12,12,16384,100000000,35108493,2.8483,2.8087,4.83,600.99,32768,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,enwik8,zlib-ng,2.3.3,zlib-ng 2.3.3 -6,6,16384,100000000,36882535,2.7113,2.9506,44.00,306.20,32768,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,gharchive.ndjson,memcpy,,memcpy,,16384,104857600,104857600,1.0,8.0,3395.55,3444.27,16777216,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,gharchive.ndjson,lz4,1.10.0,lz4 1.10.0,,16384,104857600,22099113,4.7449,1.686,724.73,2862.34,65536,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,gharchive.ndjson,lz4,1.10.0,lz4 1.10.0 --fast -3,3,16384,104857600,23346779,4.4913,1.7812,785.29,2882.30,65536,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,gharchive.ndjson,lz4,1.10.0,lz4 1.10.0 --fast -9,9,16384,104857600,27981060,3.7474,2.1348,888.15,2904.82,65536,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,gharchive.ndjson,lz4hc,1.10.0,lz4hc 1.10.0 -1,1,16384,104857600,19919648,5.264,1.5197,354.66,2793.78,65536,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,gharchive.ndjson,lz4hc,1.10.0,lz4hc 1.10.0 -4,4,16384,104857600,17238168,6.0829,1.3152,137.14,3058.14,65536,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,gharchive.ndjson,lz4hc,1.10.0,lz4hc 1.10.0 -9,9,16384,104857600,17025240,6.1589,1.2989,80.28,3115.25,65536,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,gharchive.ndjson,lz4hc,1.10.0,lz4hc 1.10.0 -12,12,16384,104857600,16950565,6.1861,1.2932,24.10,3227.32,65536,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,gharchive.ndjson,lzo1x,2.10,lzo1x 2.10 -1,1,16384,104857600,26161893,4.008,1.996,626.79,776.98,16777216,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,gharchive.ndjson,snappy,1.2.2,snappy 1.2.2,,16384,104857600,25509469,4.1105,1.9462,751.74,1600.54,16777216,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,gharchive.ndjson,lzsse4,2019-04-18,lzsse4 2019-04-18 -16,16,16384,104857600,18003093,5.8244,1.3735,9.31,4118.38,65536,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,gharchive.ndjson,lzsse8,2019-04-18,lzsse8 2019-04-18 -1,1,16384,104857600,18909397,5.5453,1.4427,13.09,4158.59,65536,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,gharchive.ndjson,lzsse8,2019-04-18,lzsse8 2019-04-18 -16,16,16384,104857600,17937671,5.8457,1.3685,8.99,4054.71,65536,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,gharchive.ndjson,lzfse,2017-03-08,lzfse 2017-03-08,,16384,104857600,12135907,8.6403,0.9259,95.04,1139.47,16777216,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,gharchive.ndjson,density,0.16.6,density 0.16.6 -2,2,16384,104857600,33119716,3.166,2.5268,452.97,621.78,16777216,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,gharchive.ndjson,misa77,0.6.0,misa77 0.6.0 --1,1,16384,104857600,26211743,4.0004,1.9998,401.94,4669.87,16777216,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,gharchive.ndjson,misa77,0.6.0,misa77 0.6.0 -1,1,16384,104857600,22841015,4.5908,1.7426,88.50,5228.92,16777216,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,gharchive.ndjson,misa77,0.6.0,misa77 0.6.0 -2,2,16384,104857600,22339205,4.6939,1.7043,76.00,5023.96,16777216,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,gharchive.ndjson,misa77,0.6.0,misa77 0.6.0 -3,3,16384,104857600,21363581,4.9082,1.6299,9.63,5143.76,16777216,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,gharchive.ndjson,misa77,0.6.0,misa77 0.6.0 -4,4,16384,104857600,13549330,7.739,1.0337,3.56,3603.87,16777216,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,gharchive.ndjson,lzav,5.16,lzav 5.16 -1,1,16384,104857600,12763887,8.2152,0.9738,674.62,2464.66,2097152,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,gharchive.ndjson,lzav,5.16,lzav 5.16 -2,2,16384,104857600,10846593,9.6673,0.8275,75.08,2649.57,2097152,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,gharchive.ndjson,aceapex,1.0.1,aceapex 1.0.1 -1,1,16384,104857600,11179487,9.3795,0.8529,95.73,1154.36,16777216,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,gharchive.ndjson,aceapex,1.0.1,aceapex 1.0.1 -2,2,16384,104857600,11054701,9.4853,0.8434,66.79,1151.05,16777216,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,gharchive.ndjson,lizard,2.1,lizard 2.1 -10,10,16384,104857600,22097198,4.7453,1.6859,553.34,2071.53,65536,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,gharchive.ndjson,lizard,2.1,lizard 2.1 -12,12,16384,104857600,18702518,5.6066,1.4269,177.96,2231.36,65536,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,gharchive.ndjson,lizard,2.1,lizard 2.1 -15,15,16384,104857600,17577586,5.9654,1.3411,88.21,2339.83,65536,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,gharchive.ndjson,lizard,2.1,lizard 2.1 -19,19,16384,104857600,17107661,6.1293,1.3052,2.54,2333.88,65536,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,gharchive.ndjson,lizard,2.1,lizard 2.1 -20,20,16384,104857600,16850044,6.223,1.2856,587.80,1786.50,4194304,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,gharchive.ndjson,lizard,2.1,lizard 2.1 -22,22,16384,104857600,13430460,7.8074,1.0247,270.21,1960.08,4194304,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,gharchive.ndjson,lizard,2.1,lizard 2.1 -30,30,16384,104857600,19178629,5.4674,1.4632,439.45,1257.28,65536,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,gharchive.ndjson,lizard,2.1,lizard 2.1 -32,32,16384,104857600,16913755,6.1995,1.2904,190.76,1421.66,65536,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,gharchive.ndjson,lizard,2.1,lizard 2.1 -40,40,16384,104857600,13860981,7.5649,1.0575,451.84,1257.50,4194304,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,gharchive.ndjson,lizard,2.1,lizard 2.1 -42,42,16384,104857600,11198473,9.3636,0.8544,237.51,1384.76,4194304,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,gharchive.ndjson,zstd,1.5.7,zstd 1.5.7 --fast --3,3,16384,104857600,15788517,6.6414,1.2046,682.41,1770.41,2097152,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,gharchive.ndjson,zstd,1.5.7,zstd 1.5.7 --fast --1,1,16384,104857600,14984250,6.9979,1.1432,620.25,1754.51,524288,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,gharchive.ndjson,zstd,1.5.7,zstd 1.5.7 -1,1,16384,104857600,11937523,8.7839,0.9108,592.33,1550.67,524288,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,gharchive.ndjson,zstd,1.5.7,zstd 1.5.7 -2,2,16384,104857600,11042943,9.4954,0.8425,487.84,1474.48,1048576,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,gharchive.ndjson,zstd,1.5.7,zstd 1.5.7 -3,3,16384,104857600,10082386,10.4001,0.7692,422.67,1439.87,2097152,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,gharchive.ndjson,zstd,1.5.7,zstd 1.5.7 -5,5,16384,104857600,9471957,11.0703,0.7227,173.07,1373.14,2097152,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,gharchive.ndjson,zstd,1.5.7,zstd 1.5.7 -7,7,16384,104857600,9035657,11.6049,0.6894,114.87,1482.74,2097152,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,gharchive.ndjson,zstd,1.5.7,zstd 1.5.7 -9,9,16384,104857600,8507204,12.3257,0.649,87.71,1499.70,4194304,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,gharchive.ndjson,zstd,1.5.7,zstd 1.5.7 -12,12,16384,104857600,8410590,12.4673,0.6417,39.19,1486.87,4194304,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,gharchive.ndjson,zstd,1.5.7,zstd 1.5.7 -15,15,16384,104857600,8252342,12.7064,0.6296,6.42,1422.51,4194304,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,gharchive.ndjson,zstd,1.5.7,zstd 1.5.7 -19,19,16384,104857600,7232712,14.4977,0.5518,2.70,1453.74,8388608,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,gharchive.ndjson,zxc,0.13.2,zxc 0.13.2 -1,1,16384,104857600,27762969,3.7769,2.1181,629.16,3897.76,2097152,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,gharchive.ndjson,zxc,0.13.2,zxc 0.13.2 -3,3,16384,104857600,20558668,5.1004,1.5685,276.72,2991.87,2097152,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,gharchive.ndjson,zxc,0.13.2,zxc 0.13.2 -5,5,16384,104857600,19066419,5.4996,1.4547,164.07,3124.03,2097152,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,gharchive.ndjson,zxc,0.13.2,zxc 0.13.2 -7,7,16384,104857600,14660552,7.1524,1.1185,6.97,2219.20,2097152,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,gharchive.ndjson,libdeflate,1.25,libdeflate 1.25 -1,1,16384,104857600,17630305,5.9476,1.3451,256.53,1251.78,32768,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,gharchive.ndjson,libdeflate,1.25,libdeflate 1.25 -6,6,16384,104857600,15437944,6.7922,1.1778,115.37,1208.86,32768,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,gharchive.ndjson,libdeflate,1.25,libdeflate 1.25 -12,12,16384,104857600,14804348,7.0829,1.1295,3.52,1212.52,32768,,block size 16384 KiB,OK,yes
+lzbench,fastblock,lzbench_fastblock_b16384.csv,gharchive.ndjson,zlib-ng,2.3.3,zlib-ng 2.3.3 -6,6,16384,104857600,15580681,6.73,1.1887,109.63,631.57,32768,,block size 16384 KiB,OK,yes

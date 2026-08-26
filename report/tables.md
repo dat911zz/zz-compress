@@ -14,8 +14,8 @@ _source: `results/all_results.csv` (within the 16 MiB decoder budget)_
 | **≥ 1 000** | `zxc 0.13.2 -7` | 2.711 | 2.951 | 1 554 |
 | **≥ 700** | `zxc 0.13.2 -7` | 2.711 | 2.951 | 1 554 |
 | **≥ 400** | `zstd 1.5.7 -12` | 3.296 | 2.427 | 417 |
-| **≥ 200** | `zstd 1.5.7 -15` | 3.398 | 2.354 | 381 |
-| **any speed** | `zstd 1.5.7 -15` | 3.398 | 2.354 | 381 |
+| **≥ 200** | `zstd 1.5.7 -19` | 3.640 | 2.198 | 299 |
+| **any speed** | `zstd 1.5.7 -19` | 3.640 | 2.198 | 299 |
 
 ### gharchive.ndjson (GitHub event log)
 
@@ -23,11 +23,11 @@ _source: `results/all_results.csv` (within the 16 MiB decoder budget)_
 |---|---|--:|--:|--:|
 | **≥ 2 000** | `lzav 5.16 -2` | 10.983 | 0.728 | 2 520 |
 | **≥ 1 500** | `zstd 1.5.7 -7` | 11.733 | 0.682 | 1 551 |
-| **≥ 1 000** | `zstd 1.5.7 -15` | 13.009 | 0.615 | 1 446 |
-| **≥ 700** | `zstd 1.5.7 -15` | 13.009 | 0.615 | 1 446 |
-| **≥ 400** | `zstd 1.5.7 -15` | 13.009 | 0.615 | 1 446 |
-| **≥ 200** | `zstd 1.5.7 -15` | 13.009 | 0.615 | 1 446 |
-| **any speed** | `zstd 1.5.7 -15` | 13.009 | 0.615 | 1 446 |
+| **≥ 1 000** | `zstd 1.5.7 -19` | 14.498 | 0.552 | 1 454 |
+| **≥ 700** | `zstd 1.5.7 -19` | 14.498 | 0.552 | 1 454 |
+| **≥ 400** | `zstd 1.5.7 -19` | 14.498 | 0.552 | 1 454 |
+| **≥ 200** | `zstd 1.5.7 -19` | 14.498 | 0.552 | 1 454 |
+| **any speed** | `zstd 1.5.7 -19` | 14.498 | 0.552 | 1 454 |
 
 ### power.csv (numeric time-series)
 
@@ -62,28 +62,34 @@ _source: `results/all_results.csv` (within the 16 MiB decoder budget)_
 | config | ratio | bits/byte | compress MB/s | decode MB/s | decoder window |
 |---|--:|--:|--:|--:|--:|
 | `zxc 0.13.2 -1` | 1.115 | 7.175 | 633.2 | 3 986 | 2048 KiB |
+| `misa77 0.6.0 -1` | 2.057 | 3.889 | 35.0 | 3 796 | 16384 KiB |
+| `misa77 0.6.0 -2` | 2.175 | 3.678 | 31.0 | 3 735 | 16384 KiB |
+| `misa77 0.6.0 -3` | 2.354 | 3.399 | 8.2 | 3 458 | 16384 KiB |
 | `lzsse4 2019-04-18 -16` | 2.599 | 3.078 | 3.0 | 2 843 | 64 KiB |
 | `zxc 0.13.2 -7` | 2.711 | 2.951 | 8.3 | 1 554 | 2048 KiB |
 | `libdeflate 1.25 -12` | 2.849 | 2.808 | 4.9 | 604 | 32 KiB |
 | `zstd 1.5.7 -5` | 2.967 | 2.696 | 64.5 | 513 | 2048 KiB |
 | `zstd 1.5.7 -7` | 3.127 | 2.558 | 35.0 | 511 | 2048 KiB |
-| `zstd 1.5.7 -9` | 3.218 | 2.486 | 24.0 | 428 | 4096 KiB |
+| `zstd 1.5.7 -12` | 3.274 | 2.444 | 10.3 | 450 | 4096 KiB |
 | `zstd 1.5.7 -12` | 3.296 | 2.427 | 8.6 | 417 | 4096 KiB |
 | `zstd 1.5.7 -15` | 3.398 | 2.354 | 1.9 | 381 | 4096 KiB |
+| `zstd 1.5.7 -19` | 3.640 | 2.198 | 1.1 | 299 | 8192 KiB |
 
 ### gharchive.ndjson (GitHub event log)
 
 | config | ratio | bits/byte | compress MB/s | decode MB/s | decoder window |
 |---|--:|--:|--:|--:|--:|
+| `misa77 0.6.0 -1` | 4.591 | 1.743 | 88.5 | 5 229 | 16384 KiB |
+| `misa77 0.6.0 -3` | 4.908 | 1.630 | 9.6 | 5 144 | 16384 KiB |
 | `lzsse4 2019-04-18 -16` | 5.830 | 1.372 | 3.5 | 4 436 | 64 KiB |
 | `lzsse8 2019-04-18 -16` | 5.851 | 1.367 | 4.2 | 4 325 | 64 KiB |
-| `lz4hc 1.10.0 -4` | 6.089 | 1.314 | 137.9 | 3 205 | 64 KiB |
-| `lz4hc 1.10.0 -9` | 6.166 | 1.298 | 78.3 | 3 064 | 64 KiB |
-| `lzav 5.16 -1` | 8.584 | 0.932 | 699.8 | 2 557 | 2048 KiB |
+| `misa77 0.6.0 -4` | 7.739 | 1.034 | 3.6 | 3 604 | 16384 KiB |
+| `lzav 5.16 -2` | 9.667 | 0.828 | 75.1 | 2 650 | 2048 KiB |
 | `lzav 5.16 -2` | 10.983 | 0.728 | 89.6 | 2 520 | 2048 KiB |
 | `zstd 1.5.7 -7` | 11.733 | 0.682 | 124.3 | 1 551 | 2048 KiB |
+| `zstd 1.5.7 -9` | 12.326 | 0.649 | 87.7 | 1 500 | 4096 KiB |
 | `zstd 1.5.7 -12` | 12.731 | 0.628 | 43.9 | 1 491 | 4096 KiB |
-| `zstd 1.5.7 -15` | 13.009 | 0.615 | 6.9 | 1 446 | 4096 KiB |
+| `zstd 1.5.7 -19` | 14.498 | 0.552 | 2.7 | 1 454 | 8192 KiB |
 
 ### power.csv (numeric time-series)
 
@@ -146,11 +152,14 @@ _source: `results/lzbench_mt_T*.csv`_
 _(no results/lzbench_mt_T*.csv present)_
 
 
-## Ratio cost of smaller blocks
+## Ratio cost of independent blocks
 
-_source: `results/all_results.csv`_
+_source: `results/all_results.csv`. Independent blocks are what bound the decoder's memory and allow parallel decode; this is what they cost against compressing the stream whole._
 
-_(no block-size sweep present)_
+| file | block size | codecs compared | median ratio change | worst | worst codec |
+|---|--:|--:|--:|--:|---|
+| enwik8 | 16384 KiB | 50 | -0.0% | -1.2% | `lzav -2` |
+| gharchive.ndjson | 16384 KiB | 50 | -0.1% | -12.0% | `lzav -2` |
 
 
 ## Effect of -march=native on the build

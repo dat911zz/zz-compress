@@ -2,3 +2,5 @@
 
 ######## fast tier at 16 MiB independent blocks -- the budget-clean frontier ######## 16:59:36
 == [fastblock] enwik8 (100000000 bytes)
+== [fastblock] gharchive.ndjson (104857600 bytes)
+== [fastblock] power.csv (104857600 bytes)
