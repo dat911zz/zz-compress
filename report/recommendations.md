@@ -9,12 +9,12 @@ _Within a 16 MiB decoder window  at a 1 000 MB/s per-core decode floor. Source: 
 
 | what | configuration | ratio | decode MB/s | format maturity |
 |---|---|--:|--:|---|
-| best ratio at the target | `zstd 1.5.7 -15` | 13.009 | 1 446 | stable format, widely deployed |
-| best ratio at the target, stable format only | `zstd 1.5.7 -15` | 13.009 | 1 446 | stable format, widely deployed |
-| best ratio at any speed | `zstd 1.5.7 -15` | 13.009 | 1 446 | stable format, widely deployed |
+| best ratio at the target | `zstd 1.5.7 -19` | 14.498 | 1 454 | stable format, widely deployed |
+| best ratio at the target, stable format only | `zstd 1.5.7 -19` | 14.498 | 1 454 | stable format, widely deployed |
+| best ratio at any speed | `zstd 1.5.7 -19` | 14.498 | 1 454 | stable format, widely deployed |
 
 ```
-zstd -15 -T1 -c < in > out   /   zstd -dc < in > out
+zstd -19 -T1 -c < in > out   /   zstd -dc < in > out
 ```
 
 
@@ -24,7 +24,7 @@ zstd -15 -T1 -c < in > out   /   zstd -dc < in > out
 |---|---|--:|--:|---|
 | best ratio at the target | `libdeflate 1.25 -12` | 7.773 | 1 261 | output is standard DEFLATE — any gzip/zlib reader decodes it |
 | best ratio at the target, stable format only | `libdeflate 1.25 -12` | 7.773 | 1 261 | output is standard DEFLATE — any gzip/zlib reader decodes it |
-| best ratio at any speed | `libdeflate 1.25 -12` | 7.773 | 1 261 | output is standard DEFLATE — any gzip/zlib reader decodes it |
+| best ratio at any speed | `zstd 1.5.7 -19` | 9.864 | 691 | stable format, widely deployed |
 
 ```
 libdeflate-gzip -12 (or libdeflate's API); output is plain DEFLATE
@@ -36,11 +36,11 @@ libdeflate-gzip -12 (or libdeflate's API); output is plain DEFLATE
 | what | configuration | ratio | decode MB/s | format maturity |
 |---|---|--:|--:|---|
 | best ratio at the target | `zxc 0.13.2 -7` | 2.711 | 1 554 | pre-1.0 library, no CLI here — promising, but pin a version and re-measure |
-| best ratio at the target, stable format only | `lz4hc 1.10.0 -9` | 2.369 | 1 797 | stable format, widely deployed |
-| best ratio at any speed | `zstd 1.5.7 -15` | 3.398 | 381 | stable format, widely deployed |
+| best ratio at the target, stable format only | `lz4hc 1.10.0 -12` | 2.385 | 1 695 | stable format, widely deployed |
+| best ratio at any speed | `zstd 1.5.7 -19` | 3.640 | 299 | stable format, widely deployed |
 
 ```
-lz4 -9 -c < in > out   /   lz4 -dc < in > out
+lz4 -12 -c < in > out   /   lz4 -dc < in > out
 ```
 
 
@@ -49,10 +49,10 @@ lz4 -9 -c < in > out   /   lz4 -dc < in > out
 | what | configuration | ratio | decode MB/s | format maturity |
 |---|---|--:|--:|---|
 | best ratio at the target | `lizard 2.1 -29` | 3.595 | 1 126 | library with a CLI upstream, format stable since 2.0 but little deployed |
-| best ratio at the target, stable format only | `lz4hc 1.10.0 -9` | 3.046 | 2 469 | stable format, widely deployed |
-| best ratio at any speed | `zstd 1.5.7 -15` | 4.244 | 622 | stable format, widely deployed |
+| best ratio at the target, stable format only | `lz4hc 1.10.0 -12` | 3.066 | 2 359 | stable format, widely deployed |
+| best ratio at any speed | `zstd 1.5.7 -19` | 4.578 | 579 | stable format, widely deployed |
 
 ```
-lz4 -9 -c < in > out   /   lz4 -dc < in > out
+lz4 -12 -c < in > out   /   lz4 -dc < in > out
 ```
 

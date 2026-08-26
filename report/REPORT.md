@@ -120,27 +120,24 @@ direction 88% of the time** (`results/ratio_speed_correlation.json`).
 
 The consequence for the brief is direct:
 
-What the floor actually costs, per corpus:
+What the floor actually costs is in **`report/tables.md` → "What the decode
+floor costs"**, regenerated from `results/` on every run. That table is not
+reproduced here by hand, and deliberately so: an earlier draft of it went stale
+the moment higher zstd levels entered the measurement, and nothing would have
+caught that. The shape of the answer, which is stable:
 
-| corpus | best at ≥ 1 GB/s | ratio | best at any speed | ratio | cost of the floor |
-|---|---|--:|---|--:|--:|
-| enwik8 — Wikipedia XML | `zxc -7` | 2.711 | `zstd -15` | 3.398 | **−20%** |
-| gharchive.ndjson — event log | `zstd -15` | 13.009 | `zstd -15` | 13.009 | **0%** |
-| power.csv — numeric time-series | `libdeflate -12` | 7.773 | `libdeflate -12` | 7.773 | **0%** |
-| silesia.tar — mixed | `lizard -29` | 3.595 | `zstd -15` | 4.244 | **−15%** |
+* On the **repetitive event log the floor is free** — the highest-ratio
+  configuration in the whole study also decodes above 1 GB/s, so there is no
+  trade-off to make.
+* On **dense text, numeric CSV and the mixed corpus it costs about 20–26%** of
+  the ratio available at any speed.
+* The four corpora have **four different winners**. A single recommended
+  configuration cannot serve them, which is why §5 gives one per data shape.
 
-**On two of the four corpora the 1 GB/s floor is free**: the highest-ratio
-configuration in the whole tier already clears it. On dense text and on the mixed
-binary corpus it costs 15–20%.
-
-Note also that the four corpora have four different winners. A single
-recommended configuration cannot serve them, which is why §5 gives one per data
-shape rather than one overall.
-
-The asymmetry the brief asks for is visible throughout that table: `lizard -29`
-compresses at 1.1 MB/s, `libdeflate -12` at 2.5 MB/s, `lzsse4 -16` at 0.9 MB/s.
-These are encoders nobody would run interactively, paired with decoders above
-1 GB/s — which is exactly the shape a write-once, read-many system wants.
+The asymmetry the brief asks for is visible throughout: `lizard -29` compresses
+at 1.1 MB/s, `libdeflate -12` at 2.5 MB/s, `lzsse4 -16` at 0.9 MB/s. These are
+encoders nobody would run interactively, paired with decoders above 1 GB/s —
+exactly the shape a write-once, read-many system wants.
 
 ### 4.2 The 16 MiB budget binds zstd at level 19
 
@@ -227,6 +224,38 @@ Note also that the dictionary is resident in the decoder and counts against the
 16 MiB budget. At 16 KiB it is negligible against the budget and already captures
 most of the gain.
 
+
+### 4.5 Bounding the decoder's memory is nearly free; bounding it hard is not
+
+Independent blocks are what give the decoder a bounded footprint and make
+parallel decode possible. The question is what they cost, and the answer depends
+entirely on how small the blocks are.
+
+At **16 MiB blocks** — the size the memory budget allows — they cost essentially
+nothing. Comparing every codec measured both ways
+(`results/lzbench_fastblock_b16384.csv` against `results/lzbench_fast.csv`):
+
+| corpus | codecs compared | median ratio change | worst | worst codec |
+|---|--:|--:|--:|---|
+| enwik8 | 50 | −0.0% | −1.2% | `lzav -2` |
+| gharchive.ndjson | 50 | −0.1% | −12.0% | `lzav -2` |
+| power.csv | 50 | −0.0% | −0.4% | `misa77 -4` |
+| silesia.tar | 50 | −0.0% | −0.8% | `lzav -2` |
+
+The median is zero to one decimal place on every corpus. The one large loss is
+instructive rather than alarming: `lzav` has a 2 MiB window and was reaching
+long-range repeats in the event log that a block boundary now cuts. Codecs whose
+window is already far below the block size lose nothing, because the boundary
+takes away matches they could never have made.
+
+At **64 KiB blocks** the picture inverts — §4.4 measures a 30% loss on the event
+log — because now the boundary is cutting matches the codec would certainly have
+made. That is the regime where a trained dictionary stops being an optimisation
+and becomes the main lever.
+
+So the deployment shape falls out of the measurements rather than being a
+judgement call: take 16 MiB blocks, get the memory bound and parallel decode for
+free, and reach for a dictionary only if something forces the blocks smaller.
 
 ## 5. Recommended configurations
 
