@@ -29,16 +29,18 @@ SET="${SET:-memcpy/lz4/lz4hc,9/lzsse4,16/lzsse8,16/zxc,1,5,7/misa77,1,3/lizard,1
 
 mkdir -p "$WORK" "$FILT" "$(dirname "$OUT")"
 
-# median wall time of running `filters <args>` over a file, in seconds
-time_filter() {
-  local args="$1" in="$2" reps="$3"
-  local -a t=(); local i s e q
-  q=$(printf '%q ' $args)
-  for ((i=0; i<reps; i++)); do
-    s=$(NOW); eval "$PIN $F $q < '$in' > '$WORK/inv.bin'" 2>/dev/null; e=$(NOW)
-    t+=( "$(awk -v s="$s" -v e="$e" 'BEGIN{printf "%.9f",(e-s)/1e9}')" )
-  done
-  median "${t[@]}"
+# In-memory throughput of the inverse filter, in MB/s.
+#
+# Timing the stream mode instead would include two syscall-driven copies; a bare
+# `cat` on this machine tops out around 1.1 GB/s, so a pipe-timed filter can
+# never appear to clear a 1 GB/s target no matter how fast the transform is.
+# `filters bench` runs the transform over a buffer it already holds, which is
+# what a decoder does, and matches how lzbench times the codec it is paired with.
+inverse_mbs() {
+  local args="$1" file="$2" reps="$3"
+  local op rest
+  read -r op rest <<< "$args"
+  $PIN "$F" bench "$op" "$file" $rest "$reps" 2>/dev/null | cut -d, -f5
 }
 
 # file | forward filter | inverse filter   ("-" = no filter, the baseline)
@@ -74,8 +76,7 @@ for spec in "${CASES[@]}"; do
     if ! cmp -s <(eval "$F $(printf '%q ' $inv) < '$target'") "$src"; then
       echo "  ROUNDTRIP FAIL: $fname '$fwd' -> '$inv'"; continue
     fi
-    it=$(time_filter "$inv" "$target" "$REPS")
-    inv_speed=$(mbps "$orig" "$it")
+    inv_speed=$(inverse_mbs "$inv" "$target" "$REPS")
   fi
 
   echo "== $fname  filter='${ftag}'  inverse=${inv_speed:-n/a} MB/s"
