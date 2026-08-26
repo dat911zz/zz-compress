@@ -334,7 +334,30 @@ The real ceiling is measured, not derived, and it is in the next section.
 
 ### 6.4 The measured ceiling
 
-_Filled from the ceiling runs once those stages complete._
+The ceiling is measured, not derived: the strongest coders available were run on
+the same 10 MiB samples as the frontier they are compared with, since ratio
+depends on input size. Full table in **`report/tables.md` → "Distance to the
+empirical ceiling"**; the shape of it:
+
+**A decoder held to 1 GB/s reaches roughly half to four fifths of the ratio the
+strongest coder achieves, and runs about a thousand times faster.** On the event
+log it reaches 78%; on dense text 56%; on the numeric CSV 49%.
+
+The speed column is the part worth sitting with. `kanzi -9` decodes at
+**1.13 MB/s** on enwik8. That is not a tuning failure — it is what §6.1 predicts.
+Its decoder has to rebuild the same probability distribution the encoder used for
+every symbol, in order, which means running the model. An LZ decoder runs no
+model at all, and the ~1300× difference is the price of that difference in kind.
+
+So the honest answer to "how much is left on the table" is: between a fifth and a
+half of the ratio, and it is not reachable at any decode speed remotely near the
+target. Nothing in the asymmetric toolbox closes it, because everything in that
+toolbox works by moving cost to the encoder, and the cost in question is on the
+decoder by construction.
+
+What *is* reachable is covered in §4.3 and §4.5: a cheap invertible pre-filter
+and a well-chosen block size move the frontier itself, and on structured data
+they are worth more than any codec swap.
 
 ## 7. What would change these recommendations
 

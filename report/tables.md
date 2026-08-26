@@ -211,12 +211,12 @@ _(results/dictionary.csv not present)_
 
 _source: `results/all_results.csv`, ceiling runs on 10 MiB samples_
 
-| corpus | strongest coder measured | its ratio | its decode MB/s | best within 16 MiB | % of ceiling | best at ≥ 1 GB/s | % of ceiling |
-|---|---|--:|--:|--:|--:|--:|--:|
-| enwik8 (10 MiB) | `kanzi 2.5.3 -9` | 4.763 | 1 | 3.709 | 78% | 2.690 | 56% |
-| gharchive (10 MiB) | `kanzi 2.5.3 -9` | 17.265 | 2 | 14.701 | 85% | 13.460 | 78% |
-| power (10 MiB) | `kanzi 2.5.3 -9` | 15.277 | 2 | 10.098 | 66% | 7.488 | 49% |
-| silesia (10 MiB) | `zstd 1.5.7 -19` | 3.507 | 356 | 3.507 | 100% | 2.686 | 77% |
+| corpus | strongest coder measured | its ratio | its decode MB/s | best at ≥ 1 GB/s | ratio | % of ceiling | decode speed-up |
+|---|---|--:|--:|---|--:|--:|--:|
+| enwik8 (10 MiB) | `kanzi -9` | 4.763 | 1.13 | `zxc -7` | 2.690 | **56%** | 1 305x |
+| gharchive (10 MiB) | `kanzi -9` | 17.265 | 1.62 | `zstd -d24 -22` | 13.460 | **78%** | 1 094x |
+| power (10 MiB) | `kanzi -9` | 15.277 | 1.50 | `libdeflate -12` | 7.488 | **49%** | 808x |
+| silesia (10 MiB) | `zstd -19` | 3.507 | 356.32 | `zxc -7` | 2.686 | **77%** | 5x |
 
 
 ## Parallel decode of independent blocks

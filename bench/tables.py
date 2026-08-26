@@ -253,15 +253,16 @@ def t_ceiling(all_rows, target=1000.0):
         fa = max(anyspeed, key=lambda r: r["_ratio"]) if anyspeed else None
         body.append([
             f"{stem} (10 MiB)",
-            f"`{best['config']}`", f"{best['_ratio']:.3f}", f"{best['_d']:,.0f}".replace(",", " "),
-            f"{fa['_ratio']:.3f}" if fa else "—",
-            f"{fa['_ratio']/best['_ratio']*100:.0f}%" if fa else "—",
+            f"`{short(best['config'])}`", f"{best['_ratio']:.3f}",
+            f"{best['_d']:,.2f}".replace(",", " "),
+            f"`{short(f1['config'])}`" if f1 else "—",
             f"{f1['_ratio']:.3f}" if f1 else "—",
-            f"{f1['_ratio']/best['_ratio']*100:.0f}%" if f1 else "—",
+            f"**{f1['_ratio']/best['_ratio']*100:.0f}%**" if f1 else "—",
+            f"{f1['_d']/best['_d']:,.0f}x".replace(",", " ") if f1 else "—",
         ])
     return md(["corpus", "strongest coder measured", "its ratio", "its decode MB/s",
-               "best within 16 MiB", "% of ceiling", "best at ≥ 1 GB/s", "% of ceiling"],
-              body, ["---", "---", "--:", "--:", "--:", "--:", "--:", "--:"])
+               "best at ≥ 1 GB/s", "ratio", "% of ceiling", "decode speed-up"],
+              body, ["---", "---", "--:", "--:", "---", "--:", "--:", "--:"])
 
 
 def t_threads(pattern="lzbench_mt_T*.csv"):
