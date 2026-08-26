@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Re-run the stages that did not produce usable data the first time.
+#
+# Two gaps, both from mistakes made while the pipeline was running rather than
+# from anything about the codecs:
+#
+#   * zpaq -- the round-trip splitter was added without -F,, so awk counted
+#     whitespace fields on comma-separated rows and the NF guard rejected every
+#     one. The stage wrote a header and nothing else.
+#   * ceiling on silesia.10m -- the results file was rewritten in place to strip
+#     ERROR lines while lzbench still held it open for append. Replacing the
+#     inode sent the remaining appends to the unlinked original. Filtering
+#     belongs in the collector, not in the results file.
+#
+# Run this only once the timing-sensitive stages are done: the ceiling codecs
+# decode at single-digit MB/s and would otherwise contend with them.
+set -uo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT"
+
+if pgrep -f run_all.sh >/dev/null; then
+  echo "run_all.sh is still running -- refusing to contend with it." >&2
+  echo "Re-run bench/catchup.sh once it has finished." >&2
+  exit 1
+fi
+
+echo "######## catch-up: zpaq ceiling on the 10 MiB samples ########"
+CORPUS=data/samples TIER=zpaq bash bench/bench_lzbench.sh
+
+echo "######## catch-up: ceiling on silesia.10m ########"
+CORPUS=data/samples TIER=ceiling FILES="silesia.10m" \
+  OUT=results/lzbench_ceiling_silesia.csv bash bench/bench_lzbench.sh
+
+echo "######## re-collect ########"
+python3 bench/collect.py && python3 bench/plot.py && python3 bench/tables.py \
+  && python3 bench/recommend.py && python3 bench/verify.py
