@@ -189,8 +189,7 @@ _source: `results/all_results.csv` (within the 16 MiB decoder budget)_
 
 _source: `results/all_results.csv`_
 
-| file | best within budget | ratio | best over budget | ratio | gain from breaking the budget |
-|---|---|--:|---|--:|--:|
+_No configuration exceeding the budget has been measured yet, so there is nothing to compare against. An empty table here means the over-budget references have not run, not that breaking the budget buys nothing._
 
 
 ## Domain pre-filters, scored on end-to-end decode

@@ -131,9 +131,14 @@ def t_over_budget(all_rows):
         if not ins or not out:
             continue
         bi = max(ins, key=lambda r: r["_ratio"]); bo = max(out, key=lambda r: r["_ratio"])
-        body.append([fname, f"`{bi['config']}`", f"{bi['_ratio']:.3f}",
-                     f"`{bo['config']}`", f"{bo['_ratio']:.3f}",
+        body.append([fname, f"`{short(bi['config'])}`", f"{bi['_ratio']:.3f}",
+                     f"`{short(bo['config'])}`", f"{bo['_ratio']:.3f}",
                      f"{100*(bo['_ratio']/bi['_ratio']-1):+.1f}%"])
+    if not body:
+        return ("_No configuration exceeding the budget has been measured yet, so "
+                "there is nothing to compare against. An empty table here means "
+                "the over-budget references have not run, not that breaking the "
+                "budget buys nothing._")
     return md(["file", "best within budget", "ratio", "best over budget", "ratio",
                "gain from breaking the budget"], body,
               ["---", "---", "--:", "---", "--:", "--:"])
