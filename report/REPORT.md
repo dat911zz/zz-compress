@@ -55,7 +55,7 @@ bằng cấu hình nào, và còn cách trần thực nghiệm bao xa?
 trên buffer 100 MiB chỉ đạt 4.8–6.4 GB/s tuỳ corpus. Trên phần cứng nhanh hơn, `zstd` ở
 mức thấp nhiều khả năng vượt mốc 1 GB/s và khuyến nghị cho **text sẽ đổi**. Việc
 đầu tiên nên làm là chạy `make corpus && make hw && make fast` với dữ liệu thật
-của bạn — xem §7 và §8.
+của bạn — xem §7 và §9.
 
 ---
 
@@ -362,7 +362,7 @@ far below the block size lose nothing, because the boundary takes away matches
 they could never have made.
 
 **The cost tracks redundancy, not the codec.** The event log — the most repetitive
-corpus, and the one where §4.1 showed the throughput floor is free — is also the
+corpus, and the one where §4.1 showed the throughput floor costs least — is also the
 one that suffers most from small blocks. Its ratio comes from long-range matches,
 and that is exactly what a boundary destroys.
 
@@ -571,7 +571,7 @@ can, comfortably: several configurations decode two to four times the target on
 every corpus, and the binding constraint turned out to be ratio at that speed,
 not speed itself. Writing a new entropy decoder would have addressed a problem
 this study did not find. The place where hand-written code *would* pay is the
-columnar filter's inverse (§8.1, item 2) — a bounded, well-understood task with a
+columnar filter's inverse (§9, step 2) — a bounded, well-understood task with a
 measured benefit.
 
 **GPU decoding.** No GPU is present on the benchmark host, so nothing about it
