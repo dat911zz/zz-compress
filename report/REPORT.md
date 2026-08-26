@@ -330,32 +330,40 @@ Independent blocks are what give the decoder a bounded footprint and make
 parallel decode possible. The question is what they cost, and the answer depends
 entirely on how small the blocks are.
 
-At **16 MiB blocks** — the size the memory budget allows — they cost essentially
-nothing. Comparing every codec measured both ways
-(`results/lzbench_fastblock_b16384.csv` against `results/lzbench_fast.csv`):
+Block size costs ratio in proportion to how much long-range redundancy the data
+has, and at the size this memory budget allows it costs essentially nothing.
+Measured on the codecs present at every block size, so the sizes can be read
+against each other (`report/tables.md` → "Ratio cost of independent blocks"):
 
-| corpus | codecs compared | median ratio change | worst | worst codec |
-|---|--:|--:|--:|---|
-| enwik8 | 50 | −0.0% | −1.2% | `lzav -2` |
-| gharchive.ndjson | 50 | −0.1% | −12.0% | `lzav -2` |
-| power.csv | 50 | −0.0% | −0.4% | `misa77 -4` |
-| silesia.tar | 50 | −0.0% | −0.8% | `lzav -2` |
+| corpus | 16 MiB blocks | 256 KiB blocks | 64 KiB blocks, zstd -19 |
+|---|--:|--:|--:|
+| enwik8 | −0.0% | −2.9% | −23.9% |
+| gharchive.ndjson | −0.3% | **−16.6%** | **−53.6%** |
+| power.csv | +0.0% | −0.2% | −4.2% |
+| silesia.tar | −0.0% | −2.1% | −18.0% |
 
-The median is zero to one decimal place on every corpus. The one large loss is
-instructive rather than alarming: `lzav` has a 2 MiB window and was reaching
-long-range repeats in the event log that a block boundary now cuts. Codecs whose
-window is already far below the block size lose nothing, because the boundary
-takes away matches they could never have made.
+_(16 MiB and 256 KiB are medians over the common codec set; the 64 KiB column is
+zstd level 19 without a dictionary, from `results/dictionary.csv`.)_
 
-At **64 KiB blocks** the picture inverts, because the boundary is now cutting
-matches the codec would certainly have made. Measured without a dictionary, at
-zstd level 19 (`results/dictionary.csv`): the event log loses **53.6%**, enwik8
-23.9%, the mixed corpus 18.0%. The numeric CSV barely notices — it loses 4.2% at
-level 19 and actually *gains* 5.7% at level 3, because its structure is so local
-that per-block entropy tables fit it better than one table for the whole stream.
+Three things fall out of that.
 
-That is the regime where a trained dictionary stops being an optimisation and
-becomes the main lever, and §4.4 is about how much of the loss it recovers.
+**At 16 MiB the bound is free.** The median is zero to one decimal place on every
+corpus. A bounded decoder footprint and parallel decode cost nothing there. Across
+the wider codec set the worst single case is `lzav` on the event log at −12.0%,
+and it is instructive rather than alarming: `lzav` has a 2 MiB window and was
+reaching repeats that a block boundary now cuts. Codecs whose window is already
+far below the block size lose nothing, because the boundary takes away matches
+they could never have made.
+
+**The cost tracks redundancy, not the codec.** The event log — the most repetitive
+corpus, and the one where §4.1 showed the throughput floor is free — is also the
+one that suffers most from small blocks. Its ratio comes from long-range matches,
+and that is exactly what a boundary destroys.
+
+**The numeric CSV is the exception, and it is the useful kind.** It barely notices
+at any size, and at zstd level 3 it *gains* 5.7% from 64 KiB blocks: its structure
+is local enough that a per-block entropy table fits it better than one table
+spanning the whole stream. For data like that, small blocks are free parallelism.
 
 So the deployment shape falls out of the measurements rather than being a
 judgement call: take 16 MiB blocks, get the memory bound and parallel decode for

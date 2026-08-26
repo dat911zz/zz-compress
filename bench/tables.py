@@ -316,9 +316,17 @@ def t_threads(pattern="lzbench_mt_T*.csv"):
         for r in csv.DictReader(open(p, newline="")):
             if not r.get("Compressor name") or r["Compressor name"] == "memcpy":
                 continue
+            try:
+                float(r["Decompression speed"])
+            except (TypeError, ValueError):
+                continue
             f = pathlib.Path(r["Filename"]).name
             data[(f, r["Compressor name"])][T] = float(r["Decompression speed"])
     Ts = sorted({T for v in data.values() for T in v})
+    if len(Ts) < 2:
+        return ("_Not enough thread counts measured yet to compare — an empty "
+                "table here means the multi-thread stage has not finished, not "
+                "that parallel decode does not scale._")
     body = []
     for (f, codec), v in sorted(data.items()):
         if len(v) < len(Ts):
@@ -346,16 +354,28 @@ def t_blocksize(all_rows, target=1000.0):
                     reverse=True)
     if not blocks or not whole:
         return "_(no block-mode runs to compare against the whole stream)_"
+    # Compare on the codecs measured at EVERY block size, otherwise the medians
+    # are taken over different populations and the sizes cannot be read against
+    # each other -- the broad sweep runs far more codecs than the block sweep.
+    per_block = {b: {r["config"] for r in rows if int(r["block_kib"]) == b}
+                 for b in blocks}
+    common = set.intersection(*per_block.values()) if per_block else set()
+    common &= {c for (_f, c) in whole}
+
     body = []
     for fname in sorted({r["file"] for r in rows if r["file"] in FILE_LABEL}):
         for b in blocks:
-            deltas = []
+            # one entry per codec: the same block size is measured in more
+            # than one results file, and counting both would double every codec
+            seen_here = {}
             for r in rows:
-                if r["file"] != fname or int(r["block_kib"]) != b:
+                if (r["file"] != fname or int(r["block_kib"]) != b
+                        or r["config"] not in common):
                     continue
                 w = whole.get((fname, r["config"]))
                 if w:
-                    deltas.append((r["_ratio"] / w - 1, r["config"]))
+                    seen_here[r["config"]] = (r["_ratio"] / w - 1, r["config"])
+            deltas = list(seen_here.values())
             if not deltas:
                 continue
             deltas.sort()
@@ -364,9 +384,32 @@ def t_blocksize(all_rows, target=1000.0):
             body.append([fname, f"{b} KiB", len(deltas),
                          f"{100*med:+.1f}%", f"{100*worst:+.1f}%",
                          f"`{short(worst_cfg)}`"])
-    return md(["file", "block size", "codecs compared", "median ratio change",
-               "worst", "worst codec"],
-              body, ["---", "--:", "--:", "--:", "--:", "---"])
+    table = md(["file", "block size", "codecs compared", "median ratio change",
+                "worst", "worst codec"],
+               body, ["---", "--:", "--:", "--:", "--:", "---"])
+
+    # The rows above are restricted to codecs measured at every block size, so
+    # the sizes can be read against each other. Across the full set measured at
+    # 16 MiB the worst case is larger and worth naming separately.
+    extra = []
+    for fname in sorted({r["file"] for r in rows if r["file"] in FILE_LABEL}):
+        d = {}
+        for r in rows:
+            if r["file"] != fname or int(r["block_kib"]) != 16384:
+                continue
+            w = whole.get((fname, r["config"]))
+            if w:
+                d[r["config"]] = r["_ratio"] / w - 1
+        if not d:
+            continue
+        cfg = min(d, key=d.get)
+        extra.append([fname, len(d), f"{100*d[cfg]:+.1f}%", f"`{short(cfg)}`"])
+    if extra:
+        table += ("\n\nAcross every codec measured at 16 MiB blocks, not just the "
+                  "ones common to all sizes:\n\n") + md(
+            ["file", "codecs compared", "worst ratio change", "worst codec"],
+            extra, ["---", "--:", "--:", "---"])
+    return table
 
 
 VER_RE = re.compile(r"^(?:\d[\w.]*|\d{4}-\d{2}-\d{2})$")
