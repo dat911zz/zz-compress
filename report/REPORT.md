@@ -211,11 +211,14 @@ moves, the recommendation moves with it.
 4-core Xeon at 2.8 GHz where `memcpy` over a 100 MiB buffer runs at roughly
 4.8–5.9 GB/s, so 1 GB/s of decode is about a fifth of achievable memory
 bandwidth. On that machine `zstd -1` decodes enwik8 at 854 MB/s and therefore
-misses the floor at every level. On a current desktop or server core, published
-figures put zstd's low levels comfortably above 1 GB/s — which would put the far
-better ratios of the zstd family back inside the budget for dense text and change
-§6's text recommendation outright. **Re-run `make fast` on the target hardware
-before adopting the text-side recommendation.** The log-side and numeric-side
+misses the floor at every level — but it is running at only about 18% of this
+machine's own `memcpy` rate, so it is not near any architectural wall. Nothing
+here establishes what it does on another CPU, and no figure from outside this
+lab is quoted: the point is simply that the text-side result sits a few hundred
+MB/s below the floor on a slow core, so it is the recommendation most likely to
+flip on faster hardware, and flipping it would put the far better ratios of the
+zstd family back inside the budget for dense text. **Re-run `make fast` on the
+target hardware before adopting the text-side recommendation.** The log-side and numeric-side
 recommendations are less sensitive, because they already clear the floor with
 room to spare.
 
