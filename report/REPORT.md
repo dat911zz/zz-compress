@@ -193,3 +193,84 @@ Note also that the dictionary is resident in the decoder and counts against the
 16 MiB budget. At 16 KiB it is negligible against the budget and already captures
 most of the gain.
 
+
+## 5. Recommended configurations
+
+_Filled from `report/tables.md` once every stage has completed._
+
+## 6. Limits — how much is left on the table, and why it cannot be taken
+
+_Filled from the ceiling runs and `results/entropy.csv`._
+
+## 7. What would change these recommendations
+
+Each item below is something the study measured or deliberately fixed; if it
+moves, the recommendation moves with it.
+
+**A faster CPU.** This is the largest single caveat. The benchmark host is a
+4-core Xeon at 2.8 GHz where `memcpy` over a 100 MiB buffer runs at roughly
+4.8–5.9 GB/s, so 1 GB/s of decode is about a fifth of achievable memory
+bandwidth. On that machine `zstd -1` decodes enwik8 at 854 MB/s and therefore
+misses the floor at every level. On a current desktop or server core, published
+figures put zstd's low levels comfortably above 1 GB/s — which would put the far
+better ratios of the zstd family back inside the budget for dense text and change
+§6's text recommendation outright. **Re-run `make fast` on the target hardware
+before adopting the text-side recommendation.** The log-side and numeric-side
+recommendations are less sensitive, because they already clear the floor with
+room to spare.
+
+**Relaxing the throughput floor.** The floor is what costs ratio, and the cost is
+very unevenly distributed. On dense text, dropping from 1 GB/s to about 400 MB/s
+moves the best in-budget ratio from 2.711 to 3.296 — a 22% gain for a 2.5×
+throughput cut. On the repetitive log it buys nothing, because the best-ratio
+configuration already clears the floor. If a single number has to be negotiated,
+this is the one worth negotiating, and only for the text-like inputs.
+
+**Relaxing the 16 MiB memory budget.** The budget rules out stock `zstd -20/-21/-22`
+(32/64/128 MiB windows) and `xz -9` (64 MiB). What that costs is measured
+directly in the "Cost of the 16 MiB decoder budget" table rather than assumed.
+The effect is largest on inputs with long-range redundancy, where a bigger window
+lets the match finder reach repetitions that a 16 MiB window cannot see.
+
+**The data becoming small independent records.** The brief specifies a large
+stream, which is why dictionaries barely matter at 16 MiB blocks. If the shape
+changes to independent records of a few kilobytes — a KV store, a message queue,
+a row store — the dictionary results at 64 KiB blocks are the relevant ones, and
+a trained dictionary stops being an optimisation and becomes the main lever.
+
+**Allowing more than one core.** The floor is stated per core. Because
+independent blocks decode independently, aggregate throughput is close to the
+per-core figure multiplied by the core count (measured in the "Parallel decode"
+table). If the real requirement is whole-machine Gb/s rather than per-core MB/s,
+a slower, denser codec on N cores may be the better answer, and the per-core
+floor should be recomputed as target ÷ N.
+
+**Data that does not resemble these corpora.** Every number here is measured on
+four specific streams. The one relationship that generalises is §4.1 — decode
+speed rises with ratio — but the crossover points do not. A 100 MiB sample of the
+real data run through `make fast` is a few minutes of work and answers the
+question directly.
+
+## 8. Next steps
+
+Ordered by expected value, highest first.
+
+1. **Re-run on the target hardware.** `make corpus && make hw && make fast` with
+   the real data in `data/corpus/`. This is the only step that is not optional:
+   §4.1 means the answer is data-dependent, and §7 means it is CPU-dependent.
+2. **Vectorise the columnar inverse if numeric CSV matters.** The columnar
+   rewrite nearly doubles the ratio on the time-series CSV, and its inverse —
+   not the codec — is what holds the pair below 1 GB/s at roughly 750–860 MB/s.
+   That is a scalar implementation of a well-understood problem; a vectorised
+   field-assembly routine is a bounded engineering task, not a research one, and
+   it would move the whole columnar path above the floor.
+3. **Fix the block size deliberately rather than by default.** Block size sets
+   three things at once: the decoder's memory footprint, how much parallelism is
+   available, and how much ratio is lost to cold starts. The block-size sweep and
+   the dictionary break-even numbers together say where to put it.
+4. **Treat the newer codecs as a watch item, not a dependency.** `zxc` and
+   `misa77` occupy attractive points on the frontier, but they are young, and
+   `misa77` needs blocking before it has a bounded decoder footprint at all.
+   `lzsse` has no maintained framing format. Where operational risk matters, the
+   lz4 and zstd families are the ones with stable formats and wide deployment;
+   the newer codecs are worth re-measuring rather than adopting now.
