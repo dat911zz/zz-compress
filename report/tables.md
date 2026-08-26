@@ -6,10 +6,10 @@ _source: `results/all_results.csv`, within the 16 MiB decoder budget_
 
 | corpus | best at ≥ 1 000 MB/s | ratio | its decode MB/s | best at any speed | ratio | cost of the floor |
 |---|---|--:|--:|---|--:|--:|
-| enwik8 (Wikipedia XML) | `zxc -7` | 2.711 | 1 554 | `brotli -d22 -11` | 3.673 | **-26%** |
-| gharchive.ndjson (GitHub event log) | `zstd -19` | 14.498 | 1 458 | `brotli -d22 -11` | 15.145 | **-4%** |
-| power.csv (numeric time-series) | `libdeflate -12` | 7.773 | 1 261 | `brotli -d22 -11` | 10.352 | **-25%** |
-| silesia.tar (mixed corpus) | `lizard -29` | 3.595 | 1 126 | `brotli -d22 -11` | 4.881 | **-26%** |
+| enwik8 (Wikipedia XML) | `zstd -9` | 3.202 | 1 092 | `brotli -d22 -11` | 3.673 | **-13%** |
+| gharchive.ndjson (GitHub event log) | `brotli -d22 -11` | 15.145 | 1 809 | `brotli -d22 -11` | 15.145 | **free** |
+| power.csv (numeric time-series) | `brotli -d22 -11` | 10.352 | 1 188 | `brotli -d22 -11` | 10.352 | **free** |
+| silesia.tar (mixed corpus) | `zstd -19` | 4.578 | 1 246 | `brotli -d22 -11` | 4.881 | **-6%** |
 
 
 ## Best ratio available at each decode-speed floor
@@ -22,10 +22,10 @@ _source: `results/all_results.csv` (within the 16 MiB decoder budget)_
 | decode floor (MB/s) | best config within 16 MiB | ratio | bits/byte | measured decode MB/s |
 |---|---|--:|--:|--:|
 | **≥ 2 000** | `lzsse4 2019-04-18 -16` | 2.599 | 3.078 | 2 843 |
-| **≥ 1 500** | `zxc 0.13.2 -7` | 2.711 | 2.951 | 1 554 |
-| **≥ 1 000** | `zxc 0.13.2 -7` | 2.711 | 2.951 | 1 554 |
-| **≥ 700** | `zxc 0.13.2 -7` | 2.711 | 2.951 | 1 554 |
-| **≥ 400** | `zstd 1.5.7 -15` | 3.367 | 2.376 | 403 |
+| **≥ 1 500** | `libdeflate 1.25 -6` | 2.733 | 2.928 | 1 649 |
+| **≥ 1 000** | `zstd 1.5.7 -9` | 3.202 | 2.498 | 1 092 |
+| **≥ 700** | `zstd 1.5.7 -19` | 3.640 | 2.198 | 800 |
+| **≥ 400** | `brotli 1.2.0 -d22 -11` | 3.673 | 2.178 | 557 |
 | **≥ 200** | `brotli 1.2.0 -d22 -11` | 3.673 | 2.178 | 206 |
 | **any speed** | `brotli 1.2.0 -d22 -11` | 3.673 | 2.178 | 206 |
 
@@ -33,9 +33,9 @@ _source: `results/all_results.csv` (within the 16 MiB decoder budget)_
 
 | decode floor (MB/s) | best config within 16 MiB | ratio | bits/byte | measured decode MB/s |
 |---|---|--:|--:|--:|
-| **≥ 2 000** | `lzav 5.16 -2` | 10.983 | 0.728 | 2 520 |
-| **≥ 1 500** | `zstd 1.5.7 -7` | 11.733 | 0.682 | 1 551 |
-| **≥ 1 000** | `zstd 1.5.7 -19` | 14.498 | 0.552 | 1 458 |
+| **≥ 2 000** | `zstd 1.5.7 -19` | 14.498 | 0.552 | 3 773 |
+| **≥ 1 500** | `brotli 1.2.0 -d22 -11` | 15.145 | 0.528 | 1 809 |
+| **≥ 1 000** | `brotli 1.2.0 -d22 -11` | 15.145 | 0.528 | 1 809 |
 | **≥ 700** | `brotli 1.2.0 -d22 -11` | 15.145 | 0.528 | 745 |
 | **≥ 400** | `brotli 1.2.0 -d22 -11` | 15.145 | 0.528 | 745 |
 | **≥ 200** | `brotli 1.2.0 -d22 -11` | 15.145 | 0.528 | 745 |
@@ -45,11 +45,11 @@ _source: `results/all_results.csv` (within the 16 MiB decoder budget)_
 
 | decode floor (MB/s) | best config within 16 MiB | ratio | bits/byte | measured decode MB/s |
 |---|---|--:|--:|--:|
-| **≥ 2 000** | `zxc 0.13.2 -7` | 6.131 | 1.305 | 2 474 |
-| **≥ 1 500** | `zxc 0.13.2 -7` | 6.131 | 1.305 | 2 474 |
-| **≥ 1 000** | `libdeflate 1.25 -12` | 7.773 | 1.029 | 1 261 |
-| **≥ 700** | `zstd 1.5.7 -19` | 9.544 | 0.838 | 819 |
-| **≥ 400** | `brotli 1.2.0 -d22 -11` | 10.167 | 0.787 | 446 |
+| **≥ 2 000** | `zstd 1.5.7 -9` | 7.628 | 1.049 | 2 176 |
+| **≥ 1 500** | `zstd 1.5.7 -19` | 9.864 | 0.811 | 1 715 |
+| **≥ 1 000** | `brotli 1.2.0 -d22 -11` | 10.352 | 0.773 | 1 188 |
+| **≥ 700** | `brotli 1.2.0 -d22 -11` | 10.352 | 0.773 | 1 188 |
+| **≥ 400** | `brotli 1.2.0 -d22 -11` | 10.352 | 0.773 | 401 |
 | **≥ 200** | `brotli 1.2.0 -d22 -11` | 10.352 | 0.773 | 376 |
 | **any speed** | `brotli 1.2.0 -d22 -11` | 10.352 | 0.773 | 376 |
 
@@ -57,11 +57,11 @@ _source: `results/all_results.csv` (within the 16 MiB decoder budget)_
 
 | decode floor (MB/s) | best config within 16 MiB | ratio | bits/byte | measured decode MB/s |
 |---|---|--:|--:|--:|
-| **≥ 2 000** | `lzsse8 2019-04-18 -16` | 3.087 | 2.591 | 3 047 |
-| **≥ 1 500** | `zxc 0.13.2 -7` | 3.338 | 2.397 | 1 811 |
-| **≥ 1 000** | `lizard 2.1 -29` | 3.595 | 2.225 | 1 126 |
-| **≥ 700** | `zstd 1.5.7 -9` | 4.112 | 1.946 | 703 |
-| **≥ 400** | `zstd 1.5.7 -19` | 4.578 | 1.748 | 545 |
+| **≥ 2 000** | `libdeflate 1.25 -6` | 3.567 | 2.243 | 2 057 |
+| **≥ 1 500** | `zstd 1.5.7 -15` | 4.218 | 1.897 | 1 556 |
+| **≥ 1 000** | `zstd 1.5.7 -19` | 4.578 | 1.748 | 1 246 |
+| **≥ 700** | `zstd 1.5.7 -19` | 4.578 | 1.748 | 1 246 |
+| **≥ 400** | `brotli 1.2.0 -d22 -11` | 4.881 | 1.639 | 656 |
 | **≥ 200** | `brotli 1.2.0 -d22 -11` | 4.881 | 1.639 | 287 |
 | **any speed** | `brotli 1.2.0 -d22 -11` | 4.881 | 1.639 | 287 |
 
@@ -121,78 +121,55 @@ _source: `results/all_results.csv` (within the 16 MiB decoder budget)_
 
 | config | ratio | bits/byte | compress MB/s | decode MB/s | decoder window |
 |---|--:|--:|--:|--:|--:|
-| `zxc 0.13.2 -1` | 1.115 | 7.175 | 633.2 | 3 986 | 2048 KiB |
-| `misa77 0.6.0 -1` | 2.057 | 3.889 | 35.0 | 3 796 | 16384 KiB |
-| `misa77 0.6.0 -2` | 2.175 | 3.678 | 31.0 | 3 735 | 16384 KiB |
-| `misa77 0.6.0 -3` | 2.354 | 3.399 | 8.2 | 3 458 | 16384 KiB |
+| `lz4 1.10.0` | 1.746 | 4.581 | 1 040.4 | 5 515 | 64 KiB |
+| `lz4hc 1.10.0 -9` | 2.369 | 3.378 | 73.4 | 5 024 | 64 KiB |
 | `lzsse4 2019-04-18 -16` | 2.599 | 3.078 | 3.0 | 2 843 | 64 KiB |
-| `zxc 0.13.2 -7` | 2.711 | 2.951 | 8.3 | 1 554 | 2048 KiB |
-| `zstd 1.5.7 -9` | 2.869 | 2.789 | 30.1 | 658 | 256 KiB |
-| `zstd 1.5.7 -15` | 2.979 | 2.685 | 5.4 | 617 | 256 KiB |
-| `zstd 1.5.7 -19` | 3.003 | 2.664 | 3.0 | 605 | 256 KiB |
-| `zstd 1.5.7 -7` | 3.127 | 2.558 | 35.0 | 511 | 2048 KiB |
-| `zstd 1.5.7 -12` | 3.274 | 2.444 | 10.3 | 450 | 4096 KiB |
-| `zstd 1.5.7 -12` | 3.296 | 2.427 | 8.6 | 417 | 4096 KiB |
-| `zstd 1.5.7 -15` | 3.367 | 2.376 | 2.1 | 403 | 4096 KiB |
-| `zstd 1.5.7 -15` | 3.398 | 2.354 | 1.9 | 381 | 4096 KiB |
-| `zstd 1.5.7 -19` | 3.640 | 2.198 | 1.2 | 312 | 8192 KiB |
-| `brotli 1.2.0 -d22 -11` | 3.673 | 2.178 | 0.3 | 206 | 4096 KiB |
+| `libdeflate 1.25 -6` | 2.733 | 2.928 | 148.8 | 1 649 | 32 KiB |
+| `zstd 1.5.7 -3` | 2.821 | 2.836 | 294.0 | 1 351 | 2048 KiB |
+| `zstd 1.5.7 -9` | 3.202 | 2.498 | 60.5 | 1 092 | 4096 KiB |
+| `zstd 1.5.7 -15` | 3.367 | 2.376 | 5.6 | 961 | 4096 KiB |
+| `zstd 1.5.7 -19` | 3.640 | 2.198 | 3.1 | 800 | 8192 KiB |
+| `brotli 1.2.0 -d22 -11` | 3.673 | 2.178 | 0.9 | 557 | 4096 KiB |
 
 ### gharchive.ndjson (GitHub event log)
 
 | config | ratio | bits/byte | compress MB/s | decode MB/s | decoder window |
 |---|--:|--:|--:|--:|--:|
-| `misa77 0.6.0 -1` | 4.591 | 1.743 | 88.5 | 5 229 | 16384 KiB |
-| `misa77 0.6.0 -3` | 4.908 | 1.630 | 9.6 | 5 144 | 16384 KiB |
-| `lzsse4 2019-04-18 -16` | 5.830 | 1.372 | 3.5 | 4 436 | 64 KiB |
-| `lzsse8 2019-04-18 -16` | 5.851 | 1.367 | 4.2 | 4 325 | 64 KiB |
-| `misa77 0.6.0 -4` | 7.739 | 1.034 | 3.6 | 3 604 | 16384 KiB |
-| `lzav 5.16 -2` | 9.667 | 0.828 | 75.1 | 2 650 | 2048 KiB |
-| `lzav 5.16 -2` | 10.983 | 0.728 | 89.6 | 2 520 | 2048 KiB |
-| `zstd 1.5.7 -7` | 11.733 | 0.682 | 124.3 | 1 551 | 2048 KiB |
-| `zstd 1.5.7 -9` | 12.326 | 0.649 | 87.7 | 1 500 | 4096 KiB |
-| `zstd 1.5.7 -12` | 12.731 | 0.628 | 43.9 | 1 491 | 4096 KiB |
-| `zstd 1.5.7 -19` | 14.498 | 0.552 | 2.8 | 1 458 | 8192 KiB |
-| `brotli 1.2.0 -d22 -11` | 15.145 | 0.528 | 0.6 | 745 | 4096 KiB |
+| `lz4hc 1.10.0 -9` | 6.159 | 1.299 | 208.3 | 7 777 | 64 KiB |
+| `lizard 2.1 -22` | 7.807 | 1.025 | 641.0 | 5 417 | 4096 KiB |
+| `zstd 1.5.7 -1` | 8.784 | 0.911 | 1 749.8 | 4 290 | 512 KiB |
+| `zstd 1.5.7 -3` | 10.400 | 0.769 | 1 188.0 | 3 822 | 2048 KiB |
+| `zstd 1.5.7 -15` | 12.706 | 0.630 | 17.9 | 3 820 | 4096 KiB |
+| `zstd 1.5.7 -19` | 14.498 | 0.552 | 7.5 | 3 773 | 8192 KiB |
+| `brotli 1.2.0 -d22 -11` | 15.145 | 0.528 | 1.9 | 1 809 | 4096 KiB |
 
 ### power.csv (numeric time-series)
 
 | config | ratio | bits/byte | compress MB/s | decode MB/s | decoder window |
 |---|--:|--:|--:|--:|--:|
-| `misa77 0.6.0 -3` | 4.886 | 1.637 | 9.4 | 5 228 | 16384 KiB |
+| `lz4hc 1.10.0 -9` | 4.918 | 1.627 | 56.6 | 6 977 | 64 KiB |
 | `lzsse4 2019-04-18 -16` | 5.561 | 1.439 | 1.2 | 4 250 | 64 KiB |
 | `lzsse4 2019-04-18 -16` | 5.563 | 1.438 | 0.9 | 4 103 | 64 KiB |
-| `zxc 0.13.2 -7` | 6.131 | 1.305 | 2.8 | 2 474 | 2048 KiB |
-| `libdeflate 1.25 -6` | 6.831 | 1.171 | 68.1 | 1 266 | 32 KiB |
-| `libdeflate 1.25 -12` | 7.773 | 1.029 | 2.5 | 1 261 | 32 KiB |
-| `zstd 1.5.7 -15` | 9.176 | 0.872 | 3.7 | 845 | 256 KiB |
-| `zstd 1.5.7 -19` | 9.544 | 0.838 | 1.1 | 819 | 256 KiB |
-| `zstd 1.5.7 -19` | 9.864 | 0.811 | 1.0 | 691 | 8192 KiB |
-| `brotli 1.2.0 -d22 -11` | 10.167 | 0.787 | 0.5 | 446 | 256 KiB |
-| `brotli 1.2.0 -d22 -11` | 10.352 | 0.773 | 0.4 | 376 | 4096 KiB |
+| `libdeflate 1.25 -6` | 6.831 | 1.171 | 183.0 | 3 354 | 32 KiB |
+| `zstd 1.5.7 -9` | 7.628 | 1.049 | 111.5 | 2 176 | 4096 KiB |
+| `zstd 1.5.7 -19` | 9.864 | 0.811 | 2.7 | 1 715 | 8192 KiB |
+| `brotli 1.2.0 -d22 -11` | 10.352 | 0.773 | 1.1 | 1 188 | 4096 KiB |
 
 ### silesia.tar (mixed corpus)
 
 | config | ratio | bits/byte | compress MB/s | decode MB/s | decoder window |
 |---|--:|--:|--:|--:|--:|
-| `misa77 0.6.0 -1` | 2.570 | 3.113 | 52.9 | 4 079 | 16384 KiB |
-| `misa77 0.6.0 -2` | 2.704 | 2.959 | 42.3 | 3 922 | 16384 KiB |
-| `misa77 0.6.0 -3` | 2.908 | 2.751 | 8.7 | 3 913 | 16384 KiB |
+| `lz4 1.10.0` | 2.392 | 3.344 | 1 370.0 | 6 198 | 64 KiB |
+| `lz4hc 1.10.0 -9` | 3.045 | 2.627 | 77.3 | 6 113 | 64 KiB |
 | `lzsse8 2019-04-18 -16` | 3.086 | 2.592 | 6.2 | 3 141 | 64 KiB |
 | `lzsse8 2019-04-18 -16` | 3.087 | 2.591 | 3.0 | 3 047 | 64 KiB |
-| `zxc 0.13.2 -7` | 3.338 | 2.397 | 4.5 | 1 811 | 2048 KiB |
-| `lizard 2.1 -39` | 3.417 | 2.341 | 2.0 | 1 144 | 64 KiB |
-| `lizard 2.1 -29` | 3.595 | 2.225 | 1.1 | 1 126 | 4096 KiB |
-| `zstd 1.5.7 -9` | 3.763 | 2.126 | 41.7 | 873 | 256 KiB |
-| `zstd 1.5.7 -7` | 4.021 | 1.990 | 62.0 | 742 | 2048 KiB |
-| `zstd 1.5.7 -15` | 4.029 | 1.986 | 5.6 | 736 | 256 KiB |
-| `zstd 1.5.7 -9` | 4.095 | 1.954 | 41.9 | 715 | 4096 KiB |
-| `zstd 1.5.7 -9` | 4.112 | 1.946 | 42.2 | 703 | 4096 KiB |
-| `zstd 1.5.7 -12` | 4.182 | 1.913 | 17.2 | 674 | 4096 KiB |
-| `zstd 1.5.7 -15` | 4.218 | 1.897 | 4.6 | 665 | 4096 KiB |
-| `zstd 1.5.7 -15` | 4.244 | 1.885 | 4.1 | 622 | 4096 KiB |
-| `zstd 1.5.7 -19` | 4.578 | 1.748 | 1.7 | 579 | 8192 KiB |
-| `brotli 1.2.0 -d22 -11` | 4.881 | 1.639 | 0.3 | 287 | 4096 KiB |
+| `zstd 1.5.7 -1` | 3.397 | 2.355 | 948.5 | 2 467 | 512 KiB |
+| `libdeflate 1.25 -6` | 3.567 | 2.243 | 203.8 | 2 057 | 32 KiB |
+| `zstd 1.5.7 -3` | 3.707 | 2.158 | 502.2 | 1 904 | 2048 KiB |
+| `zstd 1.5.7 -9` | 4.095 | 1.954 | 110.2 | 1 704 | 4096 KiB |
+| `zstd 1.5.7 -15` | 4.218 | 1.897 | 13.5 | 1 556 | 4096 KiB |
+| `zstd 1.5.7 -19` | 4.578 | 1.748 | 5.0 | 1 246 | 8192 KiB |
+| `brotli 1.2.0 -d22 -11` | 4.881 | 1.639 | 1.0 | 656 | 4096 KiB |
 
 
 ## Cost of the 16 MiB decoder budget
@@ -424,7 +401,16 @@ Across every codec measured at 16 MiB blocks, not just the ones common to all si
 
 _source: `results/baseline_cli.csv`. Whole-process wall clock on tmpfs with SHA-256 round-trip checking. Deliberately absent from every ranking table: these times include fork and exec and are not on the same scale as the in-memory figures._
 
-_(results/baseline_cli.csv not present)_
+| file | config | ratio | declared window | format's total decoder memory | within budget | round trip |
+|---|---|--:|--:|--:|:-:|:-:|
+| enwik8 | `lz4-1` | 1.746 | 4 096 KiB | — | yes | OK |
+| enwik8 | `lz4-12` | 2.382 | 4 096 KiB | — | yes | OK |
+| enwik8 | `zstd-1` | 2.458 | 512 KiB | — | yes | OK |
+| enwik8 | `zstd-15` | 3.385 | 4 096 KiB | — | yes | OK |
+| enwik8 | `zstd-19` | 3.710 | 8 192 KiB | — | yes | OK |
+| enwik8 | `zstd-19-w24` | 3.759 | 16 384 KiB | — | yes | OK |
+| enwik8 | `zstd-3` | 2.818 | 2 048 KiB | — | yes | OK |
+| enwik8 | `zstd-9` | 3.212 | 4 096 KiB | — | yes | OK |
 
 
 ## Configurations excluded for failing verification
