@@ -38,6 +38,9 @@ echo "######## catch-up: pre-filters with fast codecs ########"
 # baseline.
 bash bench/prefilter_fast.sh
 
+echo "######## catch-up: pre-filter throughput on the real corpora ########"
+bash bench/filter_speed.sh
+
 echo "######## catch-up: zpaq ceiling on the 10 MiB samples ########"
 CORPUS=data/samples TIER=zpaq bash bench/bench_lzbench.sh
 

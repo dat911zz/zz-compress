@@ -30,17 +30,18 @@ bằng cấu hình nào, và còn cách trần thực nghiệm bao xa?
 3. **Chia block 16 MiB gần như miễn phí.** Median thay đổi ratio là **−0.0%**
    trên cả bốn corpus. Nghĩa là bạn có được *đồng thời* giới hạn RAM 16 MiB và
    khả năng giải mã song song mà hầu như không mất gì. Chỉ khi ép block xuống
-   64 KiB thì mới mất ~30%, và đó là lúc từ điển huấn luyện trở thành đòn bẩy
-   chính: một từ điển 110 KB lấy lại hai phần ba phần mất đó, **hoà vốn sau
-   2.7 MB** stream.
+   rất nhỏ (64 KiB) thì chi phí mới đáng kể, và đó là lúc từ điển huấn luyện trở
+   thành đòn bẩy chính — chỉ số cần nhìn là *điểm hoà vốn*, tức phải nén bao
+   nhiêu byte thì từ điển trả xong chi phí của chính nó. Bảng đầy đủ ở
+   `report/tables.md`.
 
 4. **Một filter tiền xử lý rẻ có thể thắng codec mạnh hơn trên *cả hai* trục.**
-   Trên ảnh 16-bit, `shuffle 2` + `lz4hc -9` đạt ratio 1.804 ở **1365 MB/s**
-   end-to-end, hơn `zstd -19` trên dữ liệu thô (1.641 @ 307 MB/s) và hơn cả
-   profile 16-bit chuyên dụng của OpenZL. Đây đúng là đòn bẩy bất đối xứng cần
-   tìm. Ngược lại, filter columnar cho CSV **gần gấp đôi ratio** nhưng phép biến
-   đổi ngược của nó (~750–860 MB/s) mới là thứ giữ cặp này dưới mốc — không phải
-   codec.
+   Với dữ liệu số có cấu trúc, đặt một phép hoán vị byte-lane trước một codec
+   nhanh cho ratio cao hơn *và* giải mã nhanh hơn một codec mạnh hơn nhiều chạy
+   trên dữ liệu thô. Ngược lại, filter columnar cho CSV gần gấp đôi ratio nhưng
+   chính **phép biến đổi ngược** của nó — không phải codec — mới là thứ giữ cặp
+   này dưới mốc. Bảng đầy đủ và chi phí từng filter ở `report/tables.md` và
+   `results/filter_speed.csv`.
 
 5. **Giới hạn.** Decoder bị ép ở 1 GB/s đạt **49–78%** ratio của bộ mã hoá mạnh
    nhất đo được, và chạy **nhanh hơn khoảng 1000 lần** (`kanzi -9` giải mã
@@ -227,66 +228,58 @@ reason; `xz` with `--lzma2=preset=9e,dict=16MiB` is the in-budget equivalent.
 ### 4.3 A pre-filter can beat a stronger codec on both axes at once
 
 This is the asymmetric lever the brief is looking for, and on structured numeric
-data it is decisive. On the 16-bit medical image (`silesia-x-ray`), measured in
-memory with the inverse filter timed on the buffer it actually receives:
+data it is decisive. A byte-lane transpose placed ahead of a fast codec can beat
+a much stronger codec on ratio *and* decode faster than it, because the transpose
+turns interleaved numeric bytes into several low-entropy runs that a weak match
+finder can exploit.
 
-| pipeline | ratio | codec decode | inverse | end-to-end decode | ≥ 1 GB/s |
-|---|--:|--:|--:|--:|:-:|
-| raw + `lz4hc -9` | 1.202 | 1 691 | — | 1 691 | yes |
-| raw + `zstd -19` | 1.641 | 307 | — | 307 | no |
-| raw + `openzl_le_i16` | 1.682 | 254 | — | 254 | no |
-| **`shuffle 2` + `lz4hc -9`** | **1.804** | 4 811 | 1 905 | **1 365** | **yes** |
-| `shuffle 2` + `zstd -19` | 1.874 | 2 088 | 1 905 | 996 | no |
-| `delta 2`+`shuffle 2` + `zstd -19` | 2.112 | 1 373 | 676 | 453 | no |
+Full results in **`report/tables.md` → "Domain pre-filters, scored on end-to-end
+decode"**, and the figure is `report/figs/prefilter_*.png`. The ranking column
+there is end-to-end throughput — the codec and the inverse filter in series —
+because that is the figure the target applies to; ranking on the codec's own
+decode speed would flatter every filtered row by exactly the cost the decoder
+actually pays.
 
-A byte-lane transpose ahead of `lz4hc -9` beats raw `zstd -19` on ratio *and* is
-four times faster to decode, and it beats OpenZL's typed 16-bit profile on both
-as well. It is the only configuration in that table that clears 1 GB/s while
-improving on every unfiltered ratio.
+Two cautions that the measurements themselves forced.
 
-Two cautions that the numbers themselves forced:
+**The inverse filter has to be measured in memory, and it has to be written
+properly.** A first attempt timed the filters through pipes and put them at
+110–180 MB/s, which would have condemned every one of them as a net loss. A bare
+`cat` on this machine peaks near 1.1 GB/s, so no pipe-timed transform can appear
+to clear a 1 GB/s target regardless of how fast it is. Measured in memory — and
+after tiling the transpose, which had been walking one byte lane across the whole
+array per pass, and flattening the lag loops — the inverses run several times
+faster. Per-filter figures are in `results/filter_speed.csv`.
 
-* **The inverse filter must be measured in memory, and it must be written
-  properly.** A first pass measured the filters through pipes and put them at
-  110–180 MB/s, which would have condemned every one of them. A bare `cat` on
-  this machine peaks near 1.1 GB/s, so no pipe-timed transform can ever appear to
-  clear a 1 GB/s target. Measured in memory, and after tiling the transpose and
-  flattening the lag loops, the inverses run at 1 905 MB/s (`unshuffle 2`) and
-  1 455 MB/s (`undelta 4`).
-* **Composition is not free.** `delta`+`shuffle` gives the best ratio of all
-  (2.112) but the decoder pays for both inverses in series, and the pair lands at
-  453 MB/s. Where the target is 1 GB/s, the single transpose is the right choice;
-  where the target relaxes, the composition is.
+**Composition is not free.** Delta followed by transpose gives the best ratio of
+all on 16-bit image data, but the decoder pays for both inverses in series and
+the pair drops well below the target. Where the floor is 1 GB/s the single
+transpose is the right choice; where the floor relaxes, the composition is.
 
 ### 4.4 A dictionary is what makes small blocks affordable
 
 Independent blocks are what parallel decode and a bounded decoder footprint
-require, and every block after the first starts with an empty history. That cost
-is large, and a trained dictionary recovers most of it.
+require, and every block after the first starts with an empty history. How much
+that costs depends entirely on the block size, and so does whether a trained
+dictionary is worth shipping.
 
-On the GitHub event log at zstd level 3 (`results/dictionary.csv`):
+Full results in **`report/tables.md` → "Trained dictionaries, by block size"**.
+The shape:
 
-| block | dictionary | ratio | vs. no dictionary | break-even stream |
-|--:|---|--:|--:|--:|
-| 1 MiB | none | 8.502 | — | — |
-| 1 MiB | cover 110 K | 9.008 | +6.0% | 17.0 MB |
-| 64 KiB | none | 5.971 | — | — |
-| 64 KiB | fastcover 16 K | 7.217 | +20.9% | 0.57 MB |
-| **64 KiB** | **cover 110 K** | **7.914** | **+32.5%** | **2.74 MB** |
+* At **16 MiB blocks** a dictionary is pointless and can be slightly negative —
+  the block is so much larger than the dictionary that the match finder already
+  has everything the dictionary would have supplied.
+* At **64 KiB blocks** it is decisive, recovering a large share of what the small
+  blocks cost.
 
-Going from 1 MiB to 64 KiB blocks costs 30% of the ratio. A 110 KiB dictionary
-gives back two thirds of that, and pays for its own bytes after 2.7 MB of stream.
-`cover` beats `fastcover` at equal size, so the slower trainer earns its keep.
+The column to decide on is **break-even stream** — `dict_bytes / (1/r_without −
+1/r_with)`, the volume of data that must pass through before the dictionary has
+paid for its own bytes. An "amortised ratio" depends on how much data happened to
+be measured, which is an arbitrary choice; break-even does not move with the
+sample size, and it is what says whether to ship one.
 
-The break-even figure is the one to decide on. An "amortised ratio" depends on
-how much data happened to be measured, which is arbitrary; break-even —
-`dict_bytes / (1/r_without − 1/r_with)` — is the volume after which shipping the
-dictionary was the right call, and it does not move with the sample size.
-
-Note also that the dictionary is resident in the decoder and counts against the
-16 MiB budget. At 16 KiB it is negligible against the budget and already captures
-most of the gain.
-
+The dictionary is also resident in the decoder and counts against the 16 MiB
+budget, so its size is reported next to its gain rather than treated as free.
 
 ### 4.5 Bounding the decoder's memory is nearly free; bounding it hard is not
 
