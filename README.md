@@ -85,7 +85,10 @@ third_party/ lzbench build (gitignored)
 ## Ground rules for this repo
 
 - **No number without a file.** Every figure in `report/REPORT.md` traces to a
-  row in `results/`.
+  row in `results/`. `make verify` enforces it rather than asserting it: it
+  fails if any tabled configuration did not verify its round trip, if anything
+  is claimed within budget on an unestablished window, or if `report/tables.md`
+  is not byte-identical to what `bench/tables.py` regenerates from `results/`.
 - **No configuration without a roundtrip.** `bench/bench_cli.sh` compares the
   SHA-256 of the decompressed output against the original; `lzbench` verifies
   internally and logs `ERROR` on mismatch. Failures are excluded from the tables

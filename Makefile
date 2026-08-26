@@ -20,7 +20,7 @@ AGG        := enwik8 gharchive.ndjson power.csv silesia.tar
 MEMBERS    := silesia-dickens silesia-mozilla silesia-nci silesia-osdb \
               silesia-sao silesia-webster silesia-x-ray silesia-xml
 
-.PHONY: all corpus fast fast-block effort ceiling zpaq cli entropy collect figures hw clean
+.PHONY: all corpus fast fast-block effort ceiling zpaq cli entropy collect figures tables verify hw clean
 
 all: corpus fast fast-block effort ceiling zpaq cli entropy collect figures
 
@@ -59,6 +59,12 @@ collect:
 
 figures: collect
 	python3 bench/plot.py --target-mbs $(TARGET_MBS) --budget-mb $(BUDGET_MB)
+
+tables: collect
+	python3 bench/tables.py
+
+verify: collect tables
+	python3 bench/verify.py
 
 clean:
 	rm -rf results/*.csv results/*.log report/figs

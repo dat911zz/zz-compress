@@ -29,6 +29,18 @@ _source: `results/all_results.csv` (within the 16 MiB decoder budget)_
 | **≥ 200** | `zstd 1.5.7 -15` | 13.009 | 0.615 | 1 446 |
 | **any speed** | `zstd 1.5.7 -15` | 13.009 | 0.615 | 1 446 |
 
+### power.csv (numeric time-series)
+
+| decode floor (MB/s) | best config within 16 MiB | ratio | bits/byte | measured decode MB/s |
+|---|---|--:|--:|--:|
+| **≥ 2 000** | `zxc 0.13.2 -7` | 6.131 | 1.305 | 2 474 |
+| **≥ 1 500** | `zxc 0.13.2 -7` | 6.131 | 1.305 | 2 474 |
+| **≥ 1 000** | `libdeflate 1.25 -12` | 7.773 | 1.029 | 1 261 |
+| **≥ 700** | `libdeflate 1.25 -12` | 7.773 | 1.029 | 1 261 |
+| **≥ 400** | `libdeflate 1.25 -12` | 7.773 | 1.029 | 1 261 |
+| **≥ 200** | `libdeflate 1.25 -12` | 7.773 | 1.029 | 1 261 |
+| **any speed** | `libdeflate 1.25 -12` | 7.773 | 1.029 | 1 261 |
+
 
 ## Pareto frontier within budget
 
@@ -60,6 +72,15 @@ _source: `results/all_results.csv` (within the 16 MiB decoder budget)_
 | `zstd 1.5.7 -7` | 11.733 | 0.682 | 124.3 | 1 551 | 2048 KiB |
 | `zstd 1.5.7 -12` | 12.731 | 0.628 | 43.9 | 1 491 | 4096 KiB |
 | `zstd 1.5.7 -15` | 13.009 | 0.615 | 6.9 | 1 446 | 4096 KiB |
+
+### power.csv (numeric time-series)
+
+| config | ratio | bits/byte | compress MB/s | decode MB/s | decoder window |
+|---|--:|--:|--:|--:|--:|
+| `lzsse4 2019-04-18 -16` | 5.563 | 1.438 | 0.9 | 4 103 | 64 KiB |
+| `zxc 0.13.2 -7` | 6.131 | 1.305 | 2.8 | 2 474 | 2048 KiB |
+| `libdeflate 1.25 -6` | 6.831 | 1.171 | 68.1 | 1 266 | 32 KiB |
+| `libdeflate 1.25 -12` | 7.773 | 1.029 | 2.5 | 1 261 | 32 KiB |
 
 
 ## Cost of the 16 MiB decoder budget
