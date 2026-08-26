@@ -65,6 +65,54 @@ _source: `results/all_results.csv` (within the 16 MiB decoder budget)_
 | **≥ 200** | `zstd 1.5.7 -19` | 4.578 | 1.748 | 579 |
 | **any speed** | `zstd 1.5.7 -19` | 4.578 | 1.748 | 579 |
 
+### enwik8.10m
+
+| decode floor (MB/s) | best config within 16 MiB | ratio | bits/byte | measured decode MB/s |
+|---|---|--:|--:|--:|
+| **≥ 2 000** | `lzsse4 2019-04-18 -16` | 2.577 | 3.105 | 2 822 |
+| **≥ 1 500** | `lzsse4 2019-04-18 -16` | 2.577 | 3.105 | 2 822 |
+| **≥ 1 000** | `zxc 0.13.2 -7` | 2.690 | 2.974 | 1 474 |
+| **≥ 700** | `zxc 0.13.2 -7` | 2.690 | 2.974 | 1 474 |
+| **≥ 400** | `zstd 1.5.7 -d24 -22` | 3.592 | 2.227 | 401 |
+| **≥ 200** | `brotli 1.2.0 -d24 -11` | 3.709 | 2.157 | 215 |
+| **any speed** | `brotli 1.2.0 -d24 -11` | 3.709 | 2.157 | 215 |
+
+### gharchive.10m
+
+| decode floor (MB/s) | best config within 16 MiB | ratio | bits/byte | measured decode MB/s |
+|---|---|--:|--:|--:|
+| **≥ 2 000** | `lzav 5.16 -2` | 8.857 | 0.903 | 3 691 |
+| **≥ 1 500** | `zstd 1.5.7 -d24 -22` | 13.460 | 0.594 | 1 772 |
+| **≥ 1 000** | `zstd 1.5.7 -d24 -22` | 13.460 | 0.594 | 1 772 |
+| **≥ 700** | `zstd 1.5.7 -d24 -22` | 13.460 | 0.594 | 1 772 |
+| **≥ 400** | `brotli 1.2.0 -d24 -11` | 14.701 | 0.544 | 635 |
+| **≥ 200** | `brotli 1.2.0 -d24 -11` | 14.701 | 0.544 | 635 |
+| **any speed** | `brotli 1.2.0 -d24 -11` | 14.701 | 0.544 | 635 |
+
+### power.10m
+
+| decode floor (MB/s) | best config within 16 MiB | ratio | bits/byte | measured decode MB/s |
+|---|---|--:|--:|--:|
+| **≥ 2 000** | `zxc 0.13.2 -7` | 6.010 | 1.331 | 2 281 |
+| **≥ 1 500** | `zxc 0.13.2 -7` | 6.010 | 1.331 | 2 281 |
+| **≥ 1 000** | `libdeflate 1.25 -12` | 7.488 | 1.068 | 1 213 |
+| **≥ 700** | `libdeflate 1.25 -12` | 7.488 | 1.068 | 1 213 |
+| **≥ 400** | `zstd 1.5.7 -19` | 8.996 | 0.889 | 635 |
+| **≥ 200** | `brotli 1.2.0 -d24 -11` | 9.920 | 0.806 | 351 |
+| **any speed** | `bzip2 1.0.8 -9` | 10.098 | 0.792 | 43 |
+
+### silesia.10m
+
+| decode floor (MB/s) | best config within 16 MiB | ratio | bits/byte | measured decode MB/s |
+|---|---|--:|--:|--:|
+| **≥ 2 000** | `lzsse4 2019-04-18 -16` | 2.585 | 3.095 | 2 848 |
+| **≥ 1 500** | `zxc 0.13.2 -7` | 2.686 | 2.979 | 1 626 |
+| **≥ 1 000** | `zxc 0.13.2 -7` | 2.686 | 2.979 | 1 626 |
+| **≥ 700** | `zxc 0.13.2 -7` | 2.686 | 2.979 | 1 626 |
+| **≥ 400** | `zstd 1.5.7 -7` | 3.005 | 2.662 | 453 |
+| **≥ 200** | `zstd 1.5.7 -19` | 3.507 | 2.281 | 356 |
+| **any speed** | `zstd 1.5.7 -19` | 3.507 | 2.281 | 356 |
+
 
 ## Pareto frontier within budget
 
@@ -165,6 +213,10 @@ _source: `results/all_results.csv`, ceiling runs on 10 MiB samples_
 
 | corpus | strongest coder measured | its ratio | its decode MB/s | best within 16 MiB | % of ceiling | best at ≥ 1 GB/s | % of ceiling |
 |---|---|--:|--:|--:|--:|--:|--:|
+| enwik8 (10 MiB) | `kanzi 2.5.3 -9` | 4.763 | 1 | 3.709 | 78% | 2.690 | 56% |
+| gharchive (10 MiB) | `kanzi 2.5.3 -9` | 17.265 | 2 | 14.701 | 85% | 13.460 | 78% |
+| power (10 MiB) | `kanzi 2.5.3 -9` | 15.277 | 2 | 10.098 | 66% | 7.488 | 49% |
+| silesia (10 MiB) | `zstd 1.5.7 -19` | 3.507 | 356 | 3.507 | 100% | 2.686 | 77% |
 
 
 ## Parallel decode of independent blocks
@@ -184,6 +236,22 @@ _source: `results/all_results.csv`. Independent blocks are what bound the decode
 | gharchive.ndjson | 16384 KiB | 50 | -0.1% | -12.0% | `lzav -2` |
 | power.csv | 16384 KiB | 50 | -0.0% | -0.4% | `misa77 -4` |
 | silesia.tar | 16384 KiB | 50 | -0.0% | -0.8% | `lzav -2` |
+
+
+## Configurations excluded for failing verification
+
+| file | configuration | why excluded |
+|---|---|---|
+| enwik8.10m | `bzip3 -1` | FAIL (no decode measured) |
+| gharchive.10m | `bzip3 -1` | FAIL (no decode measured) |
+| power.10m | `bzip3 -1` | FAIL (no decode measured) |
+
+Messages recorded by the benchmark itself (`results/roundtrip_failures.txt`):
+
+```
+ERROR in bzip3: decompressed bytes common=9437184/10485760
+ERROR in bzip3: decompressed size mismatch in_bytes[10485760] != out_bytes[9437184]
+```
 
 
 ## Effect of -march=native on the build

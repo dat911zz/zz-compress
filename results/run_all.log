@@ -76,3 +76,6 @@ wrote results/lzbench_samples_b16384.csv (212 rows)
 
 ######## high-ratio references on 10 MiB samples -- establishes the ceiling ######## 17:44:36
 == [ceiling] enwik8.10m (10485760 bytes)
+== [ceiling] gharchive.10m (10485760 bytes)
+== [ceiling] power.10m (10485760 bytes)
+== [ceiling] silesia.10m (10485760 bytes)

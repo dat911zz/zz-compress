@@ -1,0 +1,6 @@
+ceiling	(recovered)	ERROR in bzip3: decompressed size mismatch in_bytes[10485760] != out_bytes[9437184]
+ceiling	(recovered)	ERROR in bzip3: decompressed bytes common=9437184/10485760
+ceiling	(recovered)	ERROR in bzip3: decompressed size mismatch in_bytes[10485760] != out_bytes[9437184]
+ceiling	(recovered)	ERROR in bzip3: decompressed bytes common=9437184/10485760
+ceiling	(recovered)	ERROR in bzip3: decompressed size mismatch in_bytes[10485760] != out_bytes[9437184]
+ceiling	(recovered)	ERROR in bzip3: decompressed bytes common=9437184/10485760

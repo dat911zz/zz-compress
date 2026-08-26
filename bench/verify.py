@@ -26,13 +26,29 @@ def check_roundtrips():
     rows = list(csv.DictReader(open(p, newline="")))
     bad = [r for r in rows if r["roundtrip"] != "OK"]
     notes.append(f"{len(rows)} measured configurations collected")
-    if bad:
-        problems.append(f"{len(bad)} configurations failed their round trip and "
-                        f"must not appear in any table:")
-        for r in bad[:20]:
-            problems.append(f"    {r['file']:<24} {r['config']}")
-    else:
+    if not bad:
         notes.append("every collected configuration verified its round trip")
+        return
+    # A failure is not itself a problem — codecs do break. The problem would be a
+    # failure that still reached a table, so that is what is checked, and the
+    # failures are required to be listed rather than quietly dropped.
+    notes.append(f"{len(bad)} configuration(s) failed verification and are excluded")
+    tables = ROOT / "report/tables.md"
+    if tables.exists():
+        text = tables.read_text()
+        listed = "Configurations excluded for failing verification" in text
+        if not listed:
+            problems.append("failed configurations are not listed in "
+                            "report/tables.md — they must be reported, not dropped")
+        for r in bad:
+            cfg = r["config"]
+            # a failed row may only appear under the exclusions heading
+            before = text.split("Configurations excluded")[0]
+            if cfg in before:
+                problems.append(f"failed configuration appears in a results table: "
+                                f"{r['file']} {cfg}")
+        if listed and not problems:
+            notes.append("every failure is listed under the exclusions heading")
 
 
 def check_budget_claims():

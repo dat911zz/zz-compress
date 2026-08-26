@@ -86,8 +86,16 @@ for f in $FILES; do
   [[ -f "$CORPUS/$f" ]] || { echo "skip missing $f" >&2; continue; }
   echo "== [$TIER] $f ($(stat -c%s "$CORPUS/$f") bytes)" >&2
   # lzbench verifies the roundtrip itself and prints ERROR on any mismatch
+  # lzbench reports round-trip failures on stdout, mixed in with the CSV rows.
+  # They are split out here rather than filtered away: a codec that fails must be
+  # excluded from every table AND recorded, not silently dropped.
   $PIN stdbuf -oL "$LZB" -o4 $ITER $BLKARG $THRARG -e"$SET" "$CORPUS/$f" 2>>"${OUT%.csv}.log" \
-    | awk -v first="$first" 'NR==1{ if(first) print; next } {print}' >> "$OUT"
+    | awk -v first="$first" -v fail="$ROOT/results/roundtrip_failures.txt" \
+          -v src="$f" -v tier="$TIER" '
+        /^ERROR/ { print tier"\t"src"\t"$0 >> fail; next }
+        NR==1    { if (first) print; next }
+        NF >= 7  { print }
+      ' >> "$OUT"
   first=0
 done
 echo "wrote $OUT ($(( $(wc -l < "$OUT") - 1 )) rows)" >&2

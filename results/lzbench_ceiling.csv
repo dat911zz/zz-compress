@@ -1,0 +1,73 @@
+Compressor name,Compression speed,Decompression speed,Original size,Compressed size,Ratio,Filename
+memcpy,3252.29,3856.29,10485760,10485760,100.00,data/samples/enwik8.10m
+xz 5.8.3 -6,1.06,81.11,10485760,2847444,27.16,data/samples/enwik8.10m
+xz 5.8.3 -9,1.05,78.66,10485760,2844472,27.13,data/samples/enwik8.10m
+lzma 26.01 -9,1.13,58.88,10485760,2844304,27.13,data/samples/enwik8.10m
+csc 2016-10-13 -1,11.29,34.67,10485760,3118985,29.74,data/samples/enwik8.10m
+csc 2016-10-13 -5,2.15,35.93,10485760,2788035,26.59,data/samples/enwik8.10m
+lzham 1.0 -d24 -0,5.56,113.51,10485760,4003348,38.18,data/samples/enwik8.10m
+lzham 1.0 -d24 -4,0.83,152.04,10485760,2898502,27.64,data/samples/enwik8.10m
+bzip2 1.0.8 -9,10.24,20.27,10485760,3055521,29.14,data/samples/enwik8.10m
+bzip3 1.5.3 -1,8.37,0.00,10485760,2501152,23.85,data/samples/enwik8.10m
+bzip3 1.5.3 -4,6.20,6.64,10485760,2496151,23.81,data/samples/enwik8.10m
+bsc 3.3.12 -m0 -e2,9.14,12.19,10485760,2429038,23.17,data/samples/enwik8.10m
+bsc 3.3.12 -m5 -e1,17.46,6.87,10485760,2538214,24.21,data/samples/enwik8.10m
+kanzi 2.5.3 -1,97.59,532.75,10485760,4518475,43.09,data/samples/enwik8.10m
+kanzi 2.5.3 -3,51.37,135.20,10485760,3454191,32.94,data/samples/enwik8.10m
+kanzi 2.5.3 -5,16.60,39.40,10485760,2796599,26.67,data/samples/enwik8.10m
+kanzi 2.5.3 -7,8.63,11.76,10485760,2430357,23.18,data/samples/enwik8.10m
+kanzi 2.5.3 -9,0.91,1.13,10485760,2201629,21.00,data/samples/enwik8.10m
+ppmd8 26.01 -4,6.94,6.17,10485760,2753801,26.26,data/samples/enwik8.10m
+ppmd8 26.01 -9,2.86,2.69,10485760,2395931,22.85,data/samples/enwik8.10m
+fastlzma2 1.0.1 -10,2.68,60.26,10485760,2865553,27.33,data/samples/enwik8.10m
+lzlib 1.16 -9,1.00,47.17,10485760,2839221,27.08,data/samples/enwik8.10m
+brotli 1.2.0 -d24 -11,0.33,214.99,10485760,2827379,26.96,data/samples/enwik8.10m
+zstd 1.5.7 -d24 -22,1.13,401.44,10485760,2919031,27.84,data/samples/enwik8.10m
+memcpy,3413.51,7518.18,10485760,10485760,100.00,data/samples/gharchive.10m
+xz 5.8.3 -6,3.58,259.02,10485760,777556,7.42,data/samples/gharchive.10m
+xz 5.8.3 -9,3.31,222.63,10485760,775720,7.40,data/samples/gharchive.10m
+lzma 26.01 -9,3.03,169.46,10485760,777860,7.42,data/samples/gharchive.10m
+csc 2016-10-13 -1,29.38,96.66,10485760,1003620,9.57,data/samples/gharchive.10m
+csc 2016-10-13 -5,5.18,104.30,10485760,837279,7.98,data/samples/gharchive.10m
+lzham 1.0 -d24 -0,8.36,401.10,10485760,1107321,10.56,data/samples/gharchive.10m
+lzham 1.0 -d24 -4,1.60,563.11,10485760,800700,7.64,data/samples/gharchive.10m
+bzip2 1.0.8 -9,6.70,33.76,10485760,1131551,10.79,data/samples/gharchive.10m
+bzip3 1.5.3 -1,18.13,0.00,10485760,897087,8.56,data/samples/gharchive.10m
+bzip3 1.5.3 -4,15.87,18.37,10485760,772957,7.37,data/samples/gharchive.10m
+bsc 3.3.12 -m0 -e2,19.90,30.26,10485760,745170,7.11,data/samples/gharchive.10m
+bsc 3.3.12 -m5 -e1,36.37,18.93,10485760,861274,8.21,data/samples/gharchive.10m
+kanzi 2.5.3 -1,210.74,1117.05,10485760,1508776,14.39,data/samples/gharchive.10m
+kanzi 2.5.3 -3,76.94,328.51,10485760,1117213,10.65,data/samples/gharchive.10m
+kanzi 2.5.3 -5,14.49,47.52,10485760,1112628,10.61,data/samples/gharchive.10m
+kanzi 2.5.3 -7,14.48,27.88,10485760,738444,7.04,data/samples/gharchive.10m
+kanzi 2.5.3 -9,1.39,1.62,10485760,607340,5.79,data/samples/gharchive.10m
+ppmd8 26.01 -4,21.07,19.38,10485760,933100,8.90,data/samples/gharchive.10m
+ppmd8 26.01 -9,13.04,13.03,10485760,722835,6.89,data/samples/gharchive.10m
+fastlzma2 1.0.1 -10,1.77,209.72,10485760,752322,7.17,data/samples/gharchive.10m
+lzlib 1.16 -9,1.75,124.45,10485760,738483,7.04,data/samples/gharchive.10m
+brotli 1.2.0 -d24 -11,0.62,634.69,10485760,713266,6.80,data/samples/gharchive.10m
+zstd 1.5.7 -d24 -22,1.60,1771.70,10485760,779060,7.43,data/samples/gharchive.10m
+memcpy,3688.38,4685.54,10485760,10485760,100.00,data/samples/power.10m
+xz 5.8.3 -6,1.08,133.30,10485760,1003484,9.57,data/samples/power.10m
+xz 5.8.3 -9,1.13,121.77,10485760,1003420,9.57,data/samples/power.10m
+lzma 26.01 -9,1.12,115.85,10485760,995599,9.49,data/samples/power.10m
+csc 2016-10-13 -1,24.70,80.38,10485760,1407444,13.42,data/samples/power.10m
+csc 2016-10-13 -5,1.33,84.63,10485760,1087589,10.37,data/samples/power.10m
+lzham 1.0 -d24 -0,8.80,222.19,10485760,1350193,12.88,data/samples/power.10m
+lzham 1.0 -d24 -4,0.69,259.40,10485760,1068794,10.19,data/samples/power.10m
+bzip2 1.0.8 -9,11.57,42.66,10485760,1038366,9.90,data/samples/power.10m
+bzip3 1.5.3 -1,9.02,0.00,10485760,872334,8.32,data/samples/power.10m
+bzip3 1.5.3 -4,6.92,7.62,10485760,982664,9.37,data/samples/power.10m
+bsc 3.3.12 -m0 -e2,13.36,20.23,10485760,968314,9.23,data/samples/power.10m
+bsc 3.3.12 -m5 -e1,29.76,17.61,10485760,813568,7.76,data/samples/power.10m
+kanzi 2.5.3 -1,201.57,655.93,10485760,2388186,22.78,data/samples/power.10m
+kanzi 2.5.3 -3,81.23,468.31,10485760,1715370,16.36,data/samples/power.10m
+kanzi 2.5.3 -5,17.18,51.94,10485760,1089306,10.39,data/samples/power.10m
+kanzi 2.5.3 -7,9.79,18.93,10485760,988328,9.43,data/samples/power.10m
+kanzi 2.5.3 -9,1.49,1.50,10485760,686356,6.55,data/samples/power.10m
+ppmd8 26.01 -4,40.29,33.78,10485760,979113,9.34,data/samples/power.10m
+ppmd8 26.01 -9,7.98,8.60,10485760,949033,9.05,data/samples/power.10m
+fastlzma2 1.0.1 -10,2.87,126.51,10485760,1003570,9.57,data/samples/power.10m
+lzlib 1.16 -9,0.56,86.96,10485760,996730,9.51,data/samples/power.10m
+brotli 1.2.0 -d24 -11,0.37,351.01,10485760,1057059,10.08,data/samples/power.10m
+zstd 1.5.7 -d24 -22,0.38,667.94,10485760,1176753,11.22,data/samples/power.10m

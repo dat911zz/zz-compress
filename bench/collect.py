@@ -98,7 +98,11 @@ def load_lzbench(path, tier, block_kib):
         for r in csv.DictReader(fh):
             if not r.get("Compressor name"):
                 continue
-            orig = int(r["Original size"]); comp = int(r["Compressed size"])
+            try:
+                orig = int(r["Original size"]); comp = int(r["Compressed size"])
+                dspeed = float(r["Decompression speed"])
+            except (TypeError, ValueError):
+                continue                      # a malformed or truncated line
             fam, ver, flags, level = parse_lzbench_name(r["Compressor name"])
             # a -dNN flag states the window explicitly; otherwise fall back to
             # the format table, and finally to "unknown"
@@ -134,7 +138,11 @@ def load_lzbench(path, tier, block_kib):
                 dec_window_bytes=win if win else "",
                 dec_total_mem_bytes="",
                 window_source=wsrc,
-                roundtrip="OK",   # lzbench aborts the row and logs ERROR otherwise
+                # lzbench zeroes the decompression speed on a codec whose output
+                # did not round-trip, and prints ERROR alongside. Either way a row
+                # with no decode measurement cannot support a claim here, so it is
+                # marked failed rather than carried as OK.
+                roundtrip=("OK" if dspeed > 0 else "FAIL (no decode measured)"),
             ))
     return rows
 
