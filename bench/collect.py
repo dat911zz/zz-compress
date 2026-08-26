@@ -132,6 +132,7 @@ def load_lzbench(path, tier, block_kib):
                 cspeed_mbs=r["Compression speed"],
                 dspeed_mbs=r["Decompression speed"],
                 dec_window_bytes=win if win else "",
+                dec_total_mem_bytes="",
                 window_source=wsrc,
                 roundtrip="OK",   # lzbench aborts the row and logs ERROR otherwise
             ))
@@ -150,6 +151,7 @@ def load_cli(path):
                 ratio=r["ratio"], bits_per_byte=r["bits_per_byte"],
                 cspeed_mbs=r["cspeed_mbs"], dspeed_mbs=r["dspeed_mbs"],
                 dec_window_bytes=r["dec_window_bytes"],
+                dec_total_mem_bytes=r.get("dec_total_mem_bytes", ""),
                 window_source="read back from the container",
                 roundtrip=r["roundtrip"],
             ))

@@ -25,7 +25,7 @@ trap 'rm -rf "$WORK"' EXIT
 
 echo "file,file_bytes,label,codec,budget_class,comp_bytes,ratio,bits_per_byte,\
 ctime_s,dtime_s,cspeed_mbs,dspeed_mbs,creps,dreps,cpeak_rss_kb,dpeak_rss_kb,\
-dec_window_bytes,within_budget,roundtrip,compress_cmd,decompress_cmd" > "$OUT"
+dec_window_bytes,dec_total_mem_bytes,within_budget,roundtrip,compress_cmd,decompress_cmd" > "$OUT"
 
 # reps_for <seconds> -> how many timed repetitions to spend on this operation
 reps_for() { awk -v t="$1" 'BEGIN{ if(t<2) print 5; else if(t<15) print 3; else print 1 }'; }
@@ -76,16 +76,18 @@ run_one() {
   [[ "$crss" =~ ^[0-9]+$ ]] || crss=""
   [[ "$drss" =~ ^[0-9]+$ ]] || drss=""
 
-  local win; win=$(dec_window_bytes "$codec" "$cz")
+  local win totmem
+  win=$(dec_window_bytes "$codec" "$cz")
+  totmem=$(dec_total_mem_bytes "$codec" "$cz")
   local inb="unknown"
   [[ "$win" =~ ^[0-9]+$ ]] && { (( win <= BUDGET_BYTES )) && inb="yes" || inb="no"; }
 
-  printf '%s,%d,%s,%s,%s,%d,%.4f,%.4f,%.6f,%.6f,%s,%s,%d,%d,%s,%s,%s,%s,%s,"%s","%s"\n' \
+  printf '%s,%d,%s,%s,%s,%d,%.4f,%.4f,%.6f,%.6f,%s,%s,%d,%d,%s,%s,%s,%s,%s,%s,"%s","%s"\n' \
     "$fname" "$n" "$label" "$codec" "$bclass" "$cn" \
     "$(awk -v a="$n" -v b="$cn" 'BEGIN{printf "%.4f",a/b}')" \
     "$(awk -v a="$n" -v b="$cn" 'BEGIN{printf "%.4f",8*b/a}')" \
     "$ct" "$dt" "$(mbps "$n" "$ct")" "$(mbps "$n" "$dt")" \
-    "$creps" "$dreps" "$crss" "$drss" "${win:-}" "$inb" "$rt" \
+    "$creps" "$dreps" "$crss" "$drss" "${win:-}" "${totmem:-}" "$inb" "$rt" \
     "$codec $cargs" "$codec $dargs" >> "$OUT"
 
   printf '  %-16s %-14s ratio %6.3f  c %7s MB/s  d %8s MB/s  win %-10s %s\n' \

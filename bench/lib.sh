@@ -40,8 +40,19 @@ dec_window_bytes() { # <codec> <compressed-file>
       # "Window Size: 2.86 MiB (3000000 B)" -- take the exact byte count
       zstd -lv "$f" 2>/dev/null | sed -n 's/.*Window Size:.*(\([0-9]*\) B).*/\1/p' | head -1 ;;
     xz)
-      # "Memory needed: 9 MiB" from the verbose listing (decompressor requirement)
-      xz -lvv "$f" 2>/dev/null | awk '/Memory needed:/{printf "%d", $3*1024*1024; exit}' ;;
+      # The LZMA2 dictionary, from the block line of the robot listing
+      # ("--lzma2=dict=16MiB"). Deliberately NOT "Memory needed", which is the
+      # decoder's total footprint: zstd and brotli are judged on their history
+      # window, so charging xz for its window *plus* its state would hold it to a
+      # stricter standard than everything it is being compared with. The total is
+      # reported separately by dec_total_mem_bytes.
+      xz --robot -lvv "$f" 2>/dev/null | awk -F'\t' '$1=="block"{
+        if (match($NF, /dict=[0-9]+[KMG]iB/)) {
+          v = substr($NF, RSTART+5, RLENGTH-5);
+          u = substr(v, length(v)-2, 1); n = substr(v, 1, length(v)-3) + 0;
+          m = (u=="K")?1024:(u=="M")?1048576:1073741824;
+          printf "%d", n*m; exit
+        } }' ;;
     lz4)
       # LZ4 frame descriptor "B7I": block-size id 4..7 -> 64K/256K/1M/4M, I=independent
       # (a Linked frame additionally needs 64 KiB of history, added below)
@@ -55,5 +66,15 @@ dec_window_bytes() { # <codec> <compressed-file>
     gzip)   echo $((32*1024)) ;;
     bzip2)  echo $((900*1000)) ;;
     *) echo "" ;;
+  esac
+}
+
+# Total decoder memory where the container states it. Only xz reports this; for
+# other formats the window plus a small fixed state is the whole story, and the
+# measured peak RSS in the CLI harness covers the rest.
+dec_total_mem_bytes() { # <codec> <compressed-file>
+  case "$1" in
+    xz) xz -lvv "$2" 2>/dev/null | awk '/Memory needed:/{printf "%d", $3*1024*1024; exit}' ;;
+    *)  echo "" ;;
   esac
 }
