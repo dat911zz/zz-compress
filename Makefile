@@ -20,7 +20,8 @@ AGG        := enwik8 gharchive.ndjson power.csv silesia.tar
 MEMBERS    := silesia-dickens silesia-mozilla silesia-nci silesia-osdb \
               silesia-sao silesia-webster silesia-x-ray silesia-xml
 
-.PHONY: all corpus fast fast-block effort ceiling zpaq cli entropy collect figures tables verify hw clean
+.PHONY: all corpus fast fast-block effort ceiling zpaq cli entropy collect \
+        figures tables verify hw parallel filters prefilter catchup clean
 
 all: corpus fast fast-block effort ceiling zpaq cli entropy collect figures
 
@@ -49,6 +50,18 @@ zpaq:
 
 cli:
 	FILES="$(AGG)" bash bench/bench_cli.sh
+
+parallel:
+	bash bench/parallel_decode.sh $(AGG)
+
+filters:
+	bash bench/filter_speed.sh
+
+prefilter:
+	bash bench/prefilter_fast.sh
+
+catchup:
+	bash bench/catchup.sh
 
 entropy:
 	python3 bench/entropy.py --max-order 3 --csv results/entropy.csv \

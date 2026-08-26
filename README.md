@@ -51,6 +51,9 @@ bash bench/windows.sh         # resolve zstd's per-level window without compress
 bash bench/prefilter_fast.sh  # pre-filters paired with codecs that clear the target
 bash bench/preprocess.sh      # pre-filters against the CLI codecs
 bash bench/dict.sh <files>    # trained dictionaries, swept over block size
+bash bench/parallel_decode.sh # whole-machine throughput, N blocks decoded at once
+bash bench/filter_speed.sh    # in-memory forward/inverse rate of every pre-filter
+bash bench/catchup.sh         # re-runs stages that produced no usable data
 bash bench/march_native.sh    # does -march=native move the recommendation?
 python3 bench/entropy.py      # order-0..3 entropy with model cost made explicit
 python3 bench/collect.py      # normalise every raw file into all_results.csv
@@ -81,6 +84,18 @@ proto/     decoder throughput prototypes (only if the sweeps fall short)
 data/      corpora (gitignored; rebuilt by `make corpus`)
 third_party/ lzbench build (gitignored)
 ```
+
+## Two things that bit, and are now guarded
+
+**Timing measurements must not overlap.** Every stage in `bench/run_all.sh` and
+`bench/catchup.sh` runs strictly serially, and `catchup.sh` refuses to start
+while another measurement is live. A single stray process running alongside a
+benchmark is enough to move its numbers.
+
+**Editing a script while it runs does one of two bad things.** Rewriting it in
+place moves the byte offset bash is reading from and it resumes mid-token;
+replacing it by rename leaves the running instance on the old inode, so the edit
+silently does nothing. Both happened here. To change a run in flight, stop it.
 
 ## Ground rules for this repo
 
