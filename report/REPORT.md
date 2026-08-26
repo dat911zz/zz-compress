@@ -176,6 +176,12 @@ corpus (`results/paired_speed_stats.json`, figure
 | power.csv | 2.25 → 4.66 | 58 of 71 | 1.44× |
 | silesia.tar | 2.25 → 2.88 | 69 of 71 | 1.34× |
 
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figs/paired_decode_speed_dark.png">
+  <img alt="Decode speed on three corpora plotted against decode speed on enwik8 for the same codecs, with a y=x reference line; almost every point sits above the line." src="figs/paired_decode_speed_light.png">
+</picture>
+
 The ordering is the mechanism showing through: the corpus whose ratio rises most
 is the one whose decode speed rises most. Across all 426 paired points — one per
 configuration per corpus pair — the **Spearman correlation between the ratio
@@ -197,6 +203,31 @@ caught that. The shape of the answer, which is stable:
   the ratio available at any speed.
 * The four corpora have **four different winners**. A single recommended
   configuration cannot serve them, which is why §5 gives one per data shape.
+
+The frontier for each corpus, with the target line drawn in — hollow markers are
+configurations whose decoder window could not be established, and they never
+enter the frontier:
+
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figs/pareto_gharchive_ndjson_dark.png">
+  <img alt="Pareto frontier for the GitHub event log: ratio against decode throughput." src="figs/pareto_gharchive_ndjson_light.png">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figs/pareto_power_csv_dark.png">
+  <img alt="Pareto frontier for the numeric time-series CSV." src="figs/pareto_power_csv_light.png">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figs/pareto_enwik8_dark.png">
+  <img alt="Pareto frontier for enwik8." src="figs/pareto_enwik8_light.png">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figs/pareto_silesia_tar_dark.png">
+  <img alt="Pareto frontier for the mixed Silesia corpus." src="figs/pareto_silesia_tar_light.png">
+</picture>
 
 The asymmetry the brief asks for is visible throughout: `lizard -29` compresses
 at 1.1 MB/s, `libdeflate -12` at 2.5 MB/s, `lzsse4 -16` at 0.9 MB/s. These are
@@ -239,6 +270,12 @@ there is end-to-end throughput — the codec and the inverse filter in series �
 because that is the figure the target applies to; ranking on the codec's own
 decode speed would flatter every filtered row by exactly the cost the decoder
 actually pays.
+
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figs/prefilter_dark.png">
+  <img alt="Ratio against end-to-end decode throughput, filtered against unfiltered." src="figs/prefilter_light.png">
+</picture>
 
 Two cautions that the measurements themselves forced.
 

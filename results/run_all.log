@@ -137,3 +137,30 @@ wrote /home/user/zz-compress/results/prefilter_fast.csv (88 rows)
   16384KiB L3   none             0 B dict  ratio  2.819  break-even            - B  OK
   16384KiB L3   fastcover    16384 B dict  ratio  2.784  break-even        never B  OK
   16384KiB L3   fastcover   112640 B dict  ratio  2.785  break-even        never B  OK
+  16384KiB L3   cover       112640 B dict  ratio  2.785  break-even        never B  OK
+  16384KiB L19  none             0 B dict  ratio  3.631  break-even            - B  OK
+  16384KiB L19  fastcover    16384 B dict  ratio  3.049  break-even        never B  OK
+  16384KiB L19  fastcover   112640 B dict  ratio  3.210  break-even        never B  OK
+  16384KiB L19  cover       112640 B dict  ratio  3.210  break-even        never B  OK
+   1024KiB L3   none             0 B dict  ratio  2.777  break-even            - B  OK
+   1024KiB L3   fastcover    16384 B dict  ratio  2.737  break-even        never B  OK
+   1024KiB L3   fastcover   112640 B dict  ratio  2.751  break-even        never B  OK
+   1024KiB L3   cover       112640 B dict  ratio  2.752  break-even        never B  OK
+   1024KiB L19  none             0 B dict  ratio  3.236  break-even            - B  OK
+   1024KiB L19  fastcover    16384 B dict  ratio  3.025  break-even        never B  OK
+   1024KiB L19  fastcover   112640 B dict  ratio  3.189  break-even        never B  OK
+   1024KiB L19  cover       112640 B dict  ratio  3.189  break-even        never B  OK
+     64KiB L3   none             0 B dict  ratio  2.527  break-even            - B  OK
+     64KiB L3   fastcover    16384 B dict  ratio  2.640  break-even       970390 B  OK
+     64KiB L3   fastcover   112640 B dict  ratio  2.742  break-even      3633690 B  OK
+     64KiB L3   cover       112640 B dict  ratio  2.751  break-even      3497053 B  OK
+     64KiB L19  none             0 B dict  ratio  2.765  break-even            - B  OK
+     64KiB L19  fastcover    16384 B dict  ratio  2.921  break-even       848428 B  OK
+     64KiB L19  fastcover   112640 B dict  ratio  3.162  break-even      2479791 B  OK
+     64KiB L19  cover       112640 B dict  ratio  3.171  break-even      2432259 B  OK
+== gharchive.ndjson  measured 78643200 bytes, trained on 1600 x 16 KiB samples
+  16384KiB L3   none             0 B dict  ratio 10.412  break-even            - B  OK
+  16384KiB L3   fastcover    16384 B dict  ratio 10.403  break-even        never B  OK
+  16384KiB L3   fastcover   112640 B dict  ratio 10.429  break-even    746523754 B  OK
+  16384KiB L3   cover       112640 B dict  ratio 10.449  break-even    336037084 B  OK
+  16384KiB L19  none             0 B dict  ratio 14.645  break-even            - B  OK
