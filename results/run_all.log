@@ -130,3 +130,10 @@ mv: cannot move '/dev/shm/zzbench/chain_a' to '/home/user/zz-compress/data/filte
 mv: cannot move '/dev/shm/zzbench/chain_a' to '/home/user/zz-compress/data/filtered/silesia-sao.delta4shuffle4': No such file or directory
   FORWARD FAIL: silesia-sao 'delta 4+shuffle 4'
 == gharchive.ndjson  filter='none'  inverse=n/a MB/s
+wrote /home/user/zz-compress/results/prefilter_fast.csv (88 rows)
+
+######## Phase 3: trained dictionaries in block mode ######## 18:57:43
+== enwik8  measured 75000000 bytes, trained on 1526 x 16 KiB samples
+  16384KiB L3   none             0 B dict  ratio  2.819  break-even            - B  OK
+  16384KiB L3   fastcover    16384 B dict  ratio  2.784  break-even        never B  OK
+  16384KiB L3   fastcover   112640 B dict  ratio  2.785  break-even        never B  OK

@@ -1,0 +1,4 @@
+file,block_kib,level,trainer,dict_target_kib,dict_bytes,measured_bytes,blocks,comp_bytes,ratio_excl_dict,amortised_ratio,break_even_bytes,bits_per_byte,ctime_s,dtime_s,cspeed_mbs,dspeed_mbs,speed_valid,roundtrip
+enwik8,16384,3,none,0,0,75000000,5,26607838,2.8187,2.8187,2.8382,0.9022,0.349944,83.1,214.3,yes,OK,
+enwik8,16384,3,fastcover,16,16384,75000000,5,26938834,2.7841,2.7824,2.8735,0.8605,0.269404,87.2,278.4,yes,OK,
+enwik8,16384,3,fastcover,110,112640,75000000,5,26929384,2.7851,2.7735,2.8725,0.8654,0.269804,86.7,278.0,yes,OK,

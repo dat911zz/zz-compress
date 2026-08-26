@@ -79,12 +79,6 @@ done
 stage "CLI harness: SHA-256 roundtrip, peak RSS, declared decoder window"
 FILES="$AGG" bash bench/bench_cli.sh
 
-stage "fast tier on individual Silesia members (per-domain breakdown)"
-TIER=fastblock BLOCK=16384 FILES="$MEMBERS" OUT=results/lzbench_members_b16384.csv bash bench/bench_lzbench.sh
-
-stage "Phase 3: domain pre-filters against the CLI codecs"
-bash bench/preprocess.sh
-
 stage "build-flag check: does -march=native move anything?"
 bash bench/march_native.sh || echo "(march=native stage failed; primary results unaffected)"
 
