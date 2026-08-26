@@ -16,7 +16,7 @@ Encoding decisions, so they are not re-litigated later:
   * labels-- direct labels on frontier points only; never one per point.
   * modes -- light and dark PNGs are emitted as separate selected renderings.
 """
-import argparse, csv, math, pathlib
+import argparse, csv, math, pathlib, re
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -37,6 +37,50 @@ THEME = {
     "dark":  dict(surface="#1a1a19", ink="#ffffff", ink2="#c3c2b7", ink3="#8a8880",
                   grid="#33322f", s1="#3987e5", s2="#d95926", other="#6d6b64"),
 }
+
+
+VERSION_RE = re.compile(r"^(?:\d[\w.]*|\d{4}-\d{2}-\d{2})$")
+
+
+def short_label(config):
+    """'lzsse4 2019-04-18 -16' -> 'lzsse4 -16'.
+
+    The version belongs in the table, not on the plot: on a crowded frontier it
+    is the difference between labels that read and labels that collide.
+    """
+    parts = [t for t in config.split() if not VERSION_RE.match(t)]
+    return " ".join(parts) if parts else config
+
+
+def thin_labels(front, ax, min_sep=0.075):
+    """Label frontier points that are far enough apart to read.
+
+    Labelling every frontier point is what produced an unreadable pile where
+    several codecs sat within a few percent of each other. The endpoints always
+    carry a label -- they are the two answers a reader came for -- and the rest
+    are kept only if they clear a minimum separation in normalised plot space.
+    """
+    if len(front) <= 2:
+        return list(front)
+    xs = [math.log10(p["dspeed"]) for p in front]
+    ys = [p["ratio"] for p in front]
+    xr = (max(xs) - min(xs)) or 1.0
+    yr = (max(ys) - min(ys)) or 1.0
+    keep, last = [front[0]], (xs[0], ys[0])
+    for p, x, y in list(zip(front, xs, ys))[1:-1]:
+        d = math.hypot((x - last[0]) / xr, (y - last[1]) / yr)
+        if d >= min_sep:
+            keep.append(p); last = (x, y)
+    # the final point is always kept, so anything that crept in right beside it
+    # has to go -- otherwise two labels land on the same pixels
+    end = (xs[-1], ys[-1])
+    while len(keep) > 1:
+        i = front.index(keep[-1])
+        if math.hypot((xs[i] - end[0]) / xr, (ys[i] - end[1]) / yr) >= min_sep:
+            break
+        keep.pop()
+    keep.append(front[-1])
+    return keep
 
 
 def pareto_front(points):
@@ -89,12 +133,14 @@ def draw(rows, fname, mode, out, target_mbs, budget_mb, ceiling=None):
     for s in ax.spines.values():
         s.set_color(t["grid"])
 
-    # target line: the brief's >= 1 GB/s per-core decode requirement
+    # target line: the brief's >= 1 GB/s per-core decode requirement.
+    # Anchored at the bottom of the axes: frontier labels live in the upper
+    # region, and a top-anchored caption collides with them.
     ax.axvline(target_mbs, color=t["ink3"], lw=1.6, ls=(0, (5, 3)), zorder=1)
     ax.annotate(f"target  {target_mbs:,.0f} MB/s".replace(",", " "),
-                xy=(target_mbs, 1.0), xycoords=("data", "axes fraction"),
-                xytext=(6, -14), textcoords="offset points",
-                color=t["ink2"], fontsize=9, rotation=90, va="top")
+                xy=(target_mbs, 0.0), xycoords=("data", "axes fraction"),
+                xytext=(6, 8), textcoords="offset points",
+                color=t["ink2"], fontsize=9, rotation=90, va="bottom")
 
     if ceiling:
         ax.axhline(ceiling["ratio"], color=t["ink3"], lw=1.2, ls=(0, (2, 3)), zorder=1)
@@ -123,8 +169,8 @@ def draw(rows, fname, mode, out, target_mbs, budget_mb, ceiling=None):
         ax.scatter([r["dspeed"] for r in front], [r["ratio"] for r in front],
                    s=74, c=t["s1"], edgecolors=t["surface"], linewidths=2,
                    zorder=6, label="Pareto frontier within budget")
-        for r in front:
-            ax.annotate(r["label"], xy=(r["dspeed"], r["ratio"]),
+        for r in thin_labels(front, ax):
+            ax.annotate(short_label(r["label"]), xy=(r["dspeed"], r["ratio"]),
                         xytext=(7, 5), textcoords="offset points",
                         fontsize=8.2, color=t["ink"], zorder=7)
 
@@ -135,9 +181,16 @@ def draw(rows, fname, mode, out, target_mbs, budget_mb, ceiling=None):
     ax.set_title(f"{fname} — ratio reachable at a given decode speed",
                  color=t["ink"], fontsize=13, pad=12, loc="left")
     ax.tick_params(colors=t["ink2"], labelsize=9)
+    # Plain numbers on both major and minor ticks. Only two or three decades are
+    # ever in view, so the minor ticks carry most of the information -- but left
+    # to matplotlib they render as "2 x 10^2", which is noise at these magnitudes.
+    plain = FuncFormatter(
+        lambda v, _: f"{v:,.0f}".replace(",", " ") if v >= 1 else f"{v:g}")
     ax.xaxis.set_major_locator(LogLocator(base=10, numticks=12))
-    ax.xaxis.set_major_formatter(FuncFormatter(
-        lambda v, _: f"{v:,.0f}".replace(",", " ") if v >= 1 else f"{v:g}"))
+    ax.xaxis.set_major_formatter(plain)
+    ax.xaxis.set_minor_locator(LogLocator(base=10, subs=(2.0, 3.0, 5.0), numticks=12))
+    ax.xaxis.set_minor_formatter(plain)
+    ax.tick_params(axis="x", which="minor", labelsize=8)
 
     # widen the right margin so a frontier label at the fast end still fits
     lo, hi = ax.get_xlim(); ax.set_xlim(lo, hi * 1.6)
@@ -293,7 +346,8 @@ def draw_prefilter(csv_path, outdir, mode, target_mbs=1000.0):
         if top not in marks:
             marks.append(top)
         for p in marks:
-            lab = p["codec"].split()[0] if p["filt"] == "none" else f"{p['filt']} + {p['codec'].split()[0]}"
+            lab = (short_label(p["codec"]) if p["filt"] == "none"
+                   else f"{p['filt']} + {short_label(p['codec'])}")
             ax.annotate(lab, xy=(p["e2e"], p["ratio"]), xytext=(7, 5),
                         textcoords="offset points", fontsize=8.2, color=t["ink"],
                         zorder=6)
