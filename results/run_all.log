@@ -328,3 +328,8 @@ wrote results/lzbench_block_b256.csv (52 rows)
 
 ######## multi-thread aggregate throughput at 16 MiB blocks ######## 21:24:10
 == [block] enwik8 (100000000 bytes)
+== [block] gharchive.ndjson (104857600 bytes)
+== [block] power.csv (104857600 bytes)
+== [block] silesia.tar (104857600 bytes)
+wrote results/lzbench_mt_T1_b16384.csv (52 rows)
+== [block] enwik8 (100000000 bytes)

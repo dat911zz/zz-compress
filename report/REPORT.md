@@ -20,8 +20,8 @@ bằng cấu hình nào, và còn cách trần thực nghiệm bao xa?
    dữ liệu càng lặp thì nó càng nhanh. Đo trên 426 điểm ghép cặp, tương quan
    Spearman giữa mức thay đổi ratio và mức thay đổi tốc độ giải mã là **0.800**,
    cùng chiều **88%** số trường hợp. Hệ quả: trên log JSON lặp nhiều, mốc này
-   **hoàn toàn miễn phí**; trên text đặc và corpus nhị phân hỗn hợp, nó tốn
-   **21–26%** ratio.
+   gần như **miễn phí** (vài phần trăm); trên text đặc, CSV số và corpus hỗn hợp, nó tốn
+   khoảng **một phần tư** ratio.
 
 2. **Không tồn tại một cấu hình duy nhất.** Bốn corpus cho bốn người thắng khác
    nhau (`zstd`, `libdeflate`, `zxc`, `lizard`). Khuyến nghị được chia theo hình
@@ -196,13 +196,19 @@ reproduced here by hand, and deliberately so: an earlier draft of it went stale
 the moment higher zstd levels entered the measurement, and nothing would have
 caught that. The shape of the answer, which is stable:
 
-* On the **repetitive event log the floor is free** — the highest-ratio
-  configuration in the whole study also decodes above 1 GB/s, so there is no
-  trade-off to make.
-* On **dense text, numeric CSV and the mixed corpus it costs 21–26%** of the
-  ratio available at any speed.
-* The four corpora have **four different winners**. A single recommended
-  configuration cannot serve them, which is why §5 gives one per data shape.
+* On the **repetitive event log the floor is close to free** — a few percent.
+  The best configuration at any speed is barely ahead of the best above 1 GB/s.
+* On **dense text, the numeric CSV and the mixed corpus it costs roughly a
+  quarter** of the ratio available at any speed.
+* The four corpora have **four different winners** at the floor. A single
+  recommended configuration cannot serve them, which is why §5 gives one per
+  data shape.
+
+Exact figures are deliberately not repeated here. This table moved three times
+during the study as new tiers entered the measurement — each time a stronger
+slow configuration appeared, the "best at any speed" column and therefore the
+cost changed — and a hand-copied version went stale each time without anything
+catching it. The prose states what held across all three revisions.
 
 The frontier for each corpus, with the target line drawn in — hollow markers are
 configurations whose decoder window could not be established, and they never
@@ -524,11 +530,13 @@ recommendations are less sensitive, because they already clear the floor with
 room to spare.
 
 **Relaxing the throughput floor.** The floor is what costs ratio, and the cost is
-very unevenly distributed. On dense text, dropping from 1 GB/s to about 400 MB/s
-moves the best in-budget ratio from 2.711 to 3.296 — a 22% gain for a 2.5×
-throughput cut. On the repetitive log it buys nothing, because the best-ratio
-configuration already clears the floor. If a single number has to be negotiated,
-this is the one worth negotiating, and only for the text-like inputs.
+very unevenly distributed. The per-tier table in `report/tables.md` → "Best ratio
+available at each decode-speed floor" gives the exchange rate for each corpus:
+on the text-like inputs a large fraction of the lost ratio comes back for a
+modest cut in throughput, while on the repetitive log there is almost nothing to
+recover because the best configurations already clear the floor. If a single
+number has to be negotiated, this is the one worth negotiating, and only for the
+inputs where it actually buys something.
 
 **Relaxing the 16 MiB memory budget.** The budget rules out stock `zstd -20/-21/-22`
 (32/64/128 MiB windows) and `xz -9` (64 MiB). What that costs is measured
