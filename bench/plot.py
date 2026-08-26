@@ -233,6 +233,98 @@ def draw_paired_speed(csv_path, outdir, mode, target_mbs=1000.0, base="enwik8"):
     return out, stats
 
 
+def draw_prefilter(csv_path, outdir, mode, target_mbs=1000.0):
+    """Pre-filtered against unfiltered, scored on end-to-end decode.
+
+    The x axis is the pair's throughput -- codec decode and inverse filter in
+    series -- because that is the figure the target applies to. Plotting the
+    codec's own decode speed would flatter every filtered point by exactly the
+    cost the decoder actually pays.
+
+    Two categories only, so the all-pairs colour cap is not in play: with and
+    without a filter.
+    """
+    import collections
+    path = pathlib.Path(csv_path)
+    if not path.exists():
+        return None
+    by = collections.defaultdict(list)
+    with open(path, newline="") as fh:
+        for r in csv.DictReader(fh):
+            try:
+                by[r["file"]].append(dict(
+                    filt=r["filter"], codec=r["codec"],
+                    ratio=float(r["ratio_vs_original"]),
+                    e2e=float(r["e2e_dspeed_mbs"])))
+            except ValueError:
+                continue
+    names = [f for f in by if any(x["filt"] != "none" for x in by[f])]
+    if not names:
+        return None
+    t = THEME[mode]
+    n = len(names)
+    fig, axes = plt.subplots(1, n, figsize=(max(5.2 * n, 8.6), 4.8), dpi=170,
+                             squeeze=False)
+    fig.patch.set_facecolor(t["surface"])
+    for i, fname in enumerate(names):
+        ax = axes[0][i]; ax.set_facecolor(t["surface"])
+        pts = by[fname]
+        raw = [p for p in pts if p["filt"] == "none"]
+        filt = [p for p in pts if p["filt"] != "none"]
+        ax.set_xscale("log")
+        ax.axvline(target_mbs, color=t["ink3"], lw=1.5, ls=(0, (5, 3)), zorder=2)
+        ax.annotate(f"{target_mbs:,.0f} MB/s".replace(",", " "),
+                    xy=(target_mbs, 1.0), xycoords=("data", "axes fraction"),
+                    xytext=(5, -12), textcoords="offset points",
+                    color=t["ink2"], fontsize=8, rotation=90, va="top")
+        ax.scatter([p["e2e"] for p in raw], [p["ratio"] for p in raw], s=52,
+                   c=t["s1"], edgecolors=t["surface"], linewidths=2, zorder=3,
+                   label="no pre-filter")
+        ax.scatter([p["e2e"] for p in filt], [p["ratio"] for p in filt], s=52,
+                   c=t["s2"], marker="D", edgecolors=t["surface"], linewidths=2,
+                   zorder=4, label="with pre-filter")
+        # label only what a reader would act on: the best ratio that still clears
+        # the target, and the best ratio overall
+        ok = [p for p in pts if p["e2e"] >= target_mbs]
+        marks = []
+        if ok:
+            marks.append(max(ok, key=lambda p: p["ratio"]))
+        top = max(pts, key=lambda p: p["ratio"])
+        if top not in marks:
+            marks.append(top)
+        for p in marks:
+            lab = p["codec"].split()[0] if p["filt"] == "none" else f"{p['filt']} + {p['codec'].split()[0]}"
+            ax.annotate(lab, xy=(p["e2e"], p["ratio"]), xytext=(7, 5),
+                        textcoords="offset points", fontsize=8.2, color=t["ink"],
+                        zorder=6)
+        ax.grid(True, which="both", color=t["grid"], lw=0.7, zorder=0)
+        for sp in ax.spines.values():
+            sp.set_color(t["grid"])
+        ax.set_title(FILE_LABEL.get(fname, fname), color=t["ink"], fontsize=10,
+                     loc="left", pad=8)
+        ax.set_xlabel("end-to-end decode MB/s (codec + inverse filter)",
+                      color=t["ink2"], fontsize=9)
+        if i == 0:
+            ax.set_ylabel("compression ratio", color=t["ink2"], fontsize=9)
+        ax.tick_params(colors=t["ink2"], labelsize=8)
+        ax.xaxis.set_major_formatter(FuncFormatter(
+            lambda v, _: f"{v:,.0f}".replace(",", " ") if v >= 1 else f"{v:g}"))
+        ax.xaxis.set_minor_formatter(FuncFormatter(lambda v, _: ""))
+        lo, hi = ax.get_xlim(); ax.set_xlim(lo, hi * 1.5)
+        leg = ax.legend(loc="lower left", frameon=True, fontsize=8.5)
+        leg.get_frame().set_facecolor(t["surface"])
+        leg.get_frame().set_edgecolor(t["grid"])
+        for txt in leg.get_texts():
+            txt.set_color(t["ink2"])
+    fig.suptitle("A cheap pre-filter can raise ratio and throughput at once",
+                 color=t["ink"], fontsize=12, x=0.01, ha="left")
+    fig.tight_layout(rect=(0, 0, 1, 0.94))
+    out = pathlib.Path(outdir) / f"prefilter_{mode}.png"
+    fig.savefig(out, facecolor=t["surface"])
+    plt.close(fig)
+    return out
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--csv", default=str(ROOT / "results/all_results.csv"))
@@ -264,6 +356,12 @@ if __name__ == "__main__":
         out, stats = draw_paired_speed(args.csv, outdir, mode, args.target_mbs)
         if out:
             print(f"paired decode speed -> {outdir.name}/{out.name}")
+    for mode in ("light", "dark"):
+        out = draw_prefilter(ROOT / "results/prefilter_fast.csv", outdir, mode,
+                             args.target_mbs)
+        if out:
+            print(f"pre-filter comparison -> {outdir.name}/{out.name}")
+
     if stats:
         import json
         (pathlib.Path(args.outdir).parent.parent / "results"
