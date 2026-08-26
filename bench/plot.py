@@ -7,9 +7,12 @@ Encoding decisions, so they are not re-litigated later:
              explicit frontier line, not bars.
   * color -- three categories only, which is what a scatter (all-pairs CVD)
              can carry: on-frontier-and-in-budget, in-budget-but-dominated
-             (folded to muted "other"), and over-budget reference points.
+             (folded to muted "other"), and out-of-budget reference points.
              Palette from the validated reference instance; verified with
              scripts/validate_palette.js --pairs all in both modes.
+  * budget-- a codec whose window could not be established is NOT drawn as
+             in-budget and never enters the frontier. Treating "unknown" as
+             "fits" would quietly promote a codec into the recommendation.
   * labels-- direct labels on frontier points only; never one per point.
   * modes -- light and dark PNGs are emitted as separate selected renderings.
 """
@@ -54,18 +57,19 @@ def load(csv_path, fname, budget, sources=None):
                 continue
             if d <= 0:
                 continue
-            w = r["dec_window_bytes"]
-            over = (w not in ("", None)) and int(w) > budget
+            wb = r.get("within_budget", "unknown")
             rows.append(dict(label=r["config"], codec=r["codec"], ratio=ra,
-                             dspeed=d, cspeed=r["cspeed_mbs"], over=over,
-                             window=w))
+                             dspeed=d, cspeed=r["cspeed_mbs"],
+                             budget=wb, window=r["dec_window_bytes"],
+                             wsrc=r.get("window_source", "")))
     return rows
 
 
 def draw(rows, fname, mode, out, target_mbs, budget_mb, ceiling=None):
     t = THEME[mode]
-    in_budget = [r for r in rows if not r["over"]]
-    over = [r for r in rows if r["over"]]
+    in_budget = [r for r in rows if r["budget"] == "yes"]
+    over = [r for r in rows if r["budget"] == "no"]
+    unknown = [r for r in rows if r["budget"] == "unknown"]
     front = pareto_front(in_budget)
     front_lbl = {id(r) for r in front}
 
@@ -97,6 +101,10 @@ def draw(rows, fname, mode, out, target_mbs, budget_mb, ceiling=None):
         ax.scatter([r["dspeed"] for r in dom], [r["ratio"] for r in dom],
                    s=46, c=t["other"], edgecolors=t["surface"], linewidths=2,
                    zorder=3, label=f"within {budget_mb} MiB budget (dominated)")
+    if unknown:
+        ax.scatter([r["dspeed"] for r in unknown], [r["ratio"] for r in unknown],
+                   s=46, facecolors="none", edgecolors=t["other"], linewidths=1.6,
+                   zorder=3, label="decoder window not established")
     if over:
         ax.scatter([r["dspeed"] for r in over], [r["ratio"] for r in over],
                    s=52, c=t["s2"], marker="^", edgecolors=t["surface"],
@@ -123,6 +131,10 @@ def draw(rows, fname, mode, out, target_mbs, budget_mb, ceiling=None):
     ax.xaxis.set_major_locator(LogLocator(base=10, numticks=12))
     ax.xaxis.set_major_formatter(FuncFormatter(
         lambda v, _: f"{v:,.0f}".replace(",", " ") if v >= 1 else f"{v:g}"))
+
+    # widen the right margin so a frontier label at the fast end still fits
+    lo, hi = ax.get_xlim(); ax.set_xlim(lo, hi * 1.6)
+    ylo, yhi = ax.get_ylim(); ax.set_ylim(ylo, yhi + 0.05 * (yhi - ylo))
 
     leg = ax.legend(loc="lower left", frameon=True, fontsize=9)
     leg.get_frame().set_facecolor(t["surface"])
