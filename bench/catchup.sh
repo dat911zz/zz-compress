@@ -38,6 +38,9 @@ echo "######## catch-up: pre-filters with fast codecs ########"
 # baseline.
 bash bench/prefilter_fast.sh
 
+echo "######## catch-up: parallel decode of independent blocks ########"
+bash bench/parallel_decode.sh enwik8 gharchive.ndjson power.csv silesia.tar
+
 echo "######## catch-up: pre-filters against the CLI codecs ########"
 # The first attempt died after its first corpus: the script was rewritten in
 # place while bash was executing it, which moves the byte offset its open

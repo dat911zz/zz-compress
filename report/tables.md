@@ -334,9 +334,65 @@ _source: `results/all_results.csv`, ceiling runs on 10 MiB samples_
 
 ## Parallel decode of independent blocks
 
-_source: `results/lzbench_mt_T*.csv`_
+_source: `results/parallel_decode.csv`. One process per block, N at a time — the arrangement a real implementation would use. These are whole-machine figures, not per-core._
 
-_Not enough thread counts measured yet to compare — an empty table here means the multi-thread stage has not finished, not that parallel decode does not scale._
+_(results/parallel_decode.csv not present — run bench/parallel_decode.sh)_
+
+
+### Why lzbench's own thread pool is not used here
+
+_source: `results/lzbench_mt_T*.csv`. lzbench's `-T` engages only for codecs whose descriptor carries `BENCH_POOL_MT` (`lzbench.cpp`: "No support for lzbench's external thread pool"), and in practice it moved compression only. Its decode figures below are flat from one thread to two — for `memcpy` as well — which says nothing about parallel decode. They are kept so the null result is visible rather than quietly dropped._
+
+| file | codec | 1 thread MB/s | 2 threads MB/s | scaling 1→2 |
+|---|---|--:|--:|--:|
+| enwik8 | `brotli 1.2.0 -d22 -11` | 271 | 204 | 0.75x |
+| enwik8 | `brotli 1.2.0 -d22 -9` | 291 | 205 | 0.70x |
+| enwik8 | `libdeflate 1.25 -6` | 576 | 585 | 1.01x |
+| enwik8 | `lizard 2.1 -12` | 1 218 | 1 256 | 1.03x |
+| enwik8 | `lizard 2.1 -22` | 803 | 785 | 0.98x |
+| enwik8 | `lz4 1.10.0` | 1 944 | 1 911 | 0.98x |
+| enwik8 | `lz4hc 1.10.0 -9` | 1 789 | 1 731 | 0.97x |
+| enwik8 | `zstd 1.5.7 -1` | 816 | 828 | 1.02x |
+| enwik8 | `zstd 1.5.7 -15` | 350 | 299 | 0.85x |
+| enwik8 | `zstd 1.5.7 -19` | 292 | 270 | 0.92x |
+| enwik8 | `zstd 1.5.7 -3` | 510 | 500 | 0.98x |
+| enwik8 | `zstd 1.5.7 -9` | 466 | 402 | 0.86x |
+| gharchive.ndjson | `brotli 1.2.0 -d22 -11` | 713 | 663 | 0.93x |
+| gharchive.ndjson | `brotli 1.2.0 -d22 -9` | 764 | 654 | 0.86x |
+| gharchive.ndjson | `libdeflate 1.25 -6` | 1 270 | 1 229 | 0.97x |
+| gharchive.ndjson | `lizard 2.1 -12` | 2 311 | 2 216 | 0.96x |
+| gharchive.ndjson | `lizard 2.1 -22` | 2 013 | 1 803 | 0.90x |
+| gharchive.ndjson | `lz4 1.10.0` | 2 850 | 2 775 | 0.97x |
+| gharchive.ndjson | `lz4hc 1.10.0 -9` | 3 161 | 3 124 | 0.99x |
+| gharchive.ndjson | `zstd 1.5.7 -1` | 1 597 | 1 548 | 0.97x |
+| gharchive.ndjson | `zstd 1.5.7 -15` | 1 501 | 1 398 | 0.93x |
+| gharchive.ndjson | `zstd 1.5.7 -19` | 1 478 | 1 438 | 0.97x |
+| gharchive.ndjson | `zstd 1.5.7 -3` | 1 421 | 1 292 | 0.91x |
+| gharchive.ndjson | `zstd 1.5.7 -9` | 1 510 | 1 313 | 0.87x |
+| power.csv | `brotli 1.2.0 -d22 -11` | 401 | 377 | 0.94x |
+| power.csv | `brotli 1.2.0 -d22 -9` | 480 | 368 | 0.77x |
+| power.csv | `libdeflate 1.25 -6` | 1 222 | 1 202 | 0.98x |
+| power.csv | `lizard 2.1 -12` | 1 495 | 1 446 | 0.97x |
+| power.csv | `lizard 2.1 -22` | 1 146 | 1 105 | 0.96x |
+| power.csv | `lz4 1.10.0` | 1 747 | 1 732 | 0.99x |
+| power.csv | `lz4hc 1.10.0 -9` | 2 551 | 2 438 | 0.96x |
+| power.csv | `zstd 1.5.7 -1` | 758 | 704 | 0.93x |
+| power.csv | `zstd 1.5.7 -15` | 719 | 657 | 0.91x |
+| power.csv | `zstd 1.5.7 -19` | 598 | 604 | 1.01x |
+| power.csv | `zstd 1.5.7 -3` | 608 | 522 | 0.86x |
+| power.csv | `zstd 1.5.7 -9` | 814 | 786 | 0.97x |
+| silesia.tar | `brotli 1.2.0 -d22 -11` | 277 | 263 | 0.95x |
+| silesia.tar | `brotli 1.2.0 -d22 -9` | 309 | 278 | 0.90x |
+| silesia.tar | `libdeflate 1.25 -6` | 785 | 781 | 1.00x |
+| silesia.tar | `lizard 2.1 -12` | 1 660 | 1 606 | 0.97x |
+| silesia.tar | `lizard 2.1 -22` | 1 146 | 1 075 | 0.94x |
+| silesia.tar | `lz4 1.10.0` | 2 311 | 2 301 | 1.00x |
+| silesia.tar | `lz4hc 1.10.0 -9` | 2 423 | 2 401 | 0.99x |
+| silesia.tar | `zstd 1.5.7 -1` | 952 | 930 | 0.98x |
+| silesia.tar | `zstd 1.5.7 -15` | 687 | 590 | 0.86x |
+| silesia.tar | `zstd 1.5.7 -19` | 572 | 532 | 0.93x |
+| silesia.tar | `zstd 1.5.7 -3` | 718 | 654 | 0.91x |
+| silesia.tar | `zstd 1.5.7 -9` | 691 | 604 | 0.87x |
 
 
 ## Ratio cost of independent blocks

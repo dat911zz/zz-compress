@@ -339,6 +339,37 @@ def t_threads(pattern="lzbench_mt_T*.csv"):
               body, ["---", "---"] + ["--:"] * (len(Ts) + 1))
 
 
+def t_parallel(path=RES / "parallel_decode.csv"):
+    """Whole-machine decode throughput with N blocks decoded at once."""
+    if not path.exists():
+        return ("_(results/parallel_decode.csv not present — run "
+                "bench/parallel_decode.sh)_")
+    import collections as _c
+    data = _c.defaultdict(dict)
+    for r in csv.DictReader(open(path, newline="")):
+        if r["roundtrip"] != "OK":
+            continue
+        data[(r["file"], r["level"], r["blocks"])][int(r["threads"])] = \
+            (float(r["aggregate_mbs"]), r["speedup_vs_1"])
+    Ts = sorted({t for v in data.values() for t in v})
+    if len(Ts) < 2:
+        return "_(not enough thread counts measured)_"
+    body = []
+    for (fname, level, blocks), v in sorted(data.items()):
+        if len(v) < len(Ts):
+            continue
+        row = [fname, f"zstd -{level}", blocks]
+        row += [f"{v[t][0]:,.0f}".replace(",", " ") for t in Ts]
+        row.append(f"**{v[Ts[-1]][1]}x**")
+        body.append(row)
+    if not body:
+        return "_(no complete thread series in results/parallel_decode.csv)_"
+    return md(["file", "level", "blocks"]
+              + [f"{t} thread{'s' if t > 1 else ''} MB/s" for t in Ts]
+              + [f"speed-up at {Ts[-1]}"],
+              body, ["---", "---", "--:"] + ["--:"] * (len(Ts) + 1))
+
+
 def t_blocksize(all_rows, target=1000.0):
     """What cutting the stream into independent blocks costs in ratio.
 
@@ -542,7 +573,18 @@ if __name__ == "__main__":
     parts.append(t_ceiling(all_rows))
 
     parts.append("\n\n## Parallel decode of independent blocks\n")
-    parts.append("_source: `results/lzbench_mt_T*.csv`_\n")
+    parts.append("_source: `results/parallel_decode.csv`. One process per block, "
+                 "N at a time — the arrangement a real implementation would use. "
+                 "These are whole-machine figures, not per-core._\n")
+    parts.append(t_parallel())
+    parts.append("\n\n### Why lzbench's own thread pool is not used here\n")
+    parts.append("_source: `results/lzbench_mt_T*.csv`. lzbench's `-T` engages "
+                 "only for codecs whose descriptor carries `BENCH_POOL_MT` "
+                 "(`lzbench.cpp`: \"No support for lzbench's external thread "
+                 "pool\"), and in practice it moved compression only. Its decode "
+                 "figures below are flat from one thread to two — for `memcpy` as "
+                 "well — which says nothing about parallel decode. They are kept "
+                 "so the null result is visible rather than quietly dropped._\n")
     parts.append(t_threads())
 
     parts.append("\n\n## Ratio cost of independent blocks\n")
