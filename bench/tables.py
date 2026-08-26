@@ -198,25 +198,27 @@ def t_dictionary(path=RES / "dictionary.csv"):
     return out
 
 
-def t_ceiling(all_rows, ceiling_files=("enwik8.10m", "gharchive.10m",
-                                       "power.10m", "silesia.10m")):
-    """How much ratio the speed and memory budgets leave on the table."""
+def t_ceiling(all_rows, target=1000.0):
+    """How much ratio the speed and memory budgets leave on the table.
+
+    Both sides are read off the SAME 10 MiB sample. Ratio depends on input size,
+    so pairing a ceiling measured on 10 MiB with a frontier measured on 100 MiB
+    would inflate the apparent gap; `silesia-*` members are excluded explicitly
+    rather than by prefix, since they would otherwise be folded into silesia.
+    """
     body = []
-    for fname in ceiling_files:
+    for fname in sorted({r["file"] for r in all_rows if r["file"].endswith(".10m")}):
         rs = [r for r in all_rows if r["file"] == fname]
         if not rs:
             continue
         best = max(rs, key=lambda r: r["_ratio"])
-        stem = fname.split(".")[0]
-        fast = [r for r in all_rows
-                if r["file"].startswith(stem) and r["within_budget"] == "yes"
-                and r["_d"] >= 1000]
-        anyspeed = [r for r in all_rows
-                    if r["file"].startswith(stem) and r["within_budget"] == "yes"]
+        stem = fname[:-4]
+        fast = [r for r in rs if r["within_budget"] == "yes" and r["_d"] >= target]
+        anyspeed = [r for r in rs if r["within_budget"] == "yes"]
         f1 = max(fast, key=lambda r: r["_ratio"]) if fast else None
         fa = max(anyspeed, key=lambda r: r["_ratio"]) if anyspeed else None
         body.append([
-            stem,
+            f"{stem} (10 MiB)",
             f"`{best['config']}`", f"{best['_ratio']:.3f}", f"{best['_d']:,.0f}".replace(",", " "),
             f"{fa['_ratio']:.3f}" if fa else "—",
             f"{fa['_ratio']/best['_ratio']*100:.0f}%" if fa else "—",

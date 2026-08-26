@@ -33,6 +33,13 @@ stage "entropy bounds"
 python3 bench/entropy.py --max-order 3 --csv results/entropy.csv \
   $(for f in $AGG $MEMBERS; do echo "data/corpus/$f"; done)
 
+# The ceiling runs on 10 MiB samples, so the frontier it is compared against has
+# to be measured on those same samples -- ratio depends on input size, and
+# comparing a 100 MiB frontier to a 10 MiB ceiling would overstate the gap.
+stage "frontier on the same 10 MiB samples, for a size-matched ceiling comparison"
+CORPUS=data/samples TIER=fastblock BLOCK=16384 OUT=results/lzbench_samples_b16384.csv \
+  bash bench/bench_lzbench.sh
+
 stage "high-ratio references on 10 MiB samples -- establishes the ceiling"
 CORPUS=data/samples TIER=ceiling bash bench/bench_lzbench.sh
 
