@@ -41,10 +41,10 @@ BLOCKSWEEP="memcpy/lz4/lz4hc,9/lizard,12/lizard,22/zstd,1,3,9,15,19/brotli22,9,1
 
 case "$TIER" in
   fast)    SET="$FAST";    ITER="-t0,3 -i1,5 -p3" ;;
-  effort)  SET="$EFFORT";  ITER="-t0,3 -i1,5 -p3" ;;
+  effort)  SET="$EFFORT";  ITER="-t0,2 -i1,5 -p3" ;;
   ceiling) SET="$CEILING"; ITER="-t0,2 -i1,3 -p3" ;;
   zpaq)    SET="$ZPAQ";    ITER="-t0,0 -i1,1 -p1" ;;
-  block)   SET="$BLOCKSWEEP"; ITER="-t0,2 -i1,5 -p3" ;;
+  block)   SET="$BLOCKSWEEP"; ITER="-t0,1 -i1,5 -p3" ;;
   *) echo "unknown TIER=$TIER" >&2; exit 2 ;;
 esac
 

@@ -24,17 +24,14 @@ TIER=fast BLOCK=16384 OUT=results/lzbench_fast_b16384.csv FILES="$AGG" bash benc
 stage "effort tier: expensive encoders, quick decoders (whole stream)"
 TIER=effort FILES="$AGG" bash bench/bench_lzbench.sh
 
-stage "effort tier at 16 MiB blocks"
-TIER=effort BLOCK=16384 OUT=results/lzbench_effort_b16384.csv FILES="$AGG" bash bench/bench_lzbench.sh
-
 stage "block-size sweep: what smaller blocks cost in ratio and buy in parallelism"
-for KB in 4096 1024 256; do
+for KB in 16384 1024 256; do
   TIER=block BLOCK=$KB OUT=results/lzbench_block_b${KB}.csv FILES="$AGG" bash bench/bench_lzbench.sh
 done
 
 stage "multi-thread aggregate throughput at 16 MiB blocks (whole-machine Gbps)"
 for T in 1 2 4; do
-  TIER=block BLOCK=16384 THREADS=$T OUT=results/lzbench_mt_T${T}.csv \
+  TIER=block BLOCK=16384 THREADS=$T OUT=results/lzbench_mt_T${T}_b16384.csv \
     FILES="$AGG" bash bench/bench_lzbench.sh
 done
 
@@ -53,6 +50,9 @@ FILES="$AGG" bash bench/bench_cli.sh
 stage "Phase 3: domain pre-filters, scored on end-to-end decode"
 bash bench/preprocess.sh
 
+stage "Phase 3b: pre-filters paired with the codecs that clear the target"
+bash bench/prefilter_fast.sh
+
 stage "Phase 3: trained dictionaries in block mode"
 bash bench/dict.sh $AGG
 
@@ -60,7 +60,10 @@ stage "entropy bounds"
 python3 bench/entropy.py --max-order 3 --csv results/entropy.csv \
   $(for f in $AGG $MEMBERS; do echo "data/corpus/$f"; done)
 
-stage "collect + figures"
-python3 bench/collect.py && python3 bench/plot.py
+stage "build-flag check: does -march=native move anything?"
+bash bench/march_native.sh || echo "(march=native stage failed; primary results unaffected)"
+
+stage "collect + figures + tables"
+python3 bench/collect.py && python3 bench/plot.py && python3 bench/tables.py
 
 echo; echo "######## ALL STAGES DONE $(date -u +%H:%M:%S) ########"
