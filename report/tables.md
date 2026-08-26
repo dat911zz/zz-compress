@@ -195,6 +195,15 @@ _(results/march_native.csv not present)_
 
 ## Entropy bounds — plug-in / MDL-corrected, bits per byte
 
-_source: `results/entropy.csv`. The plug-in figure is biased downwards; the MDL figure charges for the model._
+_source: `results/entropy.csv`. **These are not lower bounds on compressed size.** They are the rate achievable by a finite-order Markov model over bytes — a model class that cannot represent a repetition further back than k symbols. Several codecs in this study beat them by a wide margin, which says the data has long-range structure, not that the numbers are wrong. The plug-in figure is biased downwards; the MDL figure charges for the model._
 
-_(results/entropy.csv not present)_
+| file | order 0 | order 1 | order 2 | order 3 |
+|---|--:|--:|--:|--:|
+| enwik8 | 5.080 / 5.080 | 3.886 / 3.888 | 3.088 / 3.119 | 2.446 / 2.573 |
+| gharchive.ndjson | 5.319 / 5.319 | 3.831 / 3.833 | 2.336 / 2.368 | 1.492 / 1.568 |
+| power.csv | 3.234 / 3.234 | 2.526 / 2.526 | 1.800 / 1.800 | 1.222 / 1.223 |
+| silesia.tar | 5.605 / 5.605 | 3.915 / 3.923 | 2.704 / 3.291 | 1.766 / 2.282 |
+| silesia-dickens | 4.532 / 4.532 | 3.503 / 3.506 | 2.795 / 2.816 | 2.215 / 2.301 |
+| silesia-mozilla | 6.222 / 6.222 | 4.685 / 4.701 | 3.405 / 4.538 | 2.069 / 2.991 |
+| silesia-sao | 7.525 / 7.526 | 5.835 / 5.938 | 4.118 / 8.352 | 1.666 / 3.717 |
+| silesia-x-ray | 6.605 / 6.605 | 5.579 / 5.588 | 3.525 / 4.243 | 3.300 / 4.228 |

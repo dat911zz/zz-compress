@@ -1,6 +1,25 @@
 #!/usr/bin/env python3
 """Empirical order-k byte entropy, with the model cost made explicit.
 
+READ THIS BEFORE QUOTING ANY NUMBER THIS PRODUCES.
+
+Order-k byte entropy is NOT a lower bound on compressed size. It is the rate
+achievable by one particular, rather weak, model class: a finite-order Markov
+model over bytes. Real compressors are not restricted to that class -- an LZ
+coder can point at a repetition a hundred megabytes back, and no order-3 context
+model can represent that at all. So a codec beating these figures is not an
+error, and in this study several do, by a wide margin: on the GitHub event log
+zstd reaches 14.5 against an order-3 MDL figure of 5.1.
+
+What these numbers are good for is the opposite reading. When a codec sits far
+BELOW the order-k figure, it is leaving local, short-range structure on the
+table. When it sits far ABOVE, the data has long-range structure that no
+small-context model would find -- which is itself worth knowing, because it says
+window size and match reach matter more than a stronger symbol model would.
+
+The actual ceiling in this study comes from running strong context-mixing coders
+(bench/bench_lzbench.sh TIER=ceiling / TIER=zpaq), not from anything here.
+
 Plug-in conditional entropy is biased *downwards*: with 100 MB of data and a
 4.3-billion-cell order-3 table, most contexts are seen a handful of times and
 the estimate flatters itself. Reporting it alone would invent headroom that no

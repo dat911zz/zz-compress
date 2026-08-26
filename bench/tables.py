@@ -428,8 +428,14 @@ if __name__ == "__main__":
     parts.append(t_march())
 
     parts.append("\n\n## Entropy bounds — plug-in / MDL-corrected, bits per byte\n")
-    parts.append("_source: `results/entropy.csv`. The plug-in figure is biased "
-                 "downwards; the MDL figure charges for the model._\n")
+    parts.append("_source: `results/entropy.csv`. **These are not lower bounds on "
+                 "compressed size.** They are the rate achievable by a finite-order "
+                 "Markov model over bytes — a model class that cannot represent a "
+                 "repetition further back than k symbols. Several codecs in this "
+                 "study beat them by a wide margin, which says the data has "
+                 "long-range structure, not that the numbers are wrong. The "
+                 "plug-in figure is biased downwards; the MDL figure charges for "
+                 "the model._\n")
     parts.append(t_entropy())
     text = "\n".join(parts) + "\n"
     pathlib.Path(args.out).write_text(text)

@@ -302,10 +302,39 @@ distinct films than there are distinct 8 KB strings, so no injective encoding of
 one into the other exists. The measurements below are what the achievable end of
 that argument looks like.
 
-### 6.3 The measured gap
+### 6.3 What order-k entropy does and does not tell you
 
-_Filled from the ceiling runs and `results/entropy.csv` once those stages
-complete._
+`results/entropy.csv` reports order-0 to order-3 byte entropy, and it is easy to
+misread, so state it plainly: **these are not lower bounds on compressed size.**
+They are the rate achievable by one particular, weak model class — a finite-order
+Markov model over bytes, which by construction cannot represent a repetition
+further back than *k* symbols.
+
+Several codecs in this study beat them, by a lot:
+
+| corpus | order-3, MDL-corrected | ratio that implies | best measured ratio |
+|---|--:|--:|--:|
+| enwik8 | 2.573 bits/byte | 3.109 | 3.640 |
+| gharchive.ndjson | 1.568 bits/byte | 5.102 | **14.498** |
+| power.csv | 1.223 bits/byte | 6.544 | 9.864 |
+| silesia.tar | 2.282 bits/byte | 3.506 | 4.578 |
+
+That is not an error and it is not a paradox. An LZ coder can point at a
+repetition a hundred megabytes back; an order-3 context model cannot see past
+three bytes. Where a codec sits far above the order-k figure — the event log,
+where it is 2.8× above — the reading is that the data's structure is
+*long-range*, and that window size and match reach buy more than a stronger
+symbol model would. That is a design signal, and it is the reason §4.5's block
+sizes and §4.4's dictionaries matter as much as they do.
+
+The order-k figures earn their place in the other direction: a codec sitting far
+*below* them is leaving local structure unexploited.
+
+The real ceiling is measured, not derived, and it is in the next section.
+
+### 6.4 The measured ceiling
+
+_Filled from the ceiling runs once those stages complete._
 
 ## 7. What would change these recommendations
 
