@@ -52,6 +52,11 @@ run() {
   [[ -f "$src" ]] || { echo "skip missing $fname"; return; }
   local spec="${CODEC[$clabel]}" cargs dargs
   cargs="${spec%% :: *}"; dargs="${spec##* :: }"
+  # The filter arguments reach `timed` through eval, and a CSV separator such as
+  # ';' would otherwise be read as a command separator. Requote each word.
+  local fwdq="" invq=""
+  [[ "$fwd" != "-" ]] && fwdq=$(printf '%q ' $fwd)
+  [[ "$inv" != "-" ]] && invq=$(printf '%q ' $inv)
   local n; n=$(stat -c%s "$src")
   local pre="$WORK/pre.bin" cz="$WORK/c.bin" dz="$WORK/d.bin" post="$WORK/post.bin"
 
@@ -59,8 +64,7 @@ run() {
   local fwd_s=0
   if [[ "$fwd" == "-" ]]; then cp "$src" "$pre"
   else
-    fwd_s=$(timed 1 "$PIN $F $fwd < '$src' > '$pre'")
-    fwd_s=$(timed "$REPS" "$PIN $F $fwd < '$src' > '$pre'")
+    fwd_s=$(timed "$REPS" "$PIN $F $fwdq < '$src' > '$pre'")
   fi
   local fn; fn=$(stat -c%s "$pre")
 
@@ -73,7 +77,7 @@ run() {
   # inverse filter
   local inv_s=0
   if [[ "$inv" == "-" ]]; then cp "$dz" "$post"
-  else inv_s=$(timed "$REPS" "$PIN $F $inv < '$dz' > '$post'"); fi
+  else inv_s=$(timed "$REPS" "$PIN $F $invq < '$dz' > '$post'"); fi
 
   local rt="FAIL"
   [[ "$(sha256sum < "$src" | cut -d' ' -f1)" == "$(sha256sum < "$post" | cut -d' ' -f1)" ]] && rt="OK"
