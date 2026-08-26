@@ -21,7 +21,7 @@ bằng cấu hình nào, và còn cách trần thực nghiệm bao xa?
    Spearman giữa mức thay đổi ratio và mức thay đổi tốc độ giải mã là **0.800**,
    cùng chiều **88%** số trường hợp. Hệ quả: trên log JSON lặp nhiều, mốc này
    **hoàn toàn miễn phí**; trên text đặc và corpus nhị phân hỗn hợp, nó tốn
-   **20–26%** ratio.
+   **21–26%** ratio.
 
 2. **Không tồn tại một cấu hình duy nhất.** Bốn corpus cho bốn người thắng khác
    nhau (`zstd`, `libdeflate`, `zxc`, `lizard`). Khuyến nghị được chia theo hình
@@ -52,7 +52,7 @@ bằng cấu hình nào, và còn cách trần thực nghiệm bao xa?
    đây nằm ở decoder theo cấu tạo.
 
 **Cảnh báo quan trọng.** Máy chạy benchmark là Xeon 4 core @2.8 GHz, nơi `memcpy`
-trên buffer 100 MiB chỉ đạt ~4.8–5.9 GB/s. Trên phần cứng nhanh hơn, `zstd` ở
+trên buffer 100 MiB chỉ đạt 4.8–6.4 GB/s tuỳ corpus. Trên phần cứng nhanh hơn, `zstd` ở
 mức thấp nhiều khả năng vượt mốc 1 GB/s và khuyến nghị cho **text sẽ đổi**. Việc
 đầu tiên nên làm là chạy `make corpus && make hw && make fast` với dữ liệu thật
 của bạn — xem §7 và §8.
@@ -199,8 +199,8 @@ caught that. The shape of the answer, which is stable:
 * On the **repetitive event log the floor is free** — the highest-ratio
   configuration in the whole study also decodes above 1 GB/s, so there is no
   trade-off to make.
-* On **dense text, numeric CSV and the mixed corpus it costs about 20–26%** of
-  the ratio available at any speed.
+* On **dense text, numeric CSV and the mixed corpus it costs 21–26%** of the
+  ratio available at any speed.
 * The four corpora have **four different winners**. A single recommended
   configuration cannot serve them, which is why §5 gives one per data shape.
 
@@ -280,13 +280,19 @@ actually pays.
 Two cautions that the measurements themselves forced.
 
 **The inverse filter has to be measured in memory, and it has to be written
-properly.** A first attempt timed the filters through pipes and put them at
-110–180 MB/s, which would have condemned every one of them as a net loss. A bare
-`cat` on this machine peaks near 1.1 GB/s, so no pipe-timed transform can appear
-to clear a 1 GB/s target regardless of how fast it is. Measured in memory — and
-after tiling the transpose, which had been walking one byte lane across the whole
-array per pass, and flattening the lag loops — the inverses run several times
-faster. Per-filter figures are in `results/filter_speed.csv`.
+properly.** A first attempt timed the filters as shell pipelines and put them low
+enough to condemn every one of them as a net loss. That was the harness, not the
+filters: every pipeline stage pays two syscall-driven copies, and `cat` itself is
+measured in `results/filter_speed.csv` as the ceiling any such pipeline is under —
+below the throughput target before any work is done. The same effect is visible
+in the shell-pipeline table in `report/tables.md`, where filtered pipelines land
+in the 150–180 MB/s range on figures the in-memory runs put several times higher.
+
+The implementation mattered too: the transpose had been walking one byte lane
+across the whole array per pass, missing cache on nearly every access, and the lag
+transforms were nested loops over index arithmetic. Tiled and flattened, they run
+several times faster. Per-filter forward and inverse rates are in
+`results/filter_speed.csv`.
 
 **Composition is not free.** Delta followed by transpose gives the best ratio of
 all on 16-bit image data, but the decoder pays for both inverses in series and
@@ -341,10 +347,15 @@ long-range repeats in the event log that a block boundary now cuts. Codecs whose
 window is already far below the block size lose nothing, because the boundary
 takes away matches they could never have made.
 
-At **64 KiB blocks** the picture inverts — §4.4 measures a 30% loss on the event
-log — because now the boundary is cutting matches the codec would certainly have
-made. That is the regime where a trained dictionary stops being an optimisation
-and becomes the main lever.
+At **64 KiB blocks** the picture inverts, because the boundary is now cutting
+matches the codec would certainly have made. Measured without a dictionary, at
+zstd level 19 (`results/dictionary.csv`): the event log loses **53.6%**, enwik8
+23.9%, the mixed corpus 18.0%. The numeric CSV barely notices — it loses 4.2% at
+level 19 and actually *gains* 5.7% at level 3, because its structure is so local
+that per-block entropy tables fit it better than one table for the whole stream.
+
+That is the regime where a trained dictionary stops being an optimisation and
+becomes the main lever, and §4.4 is about how much of the loss it recovers.
 
 So the deployment shape falls out of the measurements rather than being a
 judgement call: take 16 MiB blocks, get the memory bound and parallel decode for

@@ -316,3 +316,6 @@ verify: all checks passed
 
 ######## block-size sweep: what smaller blocks cost in ratio ######## 20:35:01
 == [block] enwik8 (100000000 bytes)
+== [block] gharchive.ndjson (104857600 bytes)
+== [block] power.csv (104857600 bytes)
+== [block] silesia.tar (104857600 bytes)

@@ -1,0 +1,40 @@
+Compressor name,Compression speed,Decompression speed,Original size,Compressed size,Ratio,Filename
+memcpy,3450.10,3389.76,100000000,100000000,100.00,/home/user/zz-compress/data/corpus/enwik8
+lz4 1.10.0,336.20,1889.84,100000000,57267427,57.27,/home/user/zz-compress/data/corpus/enwik8
+lz4hc 1.10.0 -9,26.24,1680.02,100000000,42219679,42.22,/home/user/zz-compress/data/corpus/enwik8
+lizard 2.1 -12,91.59,1245.66,100000000,46598627,46.60,/home/user/zz-compress/data/corpus/enwik8
+lizard 2.1 -22,66.22,761.42,100000000,48167178,48.17,/home/user/zz-compress/data/corpus/enwik8
+zstd 1.5.7 -1,207.69,805.38,100000000,40669780,40.67,/home/user/zz-compress/data/corpus/enwik8
+zstd 1.5.7 -3,128.81,503.01,100000000,35452240,35.45,/home/user/zz-compress/data/corpus/enwik8
+zstd 1.5.7 -9,25.79,428.83,100000000,31230313,31.23,/home/user/zz-compress/data/corpus/enwik8
+zstd 1.5.7 -15,2.12,403.10,100000000,29702606,29.70,/home/user/zz-compress/data/corpus/enwik8
+zstd 1.5.7 -19,1.16,311.86,100000000,27473746,27.47,/home/user/zz-compress/data/corpus/enwik8
+brotli 1.2.0 -d22 -9,3.90,257.07,100000000,29660519,29.66,/home/user/zz-compress/data/corpus/enwik8
+brotli 1.2.0 -d22 -11,0.34,206.01,100000000,27225309,27.23,/home/user/zz-compress/data/corpus/enwik8
+libdeflate 1.25 -6,51.54,564.21,100000000,36594831,36.59,/home/user/zz-compress/data/corpus/enwik8
+memcpy,3079.03,3328.59,104857600,104857600,100.00,/home/user/zz-compress/data/corpus/gharchive.ndjson
+lz4 1.10.0,714.07,2758.73,104857600,22099113,21.08,/home/user/zz-compress/data/corpus/gharchive.ndjson
+lz4hc 1.10.0 -9,78.10,3008.76,104857600,17025240,16.24,/home/user/zz-compress/data/corpus/gharchive.ndjson
+lizard 2.1 -12,174.68,2259.94,104857600,18702518,17.84,/home/user/zz-compress/data/corpus/gharchive.ndjson
+lizard 2.1 -22,234.23,1902.93,104857600,13430460,12.81,/home/user/zz-compress/data/corpus/gharchive.ndjson
+zstd 1.5.7 -1,590.09,1552.53,104857600,11937523,11.38,/home/user/zz-compress/data/corpus/gharchive.ndjson
+zstd 1.5.7 -3,436.60,1441.68,104857600,10082386,9.62,/home/user/zz-compress/data/corpus/gharchive.ndjson
+zstd 1.5.7 -9,81.96,1488.42,104857600,8507204,8.11,/home/user/zz-compress/data/corpus/gharchive.ndjson
+zstd 1.5.7 -15,7.00,1452.90,104857600,8252342,7.87,/home/user/zz-compress/data/corpus/gharchive.ndjson
+zstd 1.5.7 -19,2.83,1458.42,104857600,7232712,6.90,/home/user/zz-compress/data/corpus/gharchive.ndjson
+brotli 1.2.0 -d22 -9,15.82,686.03,104857600,7817734,7.46,/home/user/zz-compress/data/corpus/gharchive.ndjson
+brotli 1.2.0 -d22 -11,0.61,744.54,104857600,6923695,6.60,/home/user/zz-compress/data/corpus/gharchive.ndjson
+libdeflate 1.25 -6,123.79,1279.51,104857600,15437944,14.72,/home/user/zz-compress/data/corpus/gharchive.ndjson
+memcpy,3315.27,3399.02,104857600,104857600,100.00,/home/user/zz-compress/data/corpus/power.csv
+lz4 1.10.0,580.98,1738.67,104857600,30642213,29.22,/home/user/zz-compress/data/corpus/power.csv
+lz4hc 1.10.0 -9,19.78,2578.81,104857600,21322260,20.33,/home/user/zz-compress/data/corpus/power.csv
+lizard 2.1 -12,165.15,1524.63,104857600,25556838,24.37,/home/user/zz-compress/data/corpus/power.csv
+lizard 2.1 -22,213.29,1166.96,104857600,26193790,24.98,/home/user/zz-compress/data/corpus/power.csv
+zstd 1.5.7 -1,316.03,735.41,104857600,15974555,15.23,/home/user/zz-compress/data/corpus/power.csv
+zstd 1.5.7 -3,200.11,571.37,104857600,17815178,16.99,/home/user/zz-compress/data/corpus/power.csv
+zstd 1.5.7 -9,39.74,776.65,104857600,13746427,13.11,/home/user/zz-compress/data/corpus/power.csv
+zstd 1.5.7 -15,2.99,546.33,104857600,13921270,13.28,/home/user/zz-compress/data/corpus/power.csv
+zstd 1.5.7 -19,0.97,661.71,104857600,10630277,10.14,/home/user/zz-compress/data/corpus/power.csv
+brotli 1.2.0 -d22 -9,6.62,460.78,104857600,14011417,13.36,/home/user/zz-compress/data/corpus/power.csv
+brotli 1.2.0 -d22 -11,0.37,375.55,104857600,10129643,9.66,/home/user/zz-compress/data/corpus/power.csv
+libdeflate 1.25 -6,64.40,1194.78,104857600,15351246,14.64,/home/user/zz-compress/data/corpus/power.csv

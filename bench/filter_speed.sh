@@ -18,6 +18,27 @@ mkdir -p "$WORK" "$(dirname "$OUT")"
 trap 'rm -rf "$WORK"' EXIT
 echo "file,bytes,direction,op,args,mbs,roundtrip" > "$OUT"
 
+# A `cat` of the same buffer, as the ceiling any shell pipeline is under. Without
+# it the claim that pipe-timing cannot reach the target is an assertion; with it,
+# it is a row in this file.
+cat_ref() {
+  local f="$1" n b s e t
+  n=$(stat -c%s "$f")
+  local -a ts=()
+  for _ in 1 2 3 4 5; do
+    s=$(NOW); $PIN cat "$f" > /dev/null; e=$(NOW)
+    ts+=( "$(awk -v s="$s" -v e="$e" 'BEGIN{printf "%.9f",(e-s)/1e9}')" )
+  done
+  t=$(median "${ts[@]}")
+  printf '%s,%d,reference,cat,"stdin to /dev/null",%s,n/a\n' \
+    "$(basename "$f")" "$n" "$(mbps "$n" "$t")" >> "$OUT"
+  printf '  %-16s %-18s %8s MB/s  (shell pipeline ceiling)\n' \
+    "$(basename "$f")" "cat" "$(mbps "$n" "$t")"
+}
+for f in "$CORPUS"/power.csv "$CORPUS"/enwik8; do
+  [[ -f "$f" ]] && cat_ref "$f"
+done
+
 # file | forward | inverse
 CASES=(
   "power.csv|csvsplit 9 ;|csvjoin ;"
