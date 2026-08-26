@@ -1,0 +1,11 @@
+[
+  {
+    "base": "enwik8",
+    "other": "gharchive.ndjson",
+    "n": 71,
+    "faster": 71,
+    "median_speedup": 2.0128681637879877,
+    "base_median_ratio": 2.2483,
+    "other_median_ratio": 5.9718
+  }
+]

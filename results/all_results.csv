@@ -71,3 +71,75 @@ lzbench,fast,lzbench_fast.csv,enwik8,zlib-ng,2.3.3,zlib-ng 2.3.3 -1,1,0,10000000
 lzbench,fast,lzbench_fast.csv,enwik8,zlib-ng,2.3.3,zlib-ng 2.3.3 -6,6,0,100000000,36878271,2.7116,2.9503,43.74,308.26,32768,RFC 1951,OK,yes
 lzbench,fast,lzbench_fast.csv,enwik8,zlib-ng,2.3.3,zlib-ng 2.3.3 -9,9,0,100000000,36493234,2.7402,2.9195,20.33,324.86,32768,RFC 1951,OK,yes
 lzbench,fast,lzbench_fast.csv,enwik8,zlib,1.3.2,zlib 1.3.2 -6,6,0,100000000,36548921,2.7361,2.9239,17.47,226.43,32768,RFC 1951,OK,yes
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,memcpy,,memcpy,,0,104857600,104857600,1.0,8.0,5990.63,5914.48,,not established,OK,unknown
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,lz4,1.10.0,lz4 1.10.0,,0,104857600,22086179,4.7477,1.685,726.38,2793.29,65536,format: 16-bit offset,OK,yes
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,lz4,1.10.0,lz4 1.10.0 --fast -3,3,0,104857600,23331336,4.4943,1.78,741.36,2854.39,65536,format: 16-bit offset,OK,yes
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,lz4,1.10.0,lz4 1.10.0 --fast -9,9,0,104857600,27964913,3.7496,2.1336,920.70,2928.66,65536,format: 16-bit offset,OK,yes
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,lz4,1.10.0,lz4 1.10.0 --fast -17,17,0,104857600,33131810,3.1649,2.5278,1061.82,3102.30,65536,format: 16-bit offset,OK,yes
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,lz4hc,1.10.0,lz4hc 1.10.0 -1,1,0,104857600,19904342,5.2681,1.5186,359.47,2845.84,65536,format: 16-bit offset,OK,yes
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,lz4hc,1.10.0,lz4hc 1.10.0 -4,4,0,104857600,17219970,6.0893,1.3138,137.95,3205.48,65536,format: 16-bit offset,OK,yes
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,lz4hc,1.10.0,lz4hc 1.10.0 -9,9,0,104857600,17006778,6.1656,1.2975,78.28,3064.10,65536,format: 16-bit offset,OK,yes
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,lzo1x,2.10,lzo1x 2.10 -1,1,0,104857600,26148028,4.0102,1.9949,600.28,756.51,,not established,OK,unknown
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,lzo1x,2.10,lzo1x 2.10 -999,999,0,104857600,17075270,6.1409,1.3027,19.41,804.51,,not established,OK,unknown
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,snappy,1.2.2,snappy 1.2.2,,0,104857600,25509445,4.1105,1.9462,766.95,1605.82,,not established,OK,unknown
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,lzsse4,2019-04-18,lzsse4 2019-04-18 -16,16,0,104857600,17987039,5.8296,1.3723,3.49,4435.52,65536,lzsse4.cpp WINDOW_BITS,OK,yes
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,lzsse8,2019-04-18,lzsse8 2019-04-18 -1,1,0,104857600,18894208,5.5497,1.4415,6.01,4256.46,65536,lzsse4.cpp WINDOW_BITS,OK,yes
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,lzsse8,2019-04-18,lzsse8 2019-04-18 -16,16,0,104857600,17922025,5.8508,1.3673,4.21,4325.24,65536,lzsse4.cpp WINDOW_BITS,OK,yes
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,lzvn,2017-03-08,lzvn 2017-03-08,,0,104857600,18684794,5.6119,1.4255,77.54,1161.45,,not established,OK,unknown
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,lzfse,2017-03-08,lzfse 2017-03-08,,0,104857600,12106635,8.6612,0.9237,95.18,1144.92,,not established,OK,unknown
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,density,0.16.6,density 0.16.6 -1,1,0,104857600,61154920,1.7146,4.6658,1106.21,1376.20,,not established,OK,unknown
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,density,0.16.6,density 0.16.6 -2,2,0,104857600,32390452,3.2373,2.4712,450.55,613.10,,not established,OK,unknown
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,density,0.16.6,density 0.16.6 -3,3,0,104857600,25258674,4.1514,1.9271,318.54,464.73,,not established,OK,unknown
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,misa77,0.6.0,misa77 0.6.0 --1,1,0,104857600,26195562,4.0029,1.9986,386.13,4660.10,,unbounded without blocking,OK,unknown
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,misa77,0.6.0,misa77 0.6.0 -1,1,0,104857600,22823899,4.5942,1.7413,83.00,5212.41,,unbounded without blocking,OK,unknown
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,misa77,0.6.0,misa77 0.6.0 -2,2,0,104857600,22322423,4.6974,1.7031,74.87,5312.56,,unbounded without blocking,OK,unknown
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,misa77,0.6.0,misa77 0.6.0 -3,3,0,104857600,21346873,4.9121,1.6286,9.82,5197.95,,unbounded without blocking,OK,unknown
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,misa77,0.6.0,misa77 0.6.0 -4,4,0,104857600,13434581,7.8051,1.025,3.86,3662.59,,unbounded without blocking,OK,unknown
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,lzav,5.16,lzav 5.16 -1,1,0,104857600,12216086,8.5836,0.932,699.83,2557.16,2097152,lzav.h LZAV_WIN_LEN,OK,yes
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,lzav,5.16,lzav 5.16 -2,2,0,104857600,9547018,10.9833,0.7284,89.61,2520.17,2097152,lzav.h LZAV_WIN_LEN,OK,yes
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,aceapex,1.0.1,aceapex 1.0.1 -1,1,0,104857600,10695522,9.8039,0.816,94.70,1208.86,,not established,OK,unknown
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,aceapex,1.0.1,aceapex 1.0.1 -2,2,0,104857600,10585566,9.9057,0.8076,70.24,1191.29,,not established,OK,unknown
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,quicklz,1.5.1,quicklz 1.5.1 beta 7 -1,1,0,104857600,20198945,5.1912,1.5411,600.68,900.74,,not established,OK,unknown
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,quicklz,1.5.1,quicklz 1.5.1 beta 7 -3,3,0,104857600,17036591,6.1548,1.2998,75.44,1294.93,,not established,OK,unknown
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,fastlz,0.5.0,fastlz 0.5.0 -1,1,0,104857600,27869736,3.7624,2.1263,373.42,935.40,,not established,OK,unknown
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,fastlz,0.5.0,fastlz 0.5.0 -2,2,0,104857600,22878188,4.5833,1.7455,331.42,939.61,,not established,OK,unknown
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,memlz,0.2,memlz 0.2 beta,,0,104857600,50668891,2.0695,3.8657,1439.57,2282.32,,not established,OK,unknown
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,gipfeli,2016-07-13,gipfeli 2016-07-13,,0,104857600,20147119,5.2046,1.5371,450.41,545.51,,not established,OK,unknown
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,yappy,2014-03-22,yappy 2014-03-22 -1,1,0,104857600,32998754,3.1776,2.5176,176.90,2267.07,,not established,OK,unknown
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,yappy,2014-03-22,yappy 2014-03-22 -12,12,0,104857600,30661306,3.4199,2.3393,86.68,2460.73,,not established,OK,unknown
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,tamp,2.2.4,tamp 2.2.4 -10,10,0,104857600,37258211,2.8143,2.8426,13.87,146.87,,not established,OK,unknown
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,tamp,2.2.4,tamp 2.2.4 -15,15,0,104857600,29723260,3.5278,2.2677,1.56,200.86,,not established,OK,unknown
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,lizard,2.1,lizard 2.1 -10,10,0,104857600,22084364,4.748,1.6849,561.67,2121.65,65536,lizard_common.h WINDOWLOG,OK,yes
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,lizard,2.1,lizard 2.1 -12,12,0,104857600,18684274,5.6121,1.4255,194.53,2317.78,65536,lizard_common.h WINDOWLOG,OK,yes
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,lizard,2.1,lizard 2.1 -15,15,0,104857600,17558863,5.9718,1.3396,96.18,2473.45,65536,lizard_common.h WINDOWLOG,OK,yes
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,lizard,2.1,lizard 2.1 -19,19,0,104857600,17090197,6.1355,1.3039,2.61,2368.25,65536,lizard_common.h WINDOWLOG,OK,yes
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,lizard,2.1,lizard 2.1 -20,20,0,104857600,16775672,6.2506,1.2799,600.44,1823.70,4194304,lizard_common.h WINDOWLOG,OK,yes
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,lizard,2.1,lizard 2.1 -22,22,0,104857600,13232607,7.9242,1.0096,267.22,1996.08,4194304,lizard_common.h WINDOWLOG,OK,yes
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,lizard,2.1,lizard 2.1 -29,29,0,104857600,9660624,10.8541,0.737,1.73,2298.45,4194304,lizard_common.h WINDOWLOG,OK,yes
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,lizard,2.1,lizard 2.1 -30,30,0,104857600,19176083,5.4681,1.463,437.09,1288.92,65536,lizard_common.h WINDOWLOG,OK,yes
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,lizard,2.1,lizard 2.1 -32,32,0,104857600,16901732,6.204,1.2895,190.37,1443.70,65536,lizard_common.h WINDOWLOG,OK,yes
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,lizard,2.1,lizard 2.1 -39,39,0,104857600,15947579,6.5751,1.2167,2.35,1832.28,65536,lizard_common.h WINDOWLOG,OK,yes
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,lizard,2.1,lizard 2.1 -40,40,0,104857600,13801898,7.5973,1.053,455.30,1270.46,4194304,lizard_common.h WINDOWLOG,OK,yes
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,lizard,2.1,lizard 2.1 -42,42,0,104857600,11045951,9.4929,0.8427,211.03,1400.04,4194304,lizard_common.h WINDOWLOG,OK,yes
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,zstd,1.5.7,zstd 1.5.7 --fast --5,5,0,104857600,16804219,6.24,1.2821,680.64,1830.78,2097152,zstd --show-default-cparams,OK,yes
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,zstd,1.5.7,zstd 1.5.7 --fast --3,3,0,104857600,15742805,6.6607,1.2011,675.71,1797.92,2097152,zstd --show-default-cparams,OK,yes
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,zstd,1.5.7,zstd 1.5.7 --fast --1,1,0,104857600,14947037,7.0153,1.1404,641.05,1777.53,524288,zstd --show-default-cparams,OK,yes
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,zstd,1.5.7,zstd 1.5.7 -1,1,0,104857600,11903761,8.8088,0.9082,587.65,1585.97,524288,zstd --show-default-cparams,OK,yes
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,zstd,1.5.7,zstd 1.5.7 -2,2,0,104857600,10984027,9.5464,0.838,546.77,1524.68,1048576,zstd --show-default-cparams,OK,yes
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,zstd,1.5.7,zstd 1.5.7 -3,3,0,104857600,9989675,10.4966,0.7622,428.43,1430.64,2097152,zstd --show-default-cparams,OK,yes
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,zstd,1.5.7,zstd 1.5.7 -5,5,0,104857600,9374342,11.1856,0.7152,180.18,1425.42,2097152,zstd --show-default-cparams,OK,yes
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,zstd,1.5.7,zstd 1.5.7 -7,7,0,104857600,8936636,11.7335,0.6818,124.27,1551.37,2097152,zstd --show-default-cparams,OK,yes
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,zstd,1.5.7,zstd 1.5.7 -9,9,0,104857600,8332347,12.5844,0.6357,94.71,1397.62,4194304,zstd --show-default-cparams,OK,yes
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,zstd,1.5.7,zstd 1.5.7 -12,12,0,104857600,8236602,12.7307,0.6284,43.85,1490.64,4194304,zstd --show-default-cparams,OK,yes
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,zstd,1.5.7,zstd 1.5.7 -15,15,0,104857600,8060253,13.0092,0.6149,6.91,1445.96,4194304,zstd --show-default-cparams,OK,yes
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,zxc,0.13.2,zxc 0.13.2 -1,1,0,104857600,27762753,3.7769,2.1181,661.00,4146.67,2097152,zxc_constants.h ZXC_BLOCK_SIZE_MAX,OK,yes
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,zxc,0.13.2,zxc 0.13.2 -3,3,0,104857600,20558452,5.1005,1.5685,278.97,3128.18,2097152,zxc_constants.h ZXC_BLOCK_SIZE_MAX,OK,yes
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,zxc,0.13.2,zxc 0.13.2 -5,5,0,104857600,19066203,5.4997,1.4546,155.70,3208.62,2097152,zxc_constants.h ZXC_BLOCK_SIZE_MAX,OK,yes
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,zxc,0.13.2,zxc 0.13.2 -7,7,0,104857600,14660336,7.1525,1.1185,6.92,2332.07,2097152,zxc_constants.h ZXC_BLOCK_SIZE_MAX,OK,yes
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,libdeflate,1.25,libdeflate 1.25 -1,1,0,104857600,17622027,5.9504,1.3445,268.58,1293.23,32768,RFC 1951,OK,yes
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,libdeflate,1.25,libdeflate 1.25 -6,6,0,104857600,15430340,6.7955,1.1772,121.04,1245.18,32768,RFC 1951,OK,yes
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,libdeflate,1.25,libdeflate 1.25 -12,12,0,104857600,14796527,7.0866,1.1289,3.51,1231.75,32768,RFC 1951,OK,yes
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,zlib-ng,2.3.3,zlib-ng 2.3.3 -1,1,0,104857600,22908390,4.5773,1.7478,292.27,549.51,32768,RFC 1951,OK,yes
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,zlib-ng,2.3.3,zlib-ng 2.3.3 -6,6,0,104857600,15572836,6.7334,1.1881,109.36,627.26,32768,RFC 1951,OK,yes
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,zlib-ng,2.3.3,zlib-ng 2.3.3 -9,9,0,104857600,15439006,6.7917,1.1779,55.97,599.48,32768,RFC 1951,OK,yes
+lzbench,fast,lzbench_fast.csv,gharchive.ndjson,zlib,1.3.2,zlib 1.3.2 -6,6,0,104857600,15428126,6.7965,1.1771,55.05,471.76,32768,RFC 1951,OK,yes

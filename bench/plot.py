@@ -24,6 +24,13 @@ from matplotlib.ticker import LogLocator, FuncFormatter
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
+FILE_LABEL = {
+    "enwik8": "enwik8 — Wikipedia XML",
+    "gharchive.ndjson": "gharchive.ndjson — GitHub event log",
+    "power.csv": "power.csv — numeric time-series",
+    "silesia.tar": "silesia.tar — mixed corpus",
+}
+
 THEME = {
     "light": dict(surface="#fcfcfb", ink="#0b0b0b", ink2="#52514e", ink3="#8a8880",
                   grid="#e3e2dd", s1="#2a78d6", s2="#eb6834", other="#b6b4ac"),
@@ -148,6 +155,84 @@ def draw(rows, fname, mode, out, target_mbs, budget_mb, ceiling=None):
     return front
 
 
+def draw_paired_speed(csv_path, outdir, mode, target_mbs=1000.0, base="enwik8"):
+    """Same codec, two corpora: does it decode faster where it compresses better?
+
+    A first attempt plotted ratio against decode speed within each corpus and
+    titled it "throughput rises with ratio". The data does not say that: inside
+    one corpus the two are uncorrelated, because a codec's speed there is set by
+    its own design, not by the file. The real effect is *paired* -- take one
+    codec and move it to more redundant data, and it speeds up, because an LZ
+    decoder pays per literal byte and comparatively little per match, so a higher
+    ratio means more of the output arrives as cheap match copies.
+
+    So this is the paired comparison, with a y = x reference: every point above
+    the diagonal is a codec that decodes faster on the more redundant corpus.
+    One series per panel, so no legend and no categorical-colour cap.
+    """
+    import collections
+    by = collections.defaultdict(dict)
+    with open(csv_path, newline="") as fh:
+        for r in csv.DictReader(fh):
+            if (r["codec"] == "memcpy" or r["roundtrip"] != "OK"
+                    or r["source"] != "lzbench" or str(r["block_kib"]) != "0"):
+                continue
+            try:
+                by[r["file"]][r["config"]] = (float(r["ratio"]),
+                                              float(r["dspeed_mbs"]))
+            except ValueError:
+                continue
+    if base not in by:
+        return None, []
+    others = [f for f in FILE_LABEL if f in by and f != base] + \
+             [f for f in sorted(by) if f not in FILE_LABEL and f != base]
+    if not others:
+        return None, []
+
+    t = THEME[mode]
+    n = len(others)
+    fig, axes = plt.subplots(1, n, figsize=(max(4.9 * n, 8.6), 4.6), dpi=170,
+                             squeeze=False)
+    fig.patch.set_facecolor(t["surface"])
+    stats = []
+    for i, other in enumerate(others):
+        ax = axes[0][i]; ax.set_facecolor(t["surface"])
+        shared = sorted(set(by[base]) & set(by[other]))
+        xs = [by[base][c][1] for c in shared]
+        ys = [by[other][c][1] for c in shared]
+        faster = sum(1 for x, y in zip(xs, ys) if y > x)
+        speedups = sorted(y / x for x, y in zip(xs, ys) if x > 0)
+        med = speedups[len(speedups) // 2] if speedups else float("nan")
+        stats.append(dict(base=base, other=other, n=len(shared), faster=faster,
+                          median_speedup=med,
+                          base_median_ratio=sorted(v[0] for v in by[base].values())[len(by[base]) // 2],
+                          other_median_ratio=sorted(v[0] for v in by[other].values())[len(by[other]) // 2]))
+        lim = max(xs + ys) * 1.08
+        ax.plot([0, lim], [0, lim], color=t["ink3"], lw=1.4, ls=(0, (5, 3)), zorder=2)
+        ax.annotate("equal speed", xy=(lim * 0.62, lim * 0.62), xytext=(4, -14),
+                    textcoords="offset points", color=t["ink2"], fontsize=8,
+                    rotation=45, rotation_mode="anchor")
+        ax.scatter(xs, ys, s=42, c=t["s1"], edgecolors=t["surface"],
+                   linewidths=1.6, zorder=3, alpha=0.9)
+        ax.set_xlim(0, lim); ax.set_ylim(0, lim)
+        ax.grid(True, color=t["grid"], lw=0.7, zorder=0)
+        for sp in ax.spines.values():
+            sp.set_color(t["grid"])
+        ax.set_xlabel(f"decode MB/s on {base}", color=t["ink2"], fontsize=9)
+        ax.set_ylabel(f"decode MB/s on {other}", color=t["ink2"], fontsize=9)
+        ax.set_title(f"{FILE_LABEL.get(other, other)}\n"
+                     f"{faster} of {len(shared)} codecs faster · median {med:.2f}x",
+                     color=t["ink"], fontsize=10, loc="left", pad=8)
+        ax.tick_params(colors=t["ink2"], labelsize=8)
+    fig.suptitle("The same codec decodes faster on data it compresses better",
+                 color=t["ink"], fontsize=12, x=0.01, ha="left")
+    fig.tight_layout(rect=(0, 0, 1, 0.94))
+    out = pathlib.Path(outdir) / f"paired_decode_speed_{mode}.png"
+    fig.savefig(out, facecolor=t["surface"])
+    plt.close(fig)
+    return out, stats
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--csv", default=str(ROOT / "results/all_results.csv"))
@@ -173,3 +258,18 @@ if __name__ == "__main__":
             front = draw(rows, fname, mode, out, args.target_mbs, args.budget_mb)
         print(f"{fname}: {len(rows)} configs, frontier {len(front)} points -> "
               f"{outdir.name}/pareto_{fname.replace('.', '_')}_*.png")
+
+    stats = []
+    for mode in ("light", "dark"):
+        out, stats = draw_paired_speed(args.csv, outdir, mode, args.target_mbs)
+        if out:
+            print(f"paired decode speed -> {outdir.name}/{out.name}")
+    if stats:
+        import json
+        (pathlib.Path(args.outdir).parent.parent / "results"
+         / "paired_speed_stats.json").write_text(json.dumps(stats, indent=2))
+        for st in stats:
+            print(f"  {st['other']}: {st['faster']}/{st['n']} codecs faster than on "
+                  f"{st['base']}, median {st['median_speedup']:.2f}x "
+                  f"(median ratio {st['base_median_ratio']:.2f} -> "
+                  f"{st['other_median_ratio']:.2f})")
