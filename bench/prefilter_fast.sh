@@ -25,9 +25,36 @@ FILT="$ROOT/data/filtered"
 OUT="${OUT:-$ROOT/results/prefilter_fast.csv}"
 PIN="${PIN:-taskset -c 0}"
 REPS="${REPS:-7}"
-SET="${SET:-memcpy/lz4/lz4hc,9/lzsse4,16/lzsse8,16/zxc,1,5,7/misa77,1,3/lizard,12,22/zstd,1,3,9/libdeflate,6}"
+# openzl carries typed profiles: given the element width it does the structural
+# work (transpose, delta, tokenise) inside the format. Including it turns the
+# hand-rolled filters into a comparison rather than an assertion -- if a typed
+# profile matches what shuffle+delta achieve, the filter is not worth
+# maintaining; if it does not, the filter has earned its place.
+SET="${SET:-memcpy/lz4/lz4hc,9/lzsse4,16/lzsse8,16/zxc,1,5,7/misa77,1,3/lizard,12,22/zstd,1,3,9,19/libdeflate,6/openzl_serial/openzl_le_u16/openzl_le_i16/openzl_le_u32/openzl_le_i32/openzl_zstd,19}"
 
 mkdir -p "$WORK" "$FILT" "$(dirname "$OUT")"
+
+# Filters compose: "delta 2+shuffle 2" applies delta first, then shuffle, and its
+# inverse "unshuffle 2+undelta 2" undoes them in reverse. Composition matters
+# because delta and transpose attack different structure, and the pair often
+# beats either alone -- but the decoder then pays for both, so the combined
+# inverse rate is what the target must be checked against.
+#
+# Apply a (possibly chained) filter to a file.
+apply_chain() {
+  local chain="$1" in="$2" out="$3"
+  local tmp_a="$WORK/chain_a" tmp_b="$WORK/chain_b" step first=1
+  cp "$in" "$tmp_a"
+  local IFS_SAVE="$IFS"; IFS='+'
+  for step in $chain; do
+    IFS="$IFS_SAVE"
+    eval "$F $(printf '%q ' $step) < '$tmp_a' > '$tmp_b'" || return 1
+    mv "$tmp_b" "$tmp_a"
+    IFS='+'
+  done
+  IFS="$IFS_SAVE"
+  mv "$tmp_a" "$out"
+}
 
 # In-memory throughput of the inverse filter, in MB/s.
 #
@@ -36,11 +63,25 @@ mkdir -p "$WORK" "$FILT" "$(dirname "$OUT")"
 # never appear to clear a 1 GB/s target no matter how fast the transform is.
 # `filters bench` runs the transform over a buffer it already holds, which is
 # what a decoder does, and matches how lzbench times the codec it is paired with.
+# Each stage is timed on the buffer it actually receives, then the stages are
+# combined as rates in series: 1/total = sum of 1/stage.
 inverse_mbs() {
-  local args="$1" file="$2" reps="$3"
-  local op rest
-  read -r op rest <<< "$args"
-  $PIN "$F" bench "$op" "$file" $rest "$reps" 2>/dev/null | cut -d, -f5
+  local chain="$1" file="$2" reps="$3"
+  local cur="$WORK/inv_cur" nxt="$WORK/inv_nxt" inv_total=0 step op rest mbs
+  cp "$file" "$cur"
+  local IFS_SAVE="$IFS"; IFS='+'
+  for step in $chain; do
+    IFS="$IFS_SAVE"
+    read -r op rest <<< "$step"
+    mbs=$($PIN "$F" bench "$op" "$cur" $rest "$reps" 2>/dev/null | cut -d, -f5)
+    [[ -n "$mbs" ]] || { echo ""; return; }
+    inv_total=$(awk -v t="$inv_total" -v m="$mbs" 'BEGIN{printf "%.9f", t + 1/m}')
+    eval "$F $(printf '%q ' $step) < '$cur' > '$nxt'" || { echo ""; return; }
+    mv "$nxt" "$cur"
+    IFS='+'
+  done
+  IFS="$IFS_SAVE"
+  awk -v t="$inv_total" 'BEGIN{ if (t<=0) print ""; else printf "%.1f", 1/t }'
 }
 
 # file | forward filter | inverse filter   ("-" = no filter, the baseline)
@@ -53,6 +94,8 @@ CASES=(
   "silesia-x-ray|-|-"
   "silesia-x-ray|shuffle 2|unshuffle 2"
   "silesia-x-ray|delta 2|undelta 2"
+  "silesia-x-ray|delta 2+shuffle 2|unshuffle 2+undelta 2"
+  "silesia-sao|delta 4+shuffle 4|unshuffle 4+undelta 4"
   "gharchive.ndjson|-|-"
 )
 
@@ -71,9 +114,12 @@ for spec in "${CASES[@]}"; do
     ftag="$fwd"
     tag=$(tr -cd 'a-z0-9' <<< "$fwd")
     target="$FILT/${fname}.${tag}"
-    [[ -s "$target" ]] || eval "$F $(printf '%q ' $fwd) < '$src' > '$target'"
+    [[ -s "$target" ]] || apply_chain "$fwd" "$src" "$target" || \
+      { echo "  FORWARD FAIL: $fname '$fwd'"; continue; }
     # never build a ratio on a transform that is not exact
-    if ! cmp -s <(eval "$F $(printf '%q ' $inv) < '$target'") "$src"; then
+    apply_chain "$inv" "$target" "$WORK/check.bin" || \
+      { echo "  INVERSE FAIL: $fname '$inv'"; continue; }
+    if ! cmp -s "$WORK/check.bin" "$src"; then
       echo "  ROUNDTRIP FAIL: $fname '$fwd' -> '$inv'"; continue
     fi
     inv_speed=$(inverse_mbs "$inv" "$target" "$REPS")
