@@ -34,20 +34,42 @@ make hw         # results/hardware.txt — CPU, memory, versions, compile flags
 make all        # everything: sweeps, entropy, collection, figures
 ```
 
-Individual stages:
+`make all` runs `bench/run_all.sh`, which executes every stage strictly serially
+— these are timing measurements on a 4-core box, and a stage running alongside
+another would contend for memory bandwidth and invalidate the >1 GB/s figures.
+Stages are ordered by how much each changes a conclusion, and the collector runs
+at two mid-run checkpoints, so an interrupted run still leaves a coherent report.
+
+Individual pieces:
 
 ```bash
-make fast        # in-memory sweep, codecs that plausibly clear 1 GB/s decode
-make fast-block  # same, with 16 MiB independent blocks (enforces the RAM budget
-                 # for every codec by construction, and allows parallel decode)
-make effort      # expensive encoders paired with quick decoders
-make ceiling     # high-ratio references — how much is left on the table
-make zpaq        # context-mixing empirical ceiling on 10 MiB samples
-make cli         # end-to-end CLI runs: SHA-256 roundtrip, peak RSS, real window
-make entropy     # order-0..3 entropy with model cost made explicit
-make collect     # normalise every raw file into results/all_results.csv
-make figures     # Pareto charts, light and dark PNG
+bash bench/bench_lzbench.sh   # TIER=fast|fastblock|effort|ceiling|zpaq|block
+                              # BLOCK=<KiB> bounds every decoder window by
+                              # construction; THREADS=<n> decodes blocks in parallel
+bash bench/bench_cli.sh       # SHA-256 roundtrip, peak RSS, declared window
+bash bench/windows.sh         # resolve zstd's per-level window without compressing
+bash bench/prefilter_fast.sh  # pre-filters paired with codecs that clear the target
+bash bench/preprocess.sh      # pre-filters against the CLI codecs
+bash bench/dict.sh <files>    # trained dictionaries, swept over block size
+bash bench/march_native.sh    # does -march=native move the recommendation?
+python3 bench/entropy.py      # order-0..3 entropy with model cost made explicit
+python3 bench/collect.py      # normalise every raw file into all_results.csv
+python3 bench/plot.py         # Pareto, paired-speed and pre-filter figures
+python3 bench/tables.py       # every report table, straight from results/
 ```
+
+`bench/filters.c` builds to `bench/filters`, which both applies a transform
+(stdin to stdout) and times one in memory:
+
+```bash
+bench/filters shuffle 4 < in > out          # byte-lane transpose of 4-byte records
+bench/filters bench unshuffle out 4         # median MB/s over an in-memory buffer
+```
+
+The in-memory mode exists because timing a filter through a pipe charges it for
+two syscall-driven copies — a bare `cat` peaks near 1.1 GB/s on this machine, so
+a pipe-timed transform can never appear to clear a 1 GB/s target no matter how
+fast it is.
 
 ## Layout
 
