@@ -24,19 +24,46 @@ def _zstd_windows():
 
 ZSTD_WINDOW = _zstd_windows()
 
+# Only windows that were actually looked up are listed. Each entry names where
+# the figure comes from; anything not verified stays `unknown` rather than being
+# assumed to fit, because assuming would quietly promote a codec into the
+# recommendation tables. The block-mode runs are what make the remaining codecs
+# comparable: with BLOCK=N no decoder can reach further back than one block,
+# whatever its format nominally permits.
 FORMAT_WINDOW = {
+    # 16-bit match offsets in the block format
     "lz4": 65536, "lz4fast": 65536, "lz4hc": 65536,
-    "lzo1x": 49152, "lzo1b": 49152, "lzo1c": 49152, "lzo1f": 49152,
-    "snappy": 65536, "fastlz": 8192, "quicklz": 131072,
-    "lzf": 8192, "memlz": 65536, "gipfeli": 65536,
-    "lzvn": 65536, "lzfse": 262144, "yappy": 65536,
+    # DEFLATE, RFC 1951 section 3.2.1
     "zlib": 32768, "zlib-ng": 32768, "libdeflate": 32768, "slz_deflate": 32768,
+    # bzip2 block size at -9
     "bzip2": 900000,
     # lz/lzav/lzav.h: LZAV_WIN_LEN = 1 << 21
     "lzav": 1 << 21,
-    # brotli with no -dNN uses BROTLI_DEFAULT_WINDOW = 22
+    # lz/lzsse/lzsse4/lzsse4.cpp: WINDOW_BITS = 16
+    "lzsse2": 65536, "lzsse4": 65536, "lzsse8": 65536,
+    "lzsse4fast": 65536, "lzsse8fast": 65536,
+    # lz/zxc/include/zxc_constants.h: ZXC_BLOCK_SIZE_MAX = 1 << 21
+    "zxc": 1 << 21,
+    # brotli with no -dNN flag uses BROTLI_DEFAULT_WINDOW = 22
     "brotli": 1 << 22,
 }
+
+WINDOW_SOURCE = {
+    "lz4": "format: 16-bit offset", "lz4fast": "format: 16-bit offset",
+    "lz4hc": "format: 16-bit offset",
+    "zlib": "RFC 1951", "zlib-ng": "RFC 1951", "libdeflate": "RFC 1951",
+    "slz_deflate": "RFC 1951", "bzip2": "block size at -9",
+    "lzav": "lzav.h LZAV_WIN_LEN", "lzsse2": "lzsse4.cpp WINDOW_BITS",
+    "lzsse4": "lzsse4.cpp WINDOW_BITS", "lzsse8": "lzsse4.cpp WINDOW_BITS",
+    "lzsse4fast": "lzsse4.cpp WINDOW_BITS", "lzsse8fast": "lzsse4.cpp WINDOW_BITS",
+    "zxc": "zxc_constants.h ZXC_BLOCK_SIZE_MAX", "brotli": "BROTLI_DEFAULT_WINDOW",
+}
+
+# misa77 decodes matches out of the output buffer itself -- its README states
+# "Decompression uses no extra memory" -- so without blocking its decoder needs
+# the whole decompressed stream resident, not a bounded window. It qualifies for
+# the budget only in block mode, and is marked unknown otherwise.
+WHOLE_BUFFER = {"misa77", "misa77_safe"}
 
 # lz/lizard/lizard_common.h: LIZARD_WINDOWLOG_LZ4 = 16 for the LZ4-style methods
 # (levels 10-19 and 30-39), LIZARD_WINDOWLOG_LIZv1 = 22 for the rest.
@@ -82,10 +109,18 @@ def load_lzbench(path, tier, block_kib):
                 win = ZSTD_WINDOW.get(int(level))
             elif fam == "lizard":
                 win = _lizard_window(level)
+            elif fam in WHOLE_BUFFER:
+                win = None                     # unbounded unless blocked
             else:
                 win = FORMAT_WINDOW.get(fam)
+            wsrc = ("lzbench -dNN flag" if m else
+                    "zstd --show-default-cparams" if fam == "zstd" and level else
+                    "lizard_common.h WINDOWLOG" if fam == "lizard" else
+                    "unbounded without blocking" if fam in WHOLE_BUFFER else
+                    WINDOW_SOURCE.get(fam, "not established"))
             if block_kib:                      # blocks cap the window regardless
                 win = min(win, block_kib * 1024) if win else block_kib * 1024
+                wsrc = f"block size {block_kib} KiB"
             rows.append(dict(
                 source="lzbench", tier=tier, src_file=path.name,
                 file=pathlib.Path(r["Filename"]).name,
@@ -97,6 +132,7 @@ def load_lzbench(path, tier, block_kib):
                 cspeed_mbs=r["Compression speed"],
                 dspeed_mbs=r["Decompression speed"],
                 dec_window_bytes=win if win else "",
+                window_source=wsrc,
                 roundtrip="OK",   # lzbench aborts the row and logs ERROR otherwise
             ))
     return rows
@@ -114,6 +150,7 @@ def load_cli(path):
                 ratio=r["ratio"], bits_per_byte=r["bits_per_byte"],
                 cspeed_mbs=r["cspeed_mbs"], dspeed_mbs=r["dspeed_mbs"],
                 dec_window_bytes=r["dec_window_bytes"],
+                window_source="read back from the container",
                 roundtrip=r["roundtrip"],
             ))
     return rows

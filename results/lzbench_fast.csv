@@ -1,0 +1,73 @@
+Compressor name,Compression speed,Decompression speed,Original size,Compressed size,Ratio,Filename
+memcpy,5115.37,4818.88,100000000,100000000,100.00,/home/user/zz-compress/data/corpus/enwik8
+lz4 1.10.0,312.95,2002.26,100000000,57262281,57.26,/home/user/zz-compress/data/corpus/enwik8
+lz4 1.10.0 --fast -3,402.59,1975.97,100000000,63557747,63.56,/home/user/zz-compress/data/corpus/enwik8
+lz4 1.10.0 --fast -9,566.91,2143.07,100000000,77175896,77.18,/home/user/zz-compress/data/corpus/enwik8
+lz4 1.10.0 --fast -17,833.55,2692.89,100000000,86208275,86.21,/home/user/zz-compress/data/corpus/enwik8
+lz4hc 1.10.0 -1,160.75,1529.77,100000000,48685971,48.69,/home/user/zz-compress/data/corpus/enwik8
+lz4hc 1.10.0 -4,47.60,1716.94,100000000,42966510,42.97,/home/user/zz-compress/data/corpus/enwik8
+lz4hc 1.10.0 -9,26.87,1797.16,100000000,42203094,42.20,/home/user/zz-compress/data/corpus/enwik8
+lzo1x 2.10 -1,267.52,339.44,100000000,55792795,55.79,/home/user/zz-compress/data/corpus/enwik8
+lzo1x 2.10 -999,7.12,327.86,100000000,40585273,40.59,/home/user/zz-compress/data/corpus/enwik8
+snappy 1.2.2,296.98,652.86,100000000,55933707,55.93,/home/user/zz-compress/data/corpus/enwik8
+lzsse4 2019-04-18 -16,2.96,2842.92,100000000,38474943,38.47,/home/user/zz-compress/data/corpus/enwik8
+lzsse8 2019-04-18 -1,4.29,2562.64,100000000,41889439,41.89,/home/user/zz-compress/data/corpus/enwik8
+lzsse8 2019-04-18 -16,3.21,2600.10,100000000,38721328,38.72,/home/user/zz-compress/data/corpus/enwik8
+lzvn 2017-03-08,35.68,523.39,100000000,44488288,44.49,/home/user/zz-compress/data/corpus/enwik8
+lzfse 2017-03-08,43.01,389.82,100000000,36157828,36.16,/home/user/zz-compress/data/corpus/enwik8
+density 0.16.6 -1,916.13,1105.62,100000000,61524068,61.52,/home/user/zz-compress/data/corpus/enwik8
+density 0.16.6 -2,432.41,580.84,100000000,53156652,53.16,/home/user/zz-compress/data/corpus/enwik8
+density 0.16.6 -3,260.37,393.04,100000000,50257260,50.26,/home/user/zz-compress/data/corpus/enwik8
+misa77 0.6.0 --1,191.24,2767.51,100000000,54531025,54.53,/home/user/zz-compress/data/corpus/enwik8
+misa77 0.6.0 -1,35.31,3518.64,100000000,48593916,48.59,/home/user/zz-compress/data/corpus/enwik8
+misa77 0.6.0 -2,27.46,3456.32,100000000,45954601,45.95,/home/user/zz-compress/data/corpus/enwik8
+misa77 0.6.0 -3,7.01,3661.28,100000000,42463692,42.46,/home/user/zz-compress/data/corpus/enwik8
+misa77 0.6.0 -4,3.60,1528.81,100000000,40960716,40.96,/home/user/zz-compress/data/corpus/enwik8
+lzav 5.16 -1,189.62,888.62,100000000,44443747,44.44,/home/user/zz-compress/data/corpus/enwik8
+lzav 5.16 -2,18.00,585.34,100000000,37047537,37.05,/home/user/zz-compress/data/corpus/enwik8
+aceapex 1.0.1 -1,22.56,372.04,100000000,37676334,37.68,/home/user/zz-compress/data/corpus/enwik8
+aceapex 1.0.1 -2,18.33,361.27,100000000,37629267,37.63,/home/user/zz-compress/data/corpus/enwik8
+quicklz 1.5.1 beta 7 -1,281.19,400.92,100000000,52334371,52.33,/home/user/zz-compress/data/corpus/enwik8
+quicklz 1.5.1 beta 7 -3,32.18,524.88,100000000,44789793,44.79,/home/user/zz-compress/data/corpus/enwik8
+fastlz 0.5.0 -1,184.49,408.62,100000000,55239233,55.24,/home/user/zz-compress/data/corpus/enwik8
+fastlz 0.5.0 -2,165.95,352.25,100000000,54163013,54.16,/home/user/zz-compress/data/corpus/enwik8
+memlz 0.2 beta,853.45,1346.36,100000000,64817757,64.82,/home/user/zz-compress/data/corpus/enwik8
+gipfeli 2016-07-13,179.55,237.15,100000000,45873643,45.87,/home/user/zz-compress/data/corpus/enwik8
+yappy 2014-03-22 -1,98.32,1443.90,100000000,56253996,56.25,/home/user/zz-compress/data/corpus/enwik8
+yappy 2014-03-22 -12,61.99,1513.55,100000000,53653537,53.65,/home/user/zz-compress/data/corpus/enwik8
+tamp 2.2.4 -10,8.33,112.78,100000000,51635633,51.64,/home/user/zz-compress/data/corpus/enwik8
+tamp 2.2.4 -15,0.66,154.79,100000000,44478331,44.48,/home/user/zz-compress/data/corpus/enwik8
+lizard 2.1 -10,257.03,1335.51,100000000,57311326,57.31,/home/user/zz-compress/data/corpus/enwik8
+lizard 2.1 -12,94.76,1265.71,100000000,46583164,46.58,/home/user/zz-compress/data/corpus/enwik8
+lizard 2.1 -15,45.36,1301.48,100000000,43972986,43.97,/home/user/zz-compress/data/corpus/enwik8
+lizard 2.1 -19,5.41,1176.11,100000000,41953190,41.95,/home/user/zz-compress/data/corpus/enwik8
+lizard 2.1 -20,207.28,815.70,100000000,52935583,52.94,/home/user/zz-compress/data/corpus/enwik8
+lizard 2.1 -22,72.82,845.80,100000000,48124401,48.12,/home/user/zz-compress/data/corpus/enwik8
+lizard 2.1 -29,0.94,630.20,100000000,36959135,36.96,/home/user/zz-compress/data/corpus/enwik8
+lizard 2.1 -30,208.13,640.34,100000000,46955636,46.96,/home/user/zz-compress/data/corpus/enwik8
+lizard 2.1 -32,100.01,676.86,100000000,43315953,43.32,/home/user/zz-compress/data/corpus/enwik8
+lizard 2.1 -39,4.95,902.18,100000000,37505492,37.51,/home/user/zz-compress/data/corpus/enwik8
+lizard 2.1 -40,164.95,586.60,100000000,43111032,43.11,/home/user/zz-compress/data/corpus/enwik8
+lizard 2.1 -42,55.38,606.96,100000000,40029171,40.03,/home/user/zz-compress/data/corpus/enwik8
+zstd 1.5.7 --fast --5,333.78,1176.10,100000000,62511389,62.51,/home/user/zz-compress/data/corpus/enwik8
+zstd 1.5.7 --fast --3,276.83,1077.77,100000000,56576659,56.58,/home/user/zz-compress/data/corpus/enwik8
+zstd 1.5.7 --fast --1,256.15,986.69,100000000,51624197,51.62,/home/user/zz-compress/data/corpus/enwik8
+zstd 1.5.7 -1,248.87,853.70,100000000,40662735,40.66,/home/user/zz-compress/data/corpus/enwik8
+zstd 1.5.7 -2,172.11,681.52,100000000,37329351,37.33,/home/user/zz-compress/data/corpus/enwik8
+zstd 1.5.7 -3,115.10,568.31,100000000,35419425,35.42,/home/user/zz-compress/data/corpus/enwik8
+zstd 1.5.7 -5,64.54,513.27,100000000,33699396,33.70,/home/user/zz-compress/data/corpus/enwik8
+zstd 1.5.7 -7,34.98,511.15,100000000,31981436,31.98,/home/user/zz-compress/data/corpus/enwik8
+zstd 1.5.7 -9,23.98,428.06,100000000,31076602,31.08,/home/user/zz-compress/data/corpus/enwik8
+zstd 1.5.7 -12,8.55,417.28,100000000,30339024,30.34,/home/user/zz-compress/data/corpus/enwik8
+zstd 1.5.7 -15,1.93,380.83,100000000,29430901,29.43,/home/user/zz-compress/data/corpus/enwik8
+zxc 0.13.2 -1,633.19,3986.22,100000000,89686188,89.69,/home/user/zz-compress/data/corpus/enwik8
+zxc 0.13.2 -3,81.55,2287.80,100000000,52051664,52.05,/home/user/zz-compress/data/corpus/enwik8
+zxc 0.13.2 -5,44.76,2153.50,100000000,46851533,46.85,/home/user/zz-compress/data/corpus/enwik8
+zxc 0.13.2 -7,8.34,1554.45,100000000,36887091,36.89,/home/user/zz-compress/data/corpus/enwik8
+libdeflate 1.25 -1,126.56,565.52,100000000,39134886,39.13,/home/user/zz-compress/data/corpus/enwik8
+libdeflate 1.25 -6,52.74,591.71,100000000,36589922,36.59,/home/user/zz-compress/data/corpus/enwik8
+libdeflate 1.25 -12,4.86,603.60,100000000,35103237,35.10,/home/user/zz-compress/data/corpus/enwik8
+zlib-ng 2.3.3 -1,135.13,274.48,100000000,52705901,52.71,/home/user/zz-compress/data/corpus/enwik8
+zlib-ng 2.3.3 -6,43.74,308.26,100000000,36878271,36.88,/home/user/zz-compress/data/corpus/enwik8
+zlib-ng 2.3.3 -9,20.33,324.86,100000000,36493234,36.49,/home/user/zz-compress/data/corpus/enwik8
+zlib 1.3.2 -6,17.47,226.43,100000000,36548921,36.55,/home/user/zz-compress/data/corpus/enwik8
