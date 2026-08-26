@@ -343,56 +343,56 @@ _(results/parallel_decode.csv not present — run bench/parallel_decode.sh)_
 
 _source: `results/lzbench_mt_T*.csv`. lzbench's `-T` engages only for codecs whose descriptor carries `BENCH_POOL_MT` (`lzbench.cpp`: "No support for lzbench's external thread pool"), and in practice it moved compression only. Its decode figures below are flat from one thread to two — for `memcpy` as well — which says nothing about parallel decode. They are kept so the null result is visible rather than quietly dropped._
 
-| file | codec | 1 thread MB/s | 2 threads MB/s | scaling 1→2 |
-|---|---|--:|--:|--:|
-| enwik8 | `brotli 1.2.0 -d22 -11` | 271 | 204 | 0.75x |
-| enwik8 | `brotli 1.2.0 -d22 -9` | 291 | 205 | 0.70x |
-| enwik8 | `libdeflate 1.25 -6` | 576 | 585 | 1.01x |
-| enwik8 | `lizard 2.1 -12` | 1 218 | 1 256 | 1.03x |
-| enwik8 | `lizard 2.1 -22` | 803 | 785 | 0.98x |
-| enwik8 | `lz4 1.10.0` | 1 944 | 1 911 | 0.98x |
-| enwik8 | `lz4hc 1.10.0 -9` | 1 789 | 1 731 | 0.97x |
-| enwik8 | `zstd 1.5.7 -1` | 816 | 828 | 1.02x |
-| enwik8 | `zstd 1.5.7 -15` | 350 | 299 | 0.85x |
-| enwik8 | `zstd 1.5.7 -19` | 292 | 270 | 0.92x |
-| enwik8 | `zstd 1.5.7 -3` | 510 | 500 | 0.98x |
-| enwik8 | `zstd 1.5.7 -9` | 466 | 402 | 0.86x |
-| gharchive.ndjson | `brotli 1.2.0 -d22 -11` | 713 | 663 | 0.93x |
-| gharchive.ndjson | `brotli 1.2.0 -d22 -9` | 764 | 654 | 0.86x |
-| gharchive.ndjson | `libdeflate 1.25 -6` | 1 270 | 1 229 | 0.97x |
-| gharchive.ndjson | `lizard 2.1 -12` | 2 311 | 2 216 | 0.96x |
-| gharchive.ndjson | `lizard 2.1 -22` | 2 013 | 1 803 | 0.90x |
-| gharchive.ndjson | `lz4 1.10.0` | 2 850 | 2 775 | 0.97x |
-| gharchive.ndjson | `lz4hc 1.10.0 -9` | 3 161 | 3 124 | 0.99x |
-| gharchive.ndjson | `zstd 1.5.7 -1` | 1 597 | 1 548 | 0.97x |
-| gharchive.ndjson | `zstd 1.5.7 -15` | 1 501 | 1 398 | 0.93x |
-| gharchive.ndjson | `zstd 1.5.7 -19` | 1 478 | 1 438 | 0.97x |
-| gharchive.ndjson | `zstd 1.5.7 -3` | 1 421 | 1 292 | 0.91x |
-| gharchive.ndjson | `zstd 1.5.7 -9` | 1 510 | 1 313 | 0.87x |
-| power.csv | `brotli 1.2.0 -d22 -11` | 401 | 377 | 0.94x |
-| power.csv | `brotli 1.2.0 -d22 -9` | 480 | 368 | 0.77x |
-| power.csv | `libdeflate 1.25 -6` | 1 222 | 1 202 | 0.98x |
-| power.csv | `lizard 2.1 -12` | 1 495 | 1 446 | 0.97x |
-| power.csv | `lizard 2.1 -22` | 1 146 | 1 105 | 0.96x |
-| power.csv | `lz4 1.10.0` | 1 747 | 1 732 | 0.99x |
-| power.csv | `lz4hc 1.10.0 -9` | 2 551 | 2 438 | 0.96x |
-| power.csv | `zstd 1.5.7 -1` | 758 | 704 | 0.93x |
-| power.csv | `zstd 1.5.7 -15` | 719 | 657 | 0.91x |
-| power.csv | `zstd 1.5.7 -19` | 598 | 604 | 1.01x |
-| power.csv | `zstd 1.5.7 -3` | 608 | 522 | 0.86x |
-| power.csv | `zstd 1.5.7 -9` | 814 | 786 | 0.97x |
-| silesia.tar | `brotli 1.2.0 -d22 -11` | 277 | 263 | 0.95x |
-| silesia.tar | `brotli 1.2.0 -d22 -9` | 309 | 278 | 0.90x |
-| silesia.tar | `libdeflate 1.25 -6` | 785 | 781 | 1.00x |
-| silesia.tar | `lizard 2.1 -12` | 1 660 | 1 606 | 0.97x |
-| silesia.tar | `lizard 2.1 -22` | 1 146 | 1 075 | 0.94x |
-| silesia.tar | `lz4 1.10.0` | 2 311 | 2 301 | 1.00x |
-| silesia.tar | `lz4hc 1.10.0 -9` | 2 423 | 2 401 | 0.99x |
-| silesia.tar | `zstd 1.5.7 -1` | 952 | 930 | 0.98x |
-| silesia.tar | `zstd 1.5.7 -15` | 687 | 590 | 0.86x |
-| silesia.tar | `zstd 1.5.7 -19` | 572 | 532 | 0.93x |
-| silesia.tar | `zstd 1.5.7 -3` | 718 | 654 | 0.91x |
-| silesia.tar | `zstd 1.5.7 -9` | 691 | 604 | 0.87x |
+| file | codec | 1 thread MB/s | 2 threads MB/s | 4 threads MB/s | scaling 1→4 |
+|---|---|--:|--:|--:|--:|
+| enwik8 | `brotli 1.2.0 -d22 -11` | 271 | 204 | 557 | 2.06x |
+| enwik8 | `brotli 1.2.0 -d22 -9` | 291 | 205 | 670 | 2.30x |
+| enwik8 | `libdeflate 1.25 -6` | 576 | 585 | 1 649 | 2.86x |
+| enwik8 | `lizard 2.1 -12` | 1 218 | 1 256 | 3 464 | 2.84x |
+| enwik8 | `lizard 2.1 -22` | 803 | 785 | 2 379 | 2.96x |
+| enwik8 | `lz4 1.10.0` | 1 944 | 1 911 | 5 515 | 2.84x |
+| enwik8 | `lz4hc 1.10.0 -9` | 1 789 | 1 731 | 5 024 | 2.81x |
+| enwik8 | `zstd 1.5.7 -1` | 816 | 828 | 2 330 | 2.86x |
+| enwik8 | `zstd 1.5.7 -15` | 350 | 299 | 961 | 2.74x |
+| enwik8 | `zstd 1.5.7 -19` | 292 | 270 | 800 | 2.74x |
+| enwik8 | `zstd 1.5.7 -3` | 510 | 500 | 1 351 | 2.65x |
+| enwik8 | `zstd 1.5.7 -9` | 466 | 402 | 1 092 | 2.34x |
+| gharchive.ndjson | `brotli 1.2.0 -d22 -11` | 713 | 663 | 1 809 | 2.54x |
+| gharchive.ndjson | `brotli 1.2.0 -d22 -9` | 764 | 654 | 1 906 | 2.49x |
+| gharchive.ndjson | `libdeflate 1.25 -6` | 1 270 | 1 229 | 3 402 | 2.68x |
+| gharchive.ndjson | `lizard 2.1 -12` | 2 311 | 2 216 | 6 210 | 2.69x |
+| gharchive.ndjson | `lizard 2.1 -22` | 2 013 | 1 803 | 5 417 | 2.69x |
+| gharchive.ndjson | `lz4 1.10.0` | 2 850 | 2 775 | 7 590 | 2.66x |
+| gharchive.ndjson | `lz4hc 1.10.0 -9` | 3 161 | 3 124 | 7 777 | 2.46x |
+| gharchive.ndjson | `zstd 1.5.7 -1` | 1 597 | 1 548 | 4 290 | 2.69x |
+| gharchive.ndjson | `zstd 1.5.7 -15` | 1 501 | 1 398 | 3 820 | 2.55x |
+| gharchive.ndjson | `zstd 1.5.7 -19` | 1 478 | 1 438 | 3 773 | 2.55x |
+| gharchive.ndjson | `zstd 1.5.7 -3` | 1 421 | 1 292 | 3 822 | 2.69x |
+| gharchive.ndjson | `zstd 1.5.7 -9` | 1 510 | 1 313 | 3 809 | 2.52x |
+| power.csv | `brotli 1.2.0 -d22 -11` | 401 | 377 | 1 188 | 2.96x |
+| power.csv | `brotli 1.2.0 -d22 -9` | 480 | 368 | 1 212 | 2.52x |
+| power.csv | `libdeflate 1.25 -6` | 1 222 | 1 202 | 3 354 | 2.74x |
+| power.csv | `lizard 2.1 -12` | 1 495 | 1 446 | 3 892 | 2.60x |
+| power.csv | `lizard 2.1 -22` | 1 146 | 1 105 | 3 194 | 2.79x |
+| power.csv | `lz4 1.10.0` | 1 747 | 1 732 | 4 624 | 2.65x |
+| power.csv | `lz4hc 1.10.0 -9` | 2 551 | 2 438 | 6 977 | 2.73x |
+| power.csv | `zstd 1.5.7 -1` | 758 | 704 | 1 651 | 2.18x |
+| power.csv | `zstd 1.5.7 -15` | 719 | 657 | 1 693 | 2.36x |
+| power.csv | `zstd 1.5.7 -19` | 598 | 604 | 1 715 | 2.87x |
+| power.csv | `zstd 1.5.7 -3` | 608 | 522 | 1 287 | 2.12x |
+| power.csv | `zstd 1.5.7 -9` | 814 | 786 | 2 176 | 2.67x |
+| silesia.tar | `brotli 1.2.0 -d22 -11` | 277 | 263 | 656 | 2.37x |
+| silesia.tar | `brotli 1.2.0 -d22 -9` | 309 | 278 | 811 | 2.62x |
+| silesia.tar | `libdeflate 1.25 -6` | 785 | 781 | 2 057 | 2.62x |
+| silesia.tar | `lizard 2.1 -12` | 1 660 | 1 606 | 4 200 | 2.53x |
+| silesia.tar | `lizard 2.1 -22` | 1 146 | 1 075 | 3 075 | 2.68x |
+| silesia.tar | `lz4 1.10.0` | 2 311 | 2 301 | 6 198 | 2.68x |
+| silesia.tar | `lz4hc 1.10.0 -9` | 2 423 | 2 401 | 6 113 | 2.52x |
+| silesia.tar | `zstd 1.5.7 -1` | 952 | 930 | 2 467 | 2.59x |
+| silesia.tar | `zstd 1.5.7 -15` | 687 | 590 | 1 556 | 2.27x |
+| silesia.tar | `zstd 1.5.7 -19` | 572 | 532 | 1 246 | 2.18x |
+| silesia.tar | `zstd 1.5.7 -3` | 718 | 654 | 1 904 | 2.65x |
+| silesia.tar | `zstd 1.5.7 -9` | 691 | 604 | 1 704 | 2.47x |
 
 
 ## Ratio cost of independent blocks
@@ -418,6 +418,13 @@ Across every codec measured at 16 MiB blocks, not just the ones common to all si
 | gharchive.ndjson | 50 | -12.0% | `lzav -2` |
 | power.csv | 50 | -0.4% | `misa77 -4` |
 | silesia.tar | 50 | -0.8% | `lzav -2` |
+
+
+## End-to-end verification runs
+
+_source: `results/baseline_cli.csv`. Whole-process wall clock on tmpfs with SHA-256 round-trip checking. Deliberately absent from every ranking table: these times include fork and exec and are not on the same scale as the in-memory figures._
+
+_(results/baseline_cli.csv not present)_
 
 
 ## Configurations excluded for failing verification

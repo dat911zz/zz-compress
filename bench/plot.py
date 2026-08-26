@@ -98,6 +98,10 @@ def load(csv_path, fname, budget, sources=None):
         for r in csv.DictReader(fh):
             if r["file"] != fname or not r["ratio"] or not r["dspeed_mbs"]:
                 continue
+            # in-memory rows only: the CLI harness times whole processes and
+            # plotting both would put two different measurements on one axis
+            if r["source"] != "lzbench":
+                continue
             if sources and r["source"] not in sources:
                 continue
             if r["codec"] == "memcpy" or r["roundtrip"] != "OK":
