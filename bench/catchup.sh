@@ -1,7 +1,12 @@
 #!/usr/bin/env bash
 # Everything the main pipeline did not deliver, in order of what changes a
 # conclusion. Each gap and its cause is recorded next to the stage that repairs
-# it, because most of them were mistakes in the harness rather than in the codecs.
+# it, because most of them were harness mistakes rather than anything about the
+# codecs.
+#
+# Results are committed after every stage. A container restart during the first
+# attempt cost the stage that was in flight; committing per stage bounds that
+# loss to one stage instead of the run.
 #
 # Run only when nothing else is measuring: these are timing measurements on a
 # four-core box.
@@ -10,9 +15,8 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 AGG="enwik8 gharchive.ndjson power.csv silesia.tar"
 
-# Anchored to the start of the command line on purpose: an unanchored pattern
-# also matches any shell whose argv happens to contain this script's text, which
-# includes the very wrapper that launched it.
+# Anchored on purpose: an unanchored pattern also matches any shell whose argv
+# happens to contain this script's text, including the wrapper that launched it.
 if pgrep -f "^bash bench/(run_all|bench_lzbench|bench_cli|preprocess|dict)\.sh" >/dev/null \
    || pgrep -x lzbench >/dev/null; then
   echo "another measurement is running -- refusing to contend with it." >&2
@@ -20,54 +24,62 @@ if pgrep -f "^bash bench/(run_all|bench_lzbench|bench_cli|preprocess|dict)\.sh" 
 fi
 
 stage() { echo; echo "######## $* ######## $(date -u +%H:%M:%S)"; }
+save() {
+  git add -A results/ report/ 2>/dev/null
+  git -c user.email="datcy20121@gmail.com" -c user.name="dat911zz" \
+      commit -q -m "results: $1" 2>/dev/null && echo "  [saved: $1]"
+}
 checkpoint() {
   python3 bench/collect.py && python3 bench/plot.py && python3 bench/tables.py \
     && python3 bench/recommend.py && python3 bench/verify.py
 }
 
-stage "effort tier -- the only source for what breaking the 16 MiB budget costs"
-# First attempt ran before the awk -F, fix and wrote a header and nothing else.
-TIER=effort FILES="$AGG" bash bench/bench_lzbench.sh
+stage "effort tier, remaining corpora"
+# enwik8 and gharchive completed before the restart and are committed; the tier
+# script truncates its output file, so the rest goes to its own file and the
+# collector picks up both.
+TIER=effort FILES="power.csv silesia.tar" OUT=results/lzbench_effort_rest.csv \
+  bash bench/bench_lzbench.sh
+save "effort tier, power.csv and silesia.tar"
 
 stage "parallel decode of independent blocks -- whole-machine throughput"
-# lzbench's -T engages only for codecs carrying BENCH_POOL_MT and moved
-# compression only, so this measures the arrangement directly.
 bash bench/parallel_decode.sh $AGG
+save "parallel decode"
 
 stage "pre-filter throughput on the real corpora"
 bash bench/filter_speed.sh
+save "filter throughput"
 
 stage "pre-filters with the fast codecs"
-# First attempt used a cache keyed on a name that did not describe the file, and
-# overlapped an orphaned process for its opening seconds.
 bash bench/prefilter_fast.sh
+save "pre-filters with fast codecs"
 
 stage "checkpoint"
 checkpoint
+save "regenerate tables and figures"
 
 stage "zpaq context-mixing ceiling, 10 MiB samples"
 CORPUS=data/samples TIER=zpaq bash bench/bench_lzbench.sh
+save "zpaq ceiling"
 
 stage "ceiling on silesia.10m"
-# Lost when the results file was rewritten in place while lzbench held it open.
 CORPUS=data/samples TIER=ceiling FILES="silesia.10m" \
   OUT=results/lzbench_ceiling_silesia.csv bash bench/bench_lzbench.sh
+save "ceiling on silesia.10m"
 
 stage "pre-filters against the CLI codecs, remaining corpora"
-# First attempt died after its first corpus: the script was rewritten in place
-# while bash was executing it.
 bash bench/preprocess.sh
+save "CLI pre-filters"
 
 stage "CLI verification on two corpora"
-# Verification, not ranking -- lzbench checks every configuration internally, so
-# this is the independent SHA-256 confirmation plus peak RSS and declared window.
-# Two corpora rather than four: at four minutes per expensive configuration the
-# full grid was three hours for evidence that does not change with the corpus.
 FILES="gharchive.ndjson power.csv" bash bench/bench_cli.sh
+save "CLI verification"
 
 stage "build-flag check: does -march=native move anything?"
 bash bench/march_native.sh || echo "(march=native stage failed; primary results unaffected)"
+save "march=native comparison"
 
 stage "final"
 checkpoint
+save "final regeneration"
 echo; echo "######## CATCH-UP DONE $(date -u +%H:%M:%S) ########"

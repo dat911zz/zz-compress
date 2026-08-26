@@ -7,6 +7,7 @@ zstd-9	zstd	-9 -T1 -c	-dc	in
 zstd-15	zstd	-15 -T1 -c	-dc	in	
 zstd-19	zstd	-19 -T1 -c	-dc	in	optimal parsing, 8 MiB window
 zstd-19-w24	zstd	-19 -T1 --zstd=wlog=24 -c	-dc	in	16 MiB window = budget ceiling
+zstd-19-ldm24	zstd	-19 -T1 --long=24 -c	-dc	in	16 MiB window plus long-distance matching - the headline recommendation for repetitive logs
 zstd-22-w24	zstd	--ultra -22 -T1 --zstd=wlog=24 -c	-dc	in	max effort at 16 MiB window
 zstd-22-ldm24	zstd	--ultra -22 -T1 --long=24 -c	-dc	in	max effort + LDM at 16 MiB
 zstd-22-free	zstd	--ultra -22 -T1 -c	-dc	OVER	128 MiB window - reference only, breaks budget

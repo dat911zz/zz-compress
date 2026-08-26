@@ -6,8 +6,8 @@ _source: `results/all_results.csv`, within the 16 MiB decoder budget_
 
 | corpus | best at ≥ 1 000 MB/s | ratio | its decode MB/s | best at any speed | ratio | cost of the floor |
 |---|---|--:|--:|---|--:|--:|
-| enwik8 (Wikipedia XML) | `zstd -9` | 3.202 | 1 092 | `brotli -d22 -11` | 3.673 | **-13%** |
-| gharchive.ndjson (GitHub event log) | `brotli -d22 -11` | 15.145 | 1 809 | `brotli -d22 -11` | 15.145 | **free** |
+| enwik8 (Wikipedia XML) | `zstd -9` | 3.202 | 1 092 | `brotli -d24 -11` | 3.885 | **-18%** |
+| gharchive.ndjson (GitHub event log) | `zstd --long -d24 -19` | 18.228 | 1 533 | `zstd --long -d24 -19` | 18.228 | **free** |
 | power.csv (numeric time-series) | `brotli -d22 -11` | 10.352 | 1 188 | `brotli -d22 -11` | 10.352 | **free** |
 | silesia.tar (mixed corpus) | `zstd -19` | 4.578 | 1 246 | `brotli -d22 -11` | 4.881 | **-6%** |
 
@@ -25,21 +25,21 @@ _source: `results/all_results.csv` (within the 16 MiB decoder budget)_
 | **≥ 1 500** | `libdeflate 1.25 -6` | 2.733 | 2.928 | 1 649 |
 | **≥ 1 000** | `zstd 1.5.7 -9` | 3.202 | 2.498 | 1 092 |
 | **≥ 700** | `zstd 1.5.7 -19` | 3.640 | 2.198 | 800 |
-| **≥ 400** | `brotli 1.2.0 -d22 -11` | 3.673 | 2.178 | 557 |
-| **≥ 200** | `brotli 1.2.0 -d22 -11` | 3.673 | 2.178 | 206 |
-| **any speed** | `brotli 1.2.0 -d22 -11` | 3.673 | 2.178 | 206 |
+| **≥ 400** | `zstd 1.5.7 --long -d24 -19` | 3.792 | 2.110 | 409 |
+| **≥ 200** | `zstd 1.5.7 --long -d24 -19` | 3.792 | 2.110 | 409 |
+| **any speed** | `brotli 1.2.0 -d24 -11` | 3.885 | 2.059 | 179 |
 
 ### gharchive.ndjson (GitHub event log)
 
 | decode floor (MB/s) | best config within 16 MiB | ratio | bits/byte | measured decode MB/s |
 |---|---|--:|--:|--:|
 | **≥ 2 000** | `zstd 1.5.7 -19` | 14.498 | 0.552 | 3 773 |
-| **≥ 1 500** | `brotli 1.2.0 -d22 -11` | 15.145 | 0.528 | 1 809 |
-| **≥ 1 000** | `brotli 1.2.0 -d22 -11` | 15.145 | 0.528 | 1 809 |
-| **≥ 700** | `brotli 1.2.0 -d22 -11` | 15.145 | 0.528 | 745 |
-| **≥ 400** | `brotli 1.2.0 -d22 -11` | 15.145 | 0.528 | 745 |
-| **≥ 200** | `brotli 1.2.0 -d22 -11` | 15.145 | 0.528 | 745 |
-| **any speed** | `brotli 1.2.0 -d22 -11` | 15.145 | 0.528 | 745 |
+| **≥ 1 500** | `zstd 1.5.7 --long -d24 -19` | 18.228 | 0.439 | 1 533 |
+| **≥ 1 000** | `zstd 1.5.7 --long -d24 -19` | 18.228 | 0.439 | 1 533 |
+| **≥ 700** | `zstd 1.5.7 --long -d24 -19` | 18.228 | 0.439 | 1 533 |
+| **≥ 400** | `zstd 1.5.7 --long -d24 -19` | 18.228 | 0.439 | 1 533 |
+| **≥ 200** | `zstd 1.5.7 --long -d24 -19` | 18.228 | 0.439 | 1 533 |
+| **any speed** | `zstd 1.5.7 --long -d24 -19` | 18.228 | 0.439 | 1 533 |
 
 ### power.csv (numeric time-series)
 
@@ -130,6 +130,9 @@ _source: `results/all_results.csv` (within the 16 MiB decoder budget)_
 | `zstd 1.5.7 -15` | 3.367 | 2.376 | 5.6 | 961 | 4096 KiB |
 | `zstd 1.5.7 -19` | 3.640 | 2.198 | 3.1 | 800 | 8192 KiB |
 | `brotli 1.2.0 -d22 -11` | 3.673 | 2.178 | 0.9 | 557 | 4096 KiB |
+| `zstd 1.5.7 -d24 -22` | 3.763 | 2.126 | 1.0 | 411 | 16384 KiB |
+| `zstd 1.5.7 --long -d24 -19` | 3.792 | 2.110 | 1.0 | 409 | 16384 KiB |
+| `brotli 1.2.0 -d24 -11` | 3.885 | 2.059 | 0.3 | 179 | 16384 KiB |
 
 ### gharchive.ndjson (GitHub event log)
 
@@ -142,6 +145,7 @@ _source: `results/all_results.csv` (within the 16 MiB decoder budget)_
 | `zstd 1.5.7 -15` | 12.706 | 0.630 | 17.9 | 3 820 | 4096 KiB |
 | `zstd 1.5.7 -19` | 14.498 | 0.552 | 7.5 | 3 773 | 8192 KiB |
 | `brotli 1.2.0 -d22 -11` | 15.145 | 0.528 | 1.9 | 1 809 | 4096 KiB |
+| `zstd 1.5.7 --long -d24 -19` | 18.228 | 0.439 | 2.4 | 1 533 | 16384 KiB |
 
 ### power.csv (numeric time-series)
 
@@ -176,7 +180,10 @@ _source: `results/all_results.csv` (within the 16 MiB decoder budget)_
 
 _source: `results/all_results.csv`_
 
-_No configuration exceeding the budget has been measured yet, so there is nothing to compare against. An empty table here means the over-budget references have not run, not that breaking the budget buys nothing._
+| file | best within budget | ratio | best over budget | ratio | gain from breaking the budget |
+|---|---|--:|---|--:|--:|
+| enwik8 | `brotli -d24 -11` | 3.885 | `zstd -22` | 3.957 | +1.9% |
+| gharchive.ndjson | `zstd --long -d24 -19` | 18.228 | `zstd -22` | 18.573 | +1.9% |
 
 
 ## Domain pre-filters, scored on end-to-end decode
@@ -378,10 +385,10 @@ _source: `results/all_results.csv`. Independent blocks are what bound the decode
 
 | file | block size | codecs compared | median ratio change | worst | worst codec |
 |---|--:|--:|--:|--:|---|
-| enwik8 | 16384 KiB | 9 | -0.0% | -0.9% | `zstd -15` |
-| enwik8 | 256 KiB | 9 | -2.9% | -12.3% | `zstd -15` |
-| gharchive.ndjson | 16384 KiB | 9 | -0.3% | -2.3% | `zstd -15` |
-| gharchive.ndjson | 256 KiB | 9 | -16.6% | -34.3% | `zstd -9` |
+| enwik8 | 16384 KiB | 12 | -0.1% | -2.0% | `zstd -19` |
+| enwik8 | 256 KiB | 12 | -3.3% | -19.1% | `zstd -19` |
+| gharchive.ndjson | 16384 KiB | 12 | -0.9% | -5.7% | `zstd -19` |
+| gharchive.ndjson | 256 KiB | 12 | -28.2% | -43.3% | `zstd -19` |
 | power.csv | 16384 KiB | 9 | +0.0% | -0.0% | `lz4hc -9` |
 | power.csv | 256 KiB | 9 | -0.2% | -1.5% | `lz4hc -9` |
 | silesia.tar | 16384 KiB | 9 | -0.0% | -0.6% | `zstd -15` |
@@ -391,8 +398,8 @@ Across every codec measured at 16 MiB blocks, not just the ones common to all si
 
 | file | codecs compared | worst ratio change | worst codec |
 |---|--:|--:|---|
-| enwik8 | 50 | -1.2% | `lzav -2` |
-| gharchive.ndjson | 50 | -12.0% | `lzav -2` |
+| enwik8 | 54 | -2.0% | `zstd -19` |
+| gharchive.ndjson | 54 | -12.0% | `lzav -2` |
 | power.csv | 50 | -0.4% | `misa77 -4` |
 | silesia.tar | 50 | -0.8% | `lzav -2` |
 
@@ -409,6 +416,8 @@ _source: `results/baseline_cli.csv`. Whole-process wall clock on tmpfs with SHA-
 | enwik8 | `zstd-15` | 3.385 | 4 096 KiB | — | yes | OK |
 | enwik8 | `zstd-19` | 3.710 | 8 192 KiB | — | yes | OK |
 | enwik8 | `zstd-19-w24` | 3.759 | 16 384 KiB | — | yes | OK |
+| enwik8 | `zstd-22-ldm24` | 3.806 | 16 384 KiB | — | yes | OK |
+| enwik8 | `zstd-22-w24` | 3.806 | 16 384 KiB | — | yes | OK |
 | enwik8 | `zstd-3` | 2.818 | 2 048 KiB | — | yes | OK |
 | enwik8 | `zstd-9` | 3.212 | 4 096 KiB | — | yes | OK |
 

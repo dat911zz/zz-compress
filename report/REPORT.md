@@ -387,11 +387,28 @@ different amount on each (§4.1). Pick by the shape of the data:
 
 | if the data looks like | use | why |
 |---|---|---|
-| repetitive logs, NDJSON, telemetry | `zstd -19`, 16 MiB blocks | the floor is free here — it is both the highest-ratio and a >1 GB/s configuration |
+| repetitive logs, NDJSON, telemetry | `zstd -19 --long=24` | the floor costs almost nothing here — see below |
 | fixed-width numeric or image samples | a byte-lane transpose, then `lz4hc -9` | §4.3: beats a stronger codec on ratio *and* decode at once |
 | delimited numeric text (CSV) | `libdeflate -12`, or the columnar rewrite if the floor can drop to ~700 MB/s | the columnar transform nearly doubles the ratio but its inverse caps the pair below the target |
 | dense natural-language text | `lz4hc -9` for a stable format; `zxc -7` if a pre-1.0 dependency is acceptable | this is where the floor costs the most, about 26% |
 | mixed or unknown | `lz4hc -9`, and re-measure — §7 | nothing generalises here except the method |
+
+**The log case is worth stating outright**, since it is the shape most likely to
+match a real workload:
+
+```
+zstd -19 -T1 --long=24 -c < in > out        # encoder: ~2.4 MB/s
+zstd -dc < in > out                          # decoder: no flag needed
+```
+
+On the GitHub event log that reaches **ratio 18.2 at 1 533 MB/s** on one core —
+53% of headroom over the target — with a declared window of exactly 16.0 MiB and
+a measured decoder RSS of 19.7 MiB. `--long` is doing most of the work: it beats
+`-22` at the same window by a wide margin and costs half the encoder time, because
+what this data rewards is match *reach*, not more search at short range. Breaking
+the memory budget entirely (`zstd -22`, 128 MiB window) reaches 18.573 — 1.9%
+more. The decoder needs no flag: the window is in the frame header and is well
+under zstd's default limit.
 
 Two things to hold on to when reading the generated table.
 

@@ -93,6 +93,12 @@ def command_for(row):
                 win = f"--zstd=wlog={wlog} "
             if fam == "xz":
                 dic = f"{1 << (wlog - 20)}MiB"
+        if fam == "zstd" and "--long" in cfg:
+            # --long sets the window AND enables long-distance matching; on the
+            # event log that is worth more than several encoder levels, so the
+            # flag has to survive into the command rather than be flattened to
+            # a window size
+            win = f"--long={wlog} "
         return tmpl.format(lvl=lvl or "6", win=win, wlog=wlog, dict=dic), note
     return "—", NO_CLI.get(fam, "not established")
 

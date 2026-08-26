@@ -175,6 +175,42 @@ lzbench,ceiling,lzbench_ceiling.csv,power.10m,fastlzma2,1.0.1,fastlzma2 1.0.1 -1
 lzbench,ceiling,lzbench_ceiling.csv,power.10m,lzlib,1.16,lzlib 1.16 -9,9,0,10485760,996730,10.5202,0.7604,0.56,86.96,,,not established,OK,unknown
 lzbench,ceiling,lzbench_ceiling.csv,power.10m,brotli,1.2.0,brotli 1.2.0 -d24 -11,11,0,10485760,1057059,9.9197,0.8065,0.37,351.01,16777216,,lzbench -dNN flag,OK,yes
 lzbench,ceiling,lzbench_ceiling.csv,power.10m,zstd,1.5.7,zstd 1.5.7 -d24 -22,22,0,10485760,1176753,8.9108,0.8978,0.38,667.94,16777216,,lzbench -dNN flag,OK,yes
+lzbench,effort,lzbench_effort.csv,enwik8,memcpy,,memcpy,,0,100000000,100000000,1.0,8.0,5880.74,5871.85,,,not established,OK,unknown
+lzbench,effort,lzbench_effort.csv,enwik8,lz4hc,1.10.0,lz4hc 1.10.0 -12,12,0,100000000,41913140,2.3859,3.3531,12.31,1734.04,65536,,format: 16-bit offset,OK,yes
+lzbench,effort,lzbench_effort.csv,enwik8,zstd,1.5.7,zstd 1.5.7 -17,17,0,100000000,27703477,3.6097,2.2163,1.43,416.60,8388608,,zstd --show-default-cparams,OK,yes
+lzbench,effort,lzbench_effort.csv,enwik8,zstd,1.5.7,zstd 1.5.7 -19,19,0,100000000,26936936,3.7124,2.155,1.09,340.35,8388608,,zstd --show-default-cparams,OK,yes
+lzbench,effort,lzbench_effort.csv,enwik8,zstd,1.5.7,zstd 1.5.7 -22,22,0,100000000,25269896,3.9573,2.0216,0.68,363.42,134217728,,zstd --show-default-cparams,OK,no
+lzbench,effort,lzbench_effort.csv,enwik8,zstd,1.5.7,zstd 1.5.7 -d24 -16,16,0,100000000,28434738,3.5168,2.2748,1.94,462.82,16777216,,lzbench -dNN flag,OK,yes
+lzbench,effort,lzbench_effort.csv,enwik8,zstd,1.5.7,zstd 1.5.7 -d24 -19,19,0,100000000,26936936,3.7124,2.155,1.10,337.46,16777216,,lzbench -dNN flag,OK,yes
+lzbench,effort,lzbench_effort.csv,enwik8,zstd,1.5.7,zstd 1.5.7 -d24 -22,22,0,100000000,26574716,3.763,2.126,1.00,410.73,16777216,,lzbench -dNN flag,OK,yes
+lzbench,effort,lzbench_effort.csv,enwik8,zstd,1.5.7,zstd 1.5.7 --long -d24 -19,19,0,100000000,26371025,3.792,2.1097,0.97,408.91,16777216,,lzbench -dNN flag,OK,yes
+lzbench,effort,lzbench_effort.csv,enwik8,zstd,1.5.7,zstd 1.5.7 --long -d24 -22,22,0,100000000,26561260,3.7649,2.1249,0.92,398.09,16777216,,lzbench -dNN flag,OK,yes
+lzbench,effort,lzbench_effort.csv,enwik8,zstd,1.5.7,zstd 1.5.7 -d22 -19,19,0,100000000,28066559,3.563,2.2453,1.49,403.79,4194304,,lzbench -dNN flag,OK,yes
+lzbench,effort,lzbench_effort.csv,enwik8,zstd,1.5.7,zstd 1.5.7 -d22 -22,22,0,100000000,28065469,3.5631,2.2452,1.43,418.19,4194304,,lzbench -dNN flag,OK,yes
+lzbench,effort,lzbench_effort.csv,enwik8,brotli,1.2.0,brotli 1.2.0 -d22 -9,9,0,100000000,29473899,3.3928,2.3579,4.17,293.76,4194304,,lzbench -dNN flag,OK,yes
+lzbench,effort,lzbench_effort.csv,enwik8,brotli,1.2.0,brotli 1.2.0 -d22 -11,11,0,100000000,27044736,3.6976,2.1636,0.34,237.83,4194304,,lzbench -dNN flag,OK,yes
+lzbench,effort,lzbench_effort.csv,enwik8,brotli,1.2.0,brotli 1.2.0 -d24 -9,9,0,100000000,28887786,3.4617,2.311,1.71,187.97,16777216,,lzbench -dNN flag,OK,yes
+lzbench,effort,lzbench_effort.csv,enwik8,brotli,1.2.0,brotli 1.2.0 -d24 -11,11,0,100000000,25742350,3.8846,2.0594,0.30,178.71,16777216,,lzbench -dNN flag,OK,yes
+lzbench,effort,lzbench_effort.csv,enwik8,openzl,0.2.3,openzl 0.2.3 -p serial,,0,100000000,41657699,2.4005,3.3326,142.87,326.57,,,not established,OK,unknown
+lzbench,effort,lzbench_effort.csv,enwik8,openzl,0.2.3,openzl 0.2.3 'zstd' -19,19,0,100000000,26936965,3.7124,2.155,1.07,312.32,,,not established,OK,unknown
+lzbench,effort,lzbench_effort.csv,gharchive.ndjson,memcpy,,memcpy,,0,104857600,104857600,1.0,8.0,5295.54,6029.03,,,not established,OK,unknown
+lzbench,effort,lzbench_effort.csv,gharchive.ndjson,lz4hc,1.10.0,lz4hc 1.10.0 -12,12,0,104857600,16932109,6.1928,1.2918,24.68,3193.86,65536,,format: 16-bit offset,OK,yes
+lzbench,effort,lzbench_effort.csv,gharchive.ndjson,zstd,1.5.7,zstd 1.5.7 -17,17,0,104857600,7109524,14.7489,0.5424,4.81,1525.37,8388608,,zstd --show-default-cparams,OK,yes
+lzbench,effort,lzbench_effort.csv,gharchive.ndjson,zstd,1.5.7,zstd 1.5.7 -19,19,0,104857600,6820582,15.3737,0.5204,2.77,1515.64,8388608,,zstd --show-default-cparams,OK,yes
+lzbench,effort,lzbench_effort.csv,gharchive.ndjson,zstd,1.5.7,zstd 1.5.7 -22,22,0,104857600,5645831,18.5726,0.4307,1.17,1524.37,134217728,,zstd --show-default-cparams,OK,no
+lzbench,effort,lzbench_effort.csv,gharchive.ndjson,zstd,1.5.7,zstd 1.5.7 -d24 -16,16,0,104857600,7886502,13.2958,0.6017,6.37,1590.23,16777216,,lzbench -dNN flag,OK,yes
+lzbench,effort,lzbench_effort.csv,gharchive.ndjson,zstd,1.5.7,zstd 1.5.7 -d24 -19,19,0,104857600,6820582,15.3737,0.5204,2.73,1487.41,16777216,,lzbench -dNN flag,OK,yes
+lzbench,effort,lzbench_effort.csv,gharchive.ndjson,zstd,1.5.7,zstd 1.5.7 -d24 -22,22,0,104857600,6377056,16.4429,0.4865,1.65,1518.49,16777216,,lzbench -dNN flag,OK,yes
+lzbench,effort,lzbench_effort.csv,gharchive.ndjson,zstd,1.5.7,zstd 1.5.7 --long -d24 -19,19,0,104857600,5752655,18.2277,0.4389,2.35,1532.84,16777216,,lzbench -dNN flag,OK,yes
+lzbench,effort,lzbench_effort.csv,gharchive.ndjson,zstd,1.5.7,zstd 1.5.7 --long -d24 -22,22,0,104857600,6358063,16.4921,0.4851,1.48,1524.27,16777216,,lzbench -dNN flag,OK,yes
+lzbench,effort,lzbench_effort.csv,gharchive.ndjson,zstd,1.5.7,zstd 1.5.7 -d22 -19,19,0,104857600,7408419,14.1538,0.5652,3.25,1577.03,4194304,,lzbench -dNN flag,OK,yes
+lzbench,effort,lzbench_effort.csv,gharchive.ndjson,zstd,1.5.7,zstd 1.5.7 -d22 -22,22,0,104857600,7390138,14.1889,0.5638,1.86,1540.23,4194304,,lzbench -dNN flag,OK,yes
+lzbench,effort,lzbench_effort.csv,gharchive.ndjson,brotli,1.2.0,brotli 1.2.0 -d22 -9,9,0,104857600,7633415,13.7367,0.5824,16.63,752.78,4194304,,lzbench -dNN flag,OK,yes
+lzbench,effort,lzbench_effort.csv,gharchive.ndjson,brotli,1.2.0,brotli 1.2.0 -d22 -11,11,0,104857600,6754850,15.5233,0.5154,0.67,728.13,4194304,,lzbench -dNN flag,OK,yes
+lzbench,effort,lzbench_effort.csv,gharchive.ndjson,brotli,1.2.0,brotli 1.2.0 -d24 -9,9,0,104857600,6731646,15.5768,0.5136,8.82,710.47,16777216,,lzbench -dNN flag,OK,yes
+lzbench,effort,lzbench_effort.csv,gharchive.ndjson,brotli,1.2.0,brotli 1.2.0 -d24 -11,11,0,104857600,5886101,17.8144,0.4491,0.66,714.76,16777216,,lzbench -dNN flag,OK,yes
+lzbench,effort,lzbench_effort.csv,gharchive.ndjson,openzl,0.2.3,openzl 0.2.3 -p serial,,0,104857600,12692624,8.2613,0.9684,401.30,861.96,,,not established,OK,unknown
+lzbench,effort,lzbench_effort.csv,gharchive.ndjson,openzl,0.2.3,openzl 0.2.3 'zstd' -19,19,0,104857600,6820611,15.3736,0.5204,2.72,1195.86,,,not established,OK,unknown
 lzbench,fast,lzbench_fast.csv,enwik8,memcpy,,memcpy,,0,100000000,100000000,1.0,8.0,5115.37,4818.88,,,not established,OK,unknown
 lzbench,fast,lzbench_fast.csv,enwik8,lz4,1.10.0,lz4 1.10.0,,0,100000000,57262281,1.7464,4.581,312.95,2002.26,65536,,format: 16-bit offset,OK,yes
 lzbench,fast,lzbench_fast.csv,enwik8,lz4,1.10.0,lz4 1.10.0 --fast -3,3,0,100000000,63557747,1.5734,5.0846,402.59,1975.97,65536,,format: 16-bit offset,OK,yes
@@ -1051,3 +1087,5 @@ cli,cli,baseline_cli.csv,enwik8,zstd,,zstd-9,,0,100000000,31129602,3.2124,2.4904
 cli,cli,baseline_cli.csv,enwik8,zstd,,zstd-15,,0,100000000,29544237,3.3848,2.3635,1.9,346.3,4194304,,read back from the container,OK,yes
 cli,cli,baseline_cli.csv,enwik8,zstd,,zstd-19,,0,100000000,26954629,3.7099,2.1564,0.9,264.5,8388608,,read back from the container,OK,yes
 cli,cli,baseline_cli.csv,enwik8,zstd,,zstd-19-w24,,0,100000000,26601229,3.7592,2.1281,0.8,251.4,16777216,,read back from the container,OK,yes
+cli,cli,baseline_cli.csv,enwik8,zstd,,zstd-22-w24,,0,100000000,26274511,3.8060,2.1020,0.7,260.3,16777216,,read back from the container,OK,yes
+cli,cli,baseline_cli.csv,enwik8,zstd,,zstd-22-ldm24,,0,100000000,26273331,3.8061,2.1019,0.8,258.4,16777216,,read back from the container,OK,yes
