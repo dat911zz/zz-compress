@@ -1,5 +1,5 @@
 == date ==
-2026-08-26T16:02:54Z
+2026-08-27T03:50:10Z
 
 == cpu ==
 Architecture:                            x86_64
@@ -17,7 +17,7 @@ L3 cache:                                33 MiB (1 instance)
 
 == memory ==
                total        used        free      shared  buff/cache   available
-Mem:            15Gi       1.0Gi        11Gi       4.9Mi       3.5Gi        14Gi
+Mem:            15Gi       827Mi        13Gi        20Mi       1.3Gi        14Gi
 Swap:             0B          0B          0B
 
 == kernel / os ==
@@ -49,4 +49,4 @@ NOTE: upstream lzbench does NOT pass -march=native; see results/march_native.csv
       for the side-by-side effect of rebuilding with it on this CPU.
 
 == working filesystem ==
-tmpfs            16G     0   16G   0% /dev/shm
+tmpfs            16G   16M   16G   1% /dev/shm
