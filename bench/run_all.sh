@@ -26,8 +26,8 @@ MEMBERS="silesia-dickens silesia-mozilla silesia-sao silesia-x-ray"
 
 stage() { echo; echo "######## $* ######## $(date -u +%H:%M:%S)"; }
 checkpoint() {
-  python3 bench/collect.py && python3 bench/plot.py && python3 bench/tables.py \
-    && python3 bench/recommend.py && python3 bench/verify.py
+  python3 bench/collect.py && python3 bench/plot.py && python3 bench/correlate.py \
+    && python3 bench/tables.py && python3 bench/recommend.py && python3 bench/verify.py
 }
 
 # ---- answers the headline question -----------------------------------------
