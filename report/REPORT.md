@@ -35,21 +35,27 @@ bằng cấu hình nào, và còn cách trần thực nghiệm bao xa?
    nhiêu byte thì từ điển trả xong chi phí của chính nó. Bảng đầy đủ ở
    `report/tables.md`.
 
-4. **Một filter tiền xử lý rẻ có thể thắng codec mạnh hơn trên *cả hai* trục.**
-   Với dữ liệu số có cấu trúc, đặt một phép hoán vị byte-lane trước một codec
-   nhanh cho ratio cao hơn *và* giải mã nhanh hơn một codec mạnh hơn nhiều chạy
-   trên dữ liệu thô. Ngược lại, filter columnar cho CSV gần gấp đôi ratio nhưng
-   chính **phép biến đổi ngược** của nó — không phải codec — mới là thứ giữ cặp
-   này dưới mốc. Bảng đầy đủ và chi phí từng filter ở `report/tables.md` và
-   `results/filter_speed.csv`.
+4. **Filter tiền xử lý là đòn bẩy lớn nhất — nhưng phải đo, không được suy
+   đoán.** Trên ảnh 16-bit, một phép hoán vị byte-lane cho ratio cao hơn 32%
+   *và* thông lượng cao hơn 28% so với cấu hình không lọc tốt nhất ở cùng mốc.
+   **Trên danh mục sao thì chính filter đó làm xấu đi** — cả hai đều là bản ghi
+   số cố định, nên "dữ liệu số" không đủ để dự đoán. Với CSV, filter columnar
+   thêm 75% ratio, và chính **phép biến đổi ngược** (751 MB/s) — không phải
+   codec — mới là thứ giữ cặp này dưới mốc.
 
-5. **Giới hạn.** Decoder bị ép ở 1 GB/s đạt **49–78%** ratio của bộ mã hoá mạnh
-   nhất đo được, và chạy **nhanh hơn khoảng 1000 lần** (`kanzi -9` giải mã
-   1.13 MB/s). Khoảng cách này không phải slack kỹ thuật: decoder context-mixing
-   *bắt buộc* phải chạy lại đúng mô hình mà encoder đã dùng cho từng ký hiệu,
-   nên nó đối xứng theo bản chất. Không công cụ bất đối xứng nào khép được nó,
-   vì mọi công cụ đó hoạt động bằng cách dồn chi phí sang encoder, còn chi phí ở
-   đây nằm ở decoder theo cấu tạo.
+5. **Giới hạn.** Decoder bị ép ở 1 GB/s đạt khoảng **một nửa đến ba phần tư**
+   ratio của bộ mã hoá mạnh nhất (`zpaq -5`), và chạy **nhanh hơn vài nghìn
+   lần** — `zpaq -5` giải mã 0.31 MB/s, tức một giờ cho mỗi gigabyte. Khoảng
+   cách này không phải slack kỹ thuật: decoder context-mixing *bắt buộc* phải
+   dựng lại đúng mô hình mà encoder đã dùng cho từng ký hiệu, nên nó đối xứng
+   theo bản chất. Không công cụ bất đối xứng nào khép được nó, vì mọi công cụ đó
+   hoạt động bằng cách dồn chi phí sang encoder, còn chi phí ở đây nằm ở decoder
+   theo cấu tạo.
+
+6. **Nếu mục tiêu thật là thông lượng toàn máy chứ không phải per-core**, block
+   độc lập giải mã song song cho **2.2–2.9× trên 4 core** (đo bằng hai phương
+   pháp độc lập). Trên text đặc, `zstd -1` vượt 1 GB/s toàn máy dù mỗi core chỉ
+   đạt 484 MB/s. Chia mục tiêu cho số core trước khi đọc bảng khuyến nghị.
 
 **Cảnh báo quan trọng.** Máy chạy benchmark là Xeon 4 core @2.8 GHz, nơi `memcpy`
 trên buffer 100 MiB chỉ đạt 4.8–6.4 GB/s tuỳ corpus. Trên phần cứng nhanh hơn, `zstd` ở

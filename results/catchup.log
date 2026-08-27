@@ -249,3 +249,6 @@ wrote /home/user/zz-compress/results/preprocess.csv (54 rows)
   power.csv        zstd-9         ratio  7.643  c    33.2 MB/s  d    555.1 MB/s  win 4194304    OK
   power.csv        zstd-15        ratio  7.544  c     2.8 MB/s  d    542.5 MB/s  win 4194304    OK
   power.csv        zstd-19        ratio  9.776  c     0.8 MB/s  d    423.9 MB/s  win 8388608    OK
+  power.csv        zstd-19-w24    ratio  9.703  c     0.8 MB/s  d    407.0 MB/s  win 16777216   OK
+  power.csv        zstd-19-ldm24  ratio  9.703  c     0.8 MB/s  d    409.3 MB/s  win 16777216   OK
+  power.csv        zstd-22-w24    ratio  9.717  c     0.4 MB/s  d    382.4 MB/s  win 16777216   OK
