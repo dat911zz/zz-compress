@@ -155,3 +155,11 @@ wrote /home/user/zz-compress/results/lzbench_zpaq.csv (16 rows)
 ######## ceiling on silesia.10m ######## 01:30:59
 == [ceiling] silesia.10m (10485760 bytes)
 wrote results/lzbench_ceiling_silesia.csv (24 rows)
+  [saved: ceiling on silesia.10m]
+
+######## pre-filters against the CLI codecs, remaining corpora ######## 01:34:29
+== numeric CSV: column-major rewrite (power.csv, 9 ';'-separated fields)
+  power.csv            -              zstd-1         ratio  6.573  d_raw   419.0  d_e2e   419.0 MB/s  OK
+  power.csv            csvsplit9;     zstd-1         ratio 10.806  d_raw   465.6  d_e2e   180.2 MB/s  OK
+  power.csv            -              zstd-9         ratio  7.643  d_raw   415.2  d_e2e   415.2 MB/s  OK
+  power.csv            csvsplit9;     zstd-9         ratio 12.987  d_raw   523.2  d_e2e   196.8 MB/s  OK

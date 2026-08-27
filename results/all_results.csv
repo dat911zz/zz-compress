@@ -175,6 +175,30 @@ lzbench,ceiling,lzbench_ceiling.csv,power.10m,fastlzma2,1.0.1,fastlzma2 1.0.1 -1
 lzbench,ceiling,lzbench_ceiling.csv,power.10m,lzlib,1.16,lzlib 1.16 -9,9,0,10485760,996730,10.5202,0.7604,0.56,86.96,,,not established,OK,unknown
 lzbench,ceiling,lzbench_ceiling.csv,power.10m,brotli,1.2.0,brotli 1.2.0 -d24 -11,11,0,10485760,1057059,9.9197,0.8065,0.37,351.01,16777216,,lzbench -dNN flag,OK,yes
 lzbench,ceiling,lzbench_ceiling.csv,power.10m,zstd,1.5.7,zstd 1.5.7 -d24 -22,22,0,10485760,1176753,8.9108,0.8978,0.38,667.94,16777216,,lzbench -dNN flag,OK,yes
+lzbench,ceiling_silesia,lzbench_ceiling_silesia.csv,silesia.10m,memcpy,,memcpy,,0,10485760,10485760,1.0,8.0,3602.18,9148.82,,,not established,OK,unknown
+lzbench,ceiling_silesia,lzbench_ceiling_silesia.csv,silesia.10m,xz,5.8.3,xz 5.8.3 -6,6,0,10485760,2971508,3.5288,2.2671,1.14,93.96,,,not established,OK,unknown
+lzbench,ceiling_silesia,lzbench_ceiling_silesia.csv,silesia.10m,xz,5.8.3,xz 5.8.3 -9,9,0,10485760,2970412,3.5301,2.2662,1.06,84.62,,,not established,OK,unknown
+lzbench,ceiling_silesia,lzbench_ceiling_silesia.csv,silesia.10m,lzma,26.01,lzma 26.01 -9,9,0,10485760,2970702,3.5297,2.2665,1.14,66.21,,,not established,OK,unknown
+lzbench,ceiling_silesia,lzbench_ceiling_silesia.csv,silesia.10m,csc,2016-10-13,csc 2016-10-13 -1,1,0,10485760,3258641,3.2178,2.4861,12.10,36.17,,,not established,OK,unknown
+lzbench,ceiling_silesia,lzbench_ceiling_silesia.csv,silesia.10m,csc,2016-10-13,csc 2016-10-13 -5,5,0,10485760,2871074,3.6522,2.1905,2.31,36.46,,,not established,OK,unknown
+lzbench,ceiling_silesia,lzbench_ceiling_silesia.csv,silesia.10m,lzham,1.0,lzham 1.0 -d24 -0,0,0,10485760,4404322,2.3808,3.3602,5.76,119.57,16777216,,lzbench -dNN flag,OK,yes
+lzbench,ceiling_silesia,lzbench_ceiling_silesia.csv,silesia.10m,lzham,1.0,lzham 1.0 -d24 -4,4,0,10485760,2992519,3.504,2.2831,0.80,178.24,16777216,,lzbench -dNN flag,OK,yes
+lzbench,ceiling_silesia,lzbench_ceiling_silesia.csv,silesia.10m,bzip2,1.0.8,bzip2 1.0.8 -9,9,0,10485760,2953802,3.5499,2.2536,10.56,22.72,900000,,block size at -9,OK,yes
+lzbench,ceiling_silesia,lzbench_ceiling_silesia.csv,silesia.10m,bzip3,1.5.3,bzip3 1.5.3 -1,1,0,10485760,2319071,4.5215,1.7693,8.66,0.00,,,not established,FAIL (no decode measured),unknown
+lzbench,ceiling_silesia,lzbench_ceiling_silesia.csv,silesia.10m,bzip3,1.5.3,bzip3 1.5.3 -4,4,0,10485760,2435522,4.3053,1.8582,6.60,6.60,,,not established,OK,unknown
+lzbench,ceiling_silesia,lzbench_ceiling_silesia.csv,silesia.10m,bsc,3.3.12,bsc 3.3.12 -m0 -e2,,0,10485760,2415248,4.3415,1.8427,9.19,11.83,,,not established,OK,unknown
+lzbench,ceiling_silesia,lzbench_ceiling_silesia.csv,silesia.10m,bsc,3.3.12,bsc 3.3.12 -m5 -e1,,0,10485760,2540324,4.1277,1.9381,18.18,7.09,,,not established,OK,unknown
+lzbench,ceiling_silesia,lzbench_ceiling_silesia.csv,silesia.10m,kanzi,2.5.3,kanzi 2.5.3 -1,1,0,10485760,4825017,2.1732,3.6812,96.14,529.82,,,not established,OK,unknown
+lzbench,ceiling_silesia,lzbench_ceiling_silesia.csv,silesia.10m,kanzi,2.5.3,kanzi 2.5.3 -3,3,0,10485760,3334011,3.1451,2.5436,54.37,148.76,,,not established,OK,unknown
+lzbench,ceiling_silesia,lzbench_ceiling_silesia.csv,silesia.10m,kanzi,2.5.3,kanzi 2.5.3 -5,5,0,10485760,2675498,3.9192,2.0412,18.31,46.51,,,not established,OK,unknown
+lzbench,ceiling_silesia,lzbench_ceiling_silesia.csv,silesia.10m,kanzi,2.5.3,kanzi 2.5.3 -7,7,0,10485760,2403233,4.3632,1.8335,8.96,12.70,,,not established,OK,unknown
+lzbench,ceiling_silesia,lzbench_ceiling_silesia.csv,silesia.10m,kanzi,2.5.3,kanzi 2.5.3 -9,9,0,10485760,2285281,4.5884,1.7435,0.96,1.40,,,not established,OK,unknown
+lzbench,ceiling_silesia,lzbench_ceiling_silesia.csv,silesia.10m,ppmd8,26.01,ppmd8 26.01 -4,4,0,10485760,2653527,3.9516,2.0245,8.03,7.01,,,not established,OK,unknown
+lzbench,ceiling_silesia,lzbench_ceiling_silesia.csv,silesia.10m,ppmd8,26.01,ppmd8 26.01 -9,9,0,10485760,2419155,4.3345,1.8457,2.90,2.75,,,not established,OK,unknown
+lzbench,ceiling_silesia,lzbench_ceiling_silesia.csv,silesia.10m,fastlzma2,1.0.1,fastlzma2 1.0.1 -10,10,0,10485760,3000425,3.4948,2.2891,2.96,67.55,,,not established,OK,unknown
+lzbench,ceiling_silesia,lzbench_ceiling_silesia.csv,silesia.10m,lzlib,1.16,lzlib 1.16 -9,9,0,10485760,2967954,3.533,2.2644,1.02,51.34,,,not established,OK,unknown
+lzbench,ceiling_silesia,lzbench_ceiling_silesia.csv,silesia.10m,brotli,1.2.0,brotli 1.2.0 -d24 -11,11,0,10485760,2966937,3.5342,2.2636,0.39,256.49,16777216,,lzbench -dNN flag,OK,yes
+lzbench,ceiling_silesia,lzbench_ceiling_silesia.csv,silesia.10m,zstd,1.5.7,zstd 1.5.7 -d24 -22,22,0,10485760,2989186,3.5079,2.2806,1.17,490.55,16777216,,lzbench -dNN flag,OK,yes
 lzbench,effort,lzbench_effort.csv,enwik8,memcpy,,memcpy,,0,100000000,100000000,1.0,8.0,5880.74,5871.85,,,not established,OK,unknown
 lzbench,effort,lzbench_effort.csv,enwik8,lz4hc,1.10.0,lz4hc 1.10.0 -12,12,0,100000000,41913140,2.3859,3.3531,12.31,1734.04,65536,,format: 16-bit offset,OK,yes
 lzbench,effort,lzbench_effort.csv,enwik8,zstd,1.5.7,zstd 1.5.7 -17,17,0,100000000,27703477,3.6097,2.2163,1.43,416.60,8388608,,zstd --show-default-cparams,OK,yes
@@ -1115,6 +1139,22 @@ lzbench,samples,lzbench_samples_b16384.csv,silesia.10m,libdeflate,1.25,libdeflat
 lzbench,samples,lzbench_samples_b16384.csv,silesia.10m,libdeflate,1.25,libdeflate 1.25 -6,6,16384,10485760,4005967,2.6175,3.0563,44.61,607.33,32768,,block size 16384 KiB,OK,yes
 lzbench,samples,lzbench_samples_b16384.csv,silesia.10m,libdeflate,1.25,libdeflate 1.25 -12,12,16384,10485760,3823732,2.7423,2.9173,4.35,669.06,32768,,block size 16384 KiB,OK,yes
 lzbench,samples,lzbench_samples_b16384.csv,silesia.10m,zlib-ng,2.3.3,zlib-ng 2.3.3 -6,6,16384,10485760,4045487,2.592,3.0865,37.74,329.51,32768,,block size 16384 KiB,OK,yes
+lzbench,zpaq,lzbench_zpaq.csv,enwik8.10m,memcpy,,memcpy,,0,10485760,10485760,1.0,8.0,3872.42,4325.51,,,not established,OK,unknown
+lzbench,zpaq,lzbench_zpaq.csv,enwik8.10m,zpaq,7.15,zpaq 7.15 -1,1,0,10485760,3780521,2.7736,2.8843,13.98,59.46,,,not established,OK,unknown
+lzbench,zpaq,lzbench_zpaq.csv,enwik8.10m,zpaq,7.15,zpaq 7.15 -3,3,0,10485760,3163788,3.3143,2.4138,2.21,5.03,,,not established,OK,unknown
+lzbench,zpaq,lzbench_zpaq.csv,enwik8.10m,zpaq,7.15,zpaq 7.15 -5,5,0,10485760,2187364,4.7938,1.6688,0.31,0.31,,,not established,OK,unknown
+lzbench,zpaq,lzbench_zpaq.csv,gharchive.10m,memcpy,,memcpy,,0,10485760,10485760,1.0,8.0,3432.48,3410.85,,,not established,OK,unknown
+lzbench,zpaq,lzbench_zpaq.csv,gharchive.10m,zpaq,7.15,zpaq 7.15 -1,1,0,10485760,1106920,9.4729,0.8445,26.88,99.35,,,not established,OK,unknown
+lzbench,zpaq,lzbench_zpaq.csv,gharchive.10m,zpaq,7.15,zpaq 7.15 -3,3,0,10485760,857872,12.223,0.6545,4.74,15.62,,,not established,OK,unknown
+lzbench,zpaq,lzbench_zpaq.csv,gharchive.10m,zpaq,7.15,zpaq 7.15 -5,5,0,10485760,580463,18.0645,0.4429,0.36,0.37,,,not established,OK,unknown
+lzbench,zpaq,lzbench_zpaq.csv,power.10m,memcpy,,memcpy,,0,10485760,10485760,1.0,8.0,3562.67,4385.19,,,not established,OK,unknown
+lzbench,zpaq,lzbench_zpaq.csv,power.10m,zpaq,7.15,zpaq 7.15 -1,1,0,10485760,2033489,5.1565,1.5514,26.84,76.48,,,not established,OK,unknown
+lzbench,zpaq,lzbench_zpaq.csv,power.10m,zpaq,7.15,zpaq 7.15 -3,3,0,10485760,1331252,7.8766,1.0157,3.91,10.84,,,not established,OK,unknown
+lzbench,zpaq,lzbench_zpaq.csv,power.10m,zpaq,7.15,zpaq 7.15 -5,5,0,10485760,623787,16.8098,0.4759,0.33,0.32,,,not established,OK,unknown
+lzbench,zpaq,lzbench_zpaq.csv,silesia.10m,memcpy,,memcpy,,0,10485760,10485760,1.0,8.0,3456.23,4347.82,,,not established,OK,unknown
+lzbench,zpaq,lzbench_zpaq.csv,silesia.10m,zpaq,7.15,zpaq 7.15 -1,1,0,10485760,3999568,2.6217,3.0514,14.14,56.62,,,not established,OK,unknown
+lzbench,zpaq,lzbench_zpaq.csv,silesia.10m,zpaq,7.15,zpaq 7.15 -3,3,0,10485760,3281422,3.1955,2.5035,2.06,4.39,,,not established,OK,unknown
+lzbench,zpaq,lzbench_zpaq.csv,silesia.10m,zpaq,7.15,zpaq 7.15 -5,5,0,10485760,2280986,4.597,1.7403,0.31,0.31,,,not established,OK,unknown
 cli,cli,baseline_cli.csv,enwik8,lz4,,lz4-1,,0,100000000,57285984,1.7456,4.5829,247.9,569.8,4194304,,read back from the container,OK,yes
 cli,cli,baseline_cli.csv,enwik8,lz4,,lz4-12,,0,100000000,41987997,2.3816,3.3590,11.7,587.0,4194304,,read back from the container,OK,yes
 cli,cli,baseline_cli.csv,enwik8,zstd,,zstd-1,,0,100000000,40678705,2.4583,3.2543,171.2,525.1,524288,,read back from the container,OK,yes

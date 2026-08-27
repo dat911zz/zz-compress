@@ -109,9 +109,9 @@ _source: `results/all_results.csv` (within the 16 MiB decoder budget)_
 | **≥ 1 500** | `zxc 0.13.2 -7` | 2.686 | 2.979 | 1 626 |
 | **≥ 1 000** | `zxc 0.13.2 -7` | 2.686 | 2.979 | 1 626 |
 | **≥ 700** | `zxc 0.13.2 -7` | 2.686 | 2.979 | 1 626 |
-| **≥ 400** | `zstd 1.5.7 -7` | 3.005 | 2.662 | 453 |
-| **≥ 200** | `zstd 1.5.7 -19` | 3.507 | 2.281 | 356 |
-| **any speed** | `zstd 1.5.7 -19` | 3.507 | 2.281 | 356 |
+| **≥ 400** | `zstd 1.5.7 -d24 -22` | 3.508 | 2.281 | 491 |
+| **≥ 200** | `brotli 1.2.0 -d24 -11` | 3.534 | 2.264 | 256 |
+| **any speed** | `bzip2 1.0.8 -9` | 3.550 | 2.254 | 23 |
 
 
 ## Pareto frontier within budget
@@ -373,12 +373,8 @@ _source: `results/preprocess.csv`. The throughput columns here are what a shell 
 
 | file | filter | codec | ratio unfiltered | ratio filtered | gain | pipeline MB/s unfiltered | pipeline MB/s filtered | round trip |
 |---|---|---|--:|--:|--:|--:|--:|:-:|
-| power.csv | `csvsplit 9 ;` | `brotli-11-w24` | 10.371 | **18.162** | +75% | 322 | 154 | OK |
-| power.csv | `csvsplit 9 ;` | `xz-9e-d16m` | 11.054 | **18.948** | +71% | 100 | 108 | OK |
-| power.csv | `csvsplit 9 ;` | `zstd-1` | 6.573 | **10.806** | +64% | 397 | 171 | OK |
-| power.csv | `csvsplit 9 ;` | `zstd-19-w24` | 9.703 | **17.119** | +76% | 360 | 174 | OK |
-| power.csv | `csvsplit 9 ;` | `zstd-22-w24` | 9.717 | **17.240** | +77% | 331 | 175 | OK |
-| power.csv | `csvsplit 9 ;` | `zstd-9` | 7.643 | **12.987** | +70% | 397 | 176 | OK |
+| power.csv | `csvsplit 9 ;` | `zstd-1` | 6.573 | **10.806** | +64% | 419 | 180 | OK |
+| power.csv | `csvsplit 9 ;` | `zstd-9` | 7.643 | **12.987** | +70% | 415 | 197 | OK |
 
 
 ## Trained dictionaries, by block size
@@ -485,10 +481,10 @@ _source: `results/all_results.csv`, ceiling runs on 10 MiB samples_
 
 | corpus | strongest coder measured | its ratio | its decode MB/s | best at ≥ 1 GB/s | ratio | % of ceiling | decode speed-up |
 |---|---|--:|--:|---|--:|--:|--:|
-| enwik8 (10 MiB) | `kanzi -9` | 4.763 | 1.13 | `zxc -7` | 2.690 | **56%** | 1 305x |
-| gharchive (10 MiB) | `kanzi -9` | 17.265 | 1.62 | `zstd -d24 -22` | 13.460 | **78%** | 1 094x |
-| power (10 MiB) | `kanzi -9` | 15.277 | 1.50 | `libdeflate -12` | 7.488 | **49%** | 808x |
-| silesia (10 MiB) | `zstd -19` | 3.507 | 356.32 | `zxc -7` | 2.686 | **77%** | 5x |
+| enwik8 (10 MiB) | `zpaq -5` | 4.794 | 0.31 | `zxc -7` | 2.690 | **56%** | 4 755x |
+| gharchive (10 MiB) | `zpaq -5` | 18.064 | 0.37 | `zstd -d24 -22` | 13.460 | **75%** | 4 788x |
+| power (10 MiB) | `zpaq -5` | 16.810 | 0.32 | `libdeflate -12` | 7.488 | **45%** | 3 789x |
+| silesia (10 MiB) | `zpaq -5` | 4.597 | 0.31 | `zxc -7` | 2.686 | **58%** | 5 246x |
 
 
 ## Parallel decode of independent blocks
@@ -617,6 +613,7 @@ _source: `results/baseline_cli.csv`. Whole-process wall clock on tmpfs with SHA-
 | enwik8.10m | `bzip3 -1` | FAIL (no decode measured) |
 | gharchive.10m | `bzip3 -1` | FAIL (no decode measured) |
 | power.10m | `bzip3 -1` | FAIL (no decode measured) |
+| silesia.10m | `bzip3 -1` | FAIL (no decode measured) |
 
 Messages recorded by the benchmark itself (`results/roundtrip_failures.txt`):
 

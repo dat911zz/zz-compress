@@ -560,30 +560,36 @@ The real ceiling is measured, not derived, and it is in the next section.
 
 ### 6.4 The measured ceiling
 
-The ceiling is measured, not derived: the strongest coders available were run on
-the same 10 MiB samples as the frontier they are compared with, since ratio
-depends on input size. Full table in **`report/tables.md` → "Distance to the
-empirical ceiling"**; the shape of it:
+The ceiling is measured, not derived. The strongest coders available were run on
+10 MiB samples — they decode at a fraction of a MB/s, so nothing larger is
+practical — and the frontier they are compared against is measured on those same
+samples, because ratio depends on input size. Full table in **`report/tables.md`
+→ "Distance to the empirical ceiling"**.
 
-**A decoder held to 1 GB/s reaches roughly half to four fifths of the ratio the
-strongest coder achieves, and runs about a thousand times faster.** On the event
-log it reaches 78%; on dense text 56%; on the numeric CSV 49%.
+The strongest coder on every corpus is `zpaq -5`, and the shape of the answer:
 
-The speed column is the part worth sitting with. `kanzi -9` decodes at
-**1.13 MB/s** on enwik8. That is not a tuning failure — it is what §6.1 predicts.
-Its decoder has to rebuild the same probability distribution the encoder used for
-every symbol, in order, which means running the model. An LZ decoder runs no
-model at all, and the ~1300× difference is the price of that difference in kind.
+**A decoder held to 1 GB/s reaches roughly half to three quarters of the ratio
+`zpaq -5` achieves, and runs several thousand times faster.**
 
-So the honest answer to "how much is left on the table" is: between a fifth and a
-half of the ratio, and it is not reachable at any decode speed remotely near the
-target. Nothing in the asymmetric toolbox closes it, because everything in that
-toolbox works by moving cost to the encoder, and the cost in question is on the
+The speed column is the part worth sitting with. `zpaq -5` decodes at **0.31 MB/s**
+on enwik8. Decompressing a single gigabyte would take an hour. That is not a
+tuning failure — it is what §6.1 predicts: its decoder has to rebuild the same
+probability distribution the encoder used for every symbol, in order, which means
+running the model. An LZ decoder runs no model at all, and the four-thousand-fold
+difference is the price of that difference in kind.
+
+So the honest answer to "how much is left on the table" is: between a quarter and
+a half of the ratio, and it is not reachable at any decode speed remotely near
+the target. Nothing in the asymmetric toolbox closes that gap, because everything
+in that toolbox works by moving cost to the encoder, and this cost sits on the
 decoder by construction.
 
-What *is* reachable is covered in §4.3 and §4.5: a cheap invertible pre-filter
-and a well-chosen block size move the frontier itself, and on structured data
-they are worth more than any codec swap.
+What *is* reachable is covered in §4.3 and §4.5: a cheap invertible pre-filter and
+a well-chosen block size move the frontier itself, and on structured data they are
+worth more than any codec swap. On the numeric CSV, where the fast frontier
+reaches the smallest share of the ceiling, the columnar rewrite closes a large
+part of that distance — at a throughput cost, but a much smaller one than the
+context-mixing coders demand.
 
 ## 7. What would change these recommendations
 
