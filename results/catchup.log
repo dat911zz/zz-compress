@@ -2,3 +2,4 @@
 ######## effort tier, remaining corpora ######## 23:46:49
 == [effort] power.csv (104857600 bytes)
 == [effort] silesia.tar (104857600 bytes)
+wrote results/lzbench_effort_rest.csv (36 rows)

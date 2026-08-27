@@ -17,3 +17,21 @@ brotli 1.2.0 -d24 -9,5.40,390.33,104857600,14108247,13.45,/home/user/zz-compress
 brotli 1.2.0 -d24 -11,0.36,389.81,104857600,10105243,9.64,/home/user/zz-compress/data/corpus/power.csv
 openzl 0.2.3 -p serial,177.35,338.50,104857600,19984168,19.06,/home/user/zz-compress/data/corpus/power.csv
 openzl 0.2.3 'zstd' -19,0.98,695.46,104857600,10530124,10.04,/home/user/zz-compress/data/corpus/power.csv
+memcpy,4589.53,5036.68,104857600,104857600,100.00,/home/user/zz-compress/data/corpus/silesia.tar
+lz4hc 1.10.0 -12,6.76,2486.13,104857600,34188324,32.60,/home/user/zz-compress/data/corpus/silesia.tar
+zstd 1.5.7 -17,3.02,699.13,104857600,23485334,22.40,/home/user/zz-compress/data/corpus/silesia.tar
+zstd 1.5.7 -19,1.83,647.96,104857600,22668801,21.62,/home/user/zz-compress/data/corpus/silesia.tar
+zstd 1.5.7 -22,1.14,622.53,104857600,22413062,21.37,/home/user/zz-compress/data/corpus/silesia.tar
+zstd 1.5.7 -d24 -16,3.66,753.70,104857600,24107987,22.99,/home/user/zz-compress/data/corpus/silesia.tar
+zstd 1.5.7 -d24 -19,1.83,602.55,104857600,22668801,21.62,/home/user/zz-compress/data/corpus/silesia.tar
+zstd 1.5.7 -d24 -22,1.32,602.50,104857600,22567702,21.52,/home/user/zz-compress/data/corpus/silesia.tar
+zstd 1.5.7 --long -d24 -19,1.45,526.93,104857600,22526759,21.48,/home/user/zz-compress/data/corpus/silesia.tar
+zstd 1.5.7 --long -d24 -22,1.21,551.98,104857600,22558669,21.51,/home/user/zz-compress/data/corpus/silesia.tar
+zstd 1.5.7 -d22 -19,2.03,689.27,104857600,23032743,21.97,/home/user/zz-compress/data/corpus/silesia.tar
+zstd 1.5.7 -d22 -22,1.59,659.03,104857600,23011540,21.95,/home/user/zz-compress/data/corpus/silesia.tar
+brotli 1.2.0 -d22 -9,5.74,341.89,104857600,24337037,23.21,/home/user/zz-compress/data/corpus/silesia.tar
+brotli 1.2.0 -d22 -11,0.35,269.59,104857600,21379944,20.39,/home/user/zz-compress/data/corpus/silesia.tar
+brotli 1.2.0 -d24 -9,2.06,272.83,104857600,24253147,23.13,/home/user/zz-compress/data/corpus/silesia.tar
+brotli 1.2.0 -d24 -11,0.32,234.07,104857600,21086399,20.11,/home/user/zz-compress/data/corpus/silesia.tar
+openzl 0.2.3 -p serial,177.65,362.19,104857600,33670169,32.11,/home/user/zz-compress/data/corpus/silesia.tar
+openzl 0.2.3 'zstd' -19,1.59,573.36,104857600,22668830,21.62,/home/user/zz-compress/data/corpus/silesia.tar
