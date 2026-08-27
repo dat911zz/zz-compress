@@ -267,3 +267,4 @@ wrote /home/user/zz-compress/results/baseline_cli.csv (40 rows)
 
 ######## build-flag check: does -march=native move anything? ######## 04:12:55
 == rebuilding with -march=native
+wrote /home/user/zz-compress/results/march_native.csv (44 rows); default binary restored

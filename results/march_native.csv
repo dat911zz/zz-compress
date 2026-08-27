@@ -1,0 +1,45 @@
+build,Compressor name,Compression speed,Decompression speed,Original size,Compressed size,Ratio,Filename
+default,memcpy,5518.68,5529.94,100000000,100000000,100.00,/home/user/zz-compress/data/corpus/enwik8
+default,lz4 1.10.0,345.13,1967.53,100000000,57262281,57.26,/home/user/zz-compress/data/corpus/enwik8
+default,lz4hc 1.10.0 -9,26.98,1749.94,100000000,42203094,42.20,/home/user/zz-compress/data/corpus/enwik8
+default,lizard 2.1 -12,96.16,1225.96,100000000,46583164,46.58,/home/user/zz-compress/data/corpus/enwik8
+default,lizard 2.1 -22,65.11,814.65,100000000,48124401,48.12,/home/user/zz-compress/data/corpus/enwik8
+default,zstd 1.5.7 -1,243.27,848.71,100000000,40662735,40.66,/home/user/zz-compress/data/corpus/enwik8
+default,zstd 1.5.7 -3,121.16,428.02,100000000,35419425,35.42,/home/user/zz-compress/data/corpus/enwik8
+default,zstd 1.5.7 -9,22.41,364.31,100000000,31076602,31.08,/home/user/zz-compress/data/corpus/enwik8
+default,zstd 1.5.7 -19,1.02,293.06,100000000,26936936,26.94,/home/user/zz-compress/data/corpus/enwik8
+default,libdeflate 1.25 -6,51.74,542.37,100000000,36589922,36.59,/home/user/zz-compress/data/corpus/enwik8
+default,brotli 1.2.0 -d22 -9,3.74,223.09,100000000,29473899,29.47,/home/user/zz-compress/data/corpus/enwik8
+default,memcpy,5289.51,5325.27,104857600,104857600,100.00,/home/user/zz-compress/data/corpus/silesia.tar
+default,lz4 1.10.0,498.79,2205.60,104857600,43825120,41.79,/home/user/zz-compress/data/corpus/silesia.tar
+default,lz4hc 1.10.0 -9,24.59,2297.58,104857600,34421567,32.83,/home/user/zz-compress/data/corpus/silesia.tar
+default,lizard 2.1 -12,120.28,1473.17,104857600,38446013,36.66,/home/user/zz-compress/data/corpus/silesia.tar
+default,lizard 2.1 -22,101.56,1033.02,104857600,36533011,34.84,/home/user/zz-compress/data/corpus/silesia.tar
+default,zstd 1.5.7 -1,308.53,819.50,104857600,30860767,29.43,/home/user/zz-compress/data/corpus/silesia.tar
+default,zstd 1.5.7 -3,176.82,626.83,104857600,28265322,26.96,/home/user/zz-compress/data/corpus/silesia.tar
+default,zstd 1.5.7 -9,38.28,588.45,104857600,25503113,24.32,/home/user/zz-compress/data/corpus/silesia.tar
+default,zstd 1.5.7 -19,1.57,477.98,104857600,22668801,21.62,/home/user/zz-compress/data/corpus/silesia.tar
+default,libdeflate 1.25 -6,71.21,734.61,104857600,29396556,28.03,/home/user/zz-compress/data/corpus/silesia.tar
+default,brotli 1.2.0 -d22 -9,5.45,307.82,104857600,24337037,23.21,/home/user/zz-compress/data/corpus/silesia.tar
+native,memcpy,5342.86,5543.35,100000000,100000000,100.00,/home/user/zz-compress/data/corpus/enwik8
+native,lz4 1.10.0,312.23,1932.05,100000000,57262281,57.26,/home/user/zz-compress/data/corpus/enwik8
+native,lz4hc 1.10.0 -9,24.59,1718.41,100000000,42203094,42.20,/home/user/zz-compress/data/corpus/enwik8
+native,lizard 2.1 -12,88.68,1076.79,100000000,46583164,46.58,/home/user/zz-compress/data/corpus/enwik8
+native,lizard 2.1 -22,64.20,698.55,100000000,48124401,48.12,/home/user/zz-compress/data/corpus/enwik8
+native,zstd 1.5.7 -1,211.80,693.18,100000000,40662735,40.66,/home/user/zz-compress/data/corpus/enwik8
+native,zstd 1.5.7 -3,104.81,404.67,100000000,35419425,35.42,/home/user/zz-compress/data/corpus/enwik8
+native,zstd 1.5.7 -9,21.46,336.43,100000000,31076602,31.08,/home/user/zz-compress/data/corpus/enwik8
+native,zstd 1.5.7 -19,1.10,324.20,100000000,26936936,26.94,/home/user/zz-compress/data/corpus/enwik8
+native,libdeflate 1.25 -6,55.40,559.12,100000000,36589922,36.59,/home/user/zz-compress/data/corpus/enwik8
+native,brotli 1.2.0 -d22 -9,4.14,275.58,100000000,29473899,29.47,/home/user/zz-compress/data/corpus/enwik8
+native,memcpy,5405.98,5649.91,104857600,104857600,100.00,/home/user/zz-compress/data/corpus/silesia.tar
+native,lz4 1.10.0,519.06,2430.81,104857600,43825120,41.79,/home/user/zz-compress/data/corpus/silesia.tar
+native,lz4hc 1.10.0 -9,26.33,2491.64,104857600,34421567,32.83,/home/user/zz-compress/data/corpus/silesia.tar
+native,lizard 2.1 -12,131.53,1684.34,104857600,38446013,36.66,/home/user/zz-compress/data/corpus/silesia.tar
+native,lizard 2.1 -22,114.59,1179.83,104857600,36533011,34.84,/home/user/zz-compress/data/corpus/silesia.tar
+native,zstd 1.5.7 -1,322.83,935.72,104857600,30860767,29.43,/home/user/zz-compress/data/corpus/silesia.tar
+native,zstd 1.5.7 -3,179.19,709.44,104857600,28265322,26.96,/home/user/zz-compress/data/corpus/silesia.tar
+native,zstd 1.5.7 -9,41.64,702.42,104857600,25503113,24.32,/home/user/zz-compress/data/corpus/silesia.tar
+native,zstd 1.5.7 -19,1.66,515.56,104857600,22668801,21.62,/home/user/zz-compress/data/corpus/silesia.tar
+native,libdeflate 1.25 -6,80.02,755.55,104857600,29396556,28.03,/home/user/zz-compress/data/corpus/silesia.tar
+native,brotli 1.2.0 -d22 -9,5.85,336.74,104857600,24337037,23.21,/home/user/zz-compress/data/corpus/silesia.tar
