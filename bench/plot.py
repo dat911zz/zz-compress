@@ -379,7 +379,11 @@ def draw_prefilter(csv_path, outdir, mode, target_mbs=1000.0):
         leg.get_frame().set_edgecolor(t["grid"])
         for txt in leg.get_texts():
             txt.set_color(t["ink2"])
-    fig.suptitle("A cheap pre-filter can raise ratio and throughput at once",
+    # The title has to survive all three panels. An earlier one claimed the
+    # filter wins on both axes, which is true of the image and false of the star
+    # catalogue -- where the unfiltered points sit above the filtered ones.
+    fig.suptitle("A pre-filter can win on both axes, or lose on both — "
+                 "which one is a property of the data",
                  color=t["ink"], fontsize=12, x=0.01, ha="left")
     fig.tight_layout(rect=(0, 0, 1, 0.94))
     out = pathlib.Path(outdir) / f"prefilter_{mode}.png"
