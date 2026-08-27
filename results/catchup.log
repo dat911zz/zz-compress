@@ -150,3 +150,7 @@ verify: all checks passed
 == [zpaq] power.10m (10485760 bytes)
 == [zpaq] silesia.10m (10485760 bytes)
 wrote /home/user/zz-compress/results/lzbench_zpaq.csv (16 rows)
+  [saved: zpaq ceiling]
+
+######## ceiling on silesia.10m ######## 01:30:59
+== [ceiling] silesia.10m (10485760 bytes)
