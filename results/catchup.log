@@ -47,3 +47,15 @@ wrote results/lzbench_effort_rest.csv (36 rows)
   L19  2 threads     643.1 MB/s aggregate  (1.84x)  OK
   L19  4 threads    1014.1 MB/s aggregate  (2.91x)  OK
 wrote /home/user/zz-compress/results/parallel_decode.csv (36 rows)
+  [saved: parallel decode]
+
+######## pre-filter throughput on the real corpora ######## 00:57:53
+  power.csv        cat                  5395.2 MB/s  (shell pipeline ceiling)
+  enwik8           cat                  5348.5 MB/s  (shell pipeline ceiling)
+  power.csv        csvsplit 9 ;       forward    143.1 MB/s   inverse    750.8 MB/s   OK
+  silesia-sao      shuffle 4          forward    737.5 MB/s   inverse   2235.6 MB/s   OK
+  silesia-sao      delta 4            forward   9485.3 MB/s   inverse   1444.4 MB/s   OK
+  silesia-sao      xor 4              forward   8551.8 MB/s   inverse   1234.5 MB/s   OK
+  silesia-x-ray    shuffle 2          forward   1046.0 MB/s   inverse   1923.5 MB/s   OK
+  silesia-x-ray    delta 2            forward  11606.5 MB/s   inverse    945.3 MB/s   OK
+wrote /home/user/zz-compress/results/filter_speed.csv (14 rows)

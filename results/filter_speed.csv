@@ -1,0 +1,15 @@
+file,bytes,direction,op,args,mbs,roundtrip
+power.csv,104857600,reference,cat,"stdin to /dev/null",5395.2,n/a
+enwik8,100000000,reference,cat,"stdin to /dev/null",5348.5,n/a
+power.csv,104857600,forward,csvsplit,"9 ;",143.1,OK
+power.csv,104857600,inverse,csvjoin,";",750.8,OK
+silesia-sao,7251944,forward,shuffle,"4",737.5,OK
+silesia-sao,7251944,inverse,unshuffle,"4",2235.6,OK
+silesia-sao,7251944,forward,delta,"4",9485.3,OK
+silesia-sao,7251944,inverse,undelta,"4",1444.4,OK
+silesia-sao,7251944,forward,xor,"4",8551.8,OK
+silesia-sao,7251944,inverse,unxor,"4",1234.5,OK
+silesia-x-ray,8474240,forward,shuffle,"2",1046.0,OK
+silesia-x-ray,8474240,inverse,unshuffle,"2",1923.5,OK
+silesia-x-ray,8474240,forward,delta,"2",11606.5,OK
+silesia-x-ray,8474240,inverse,undelta,"2",945.3,OK
