@@ -373,7 +373,10 @@ _source: `results/preprocess.csv`. The throughput columns here are what a shell 
 
 | file | filter | codec | ratio unfiltered | ratio filtered | gain | pipeline MB/s unfiltered | pipeline MB/s filtered | round trip |
 |---|---|---|--:|--:|--:|--:|--:|:-:|
+| power.csv | `csvsplit 9 ;` | `brotli-11-w24` | 10.371 | **18.162** | +75% | 339 | 160 | OK |
 | power.csv | `csvsplit 9 ;` | `zstd-1` | 6.573 | **10.806** | +64% | 419 | 180 | OK |
+| power.csv | `csvsplit 9 ;` | `zstd-19-w24` | 9.703 | **17.119** | +76% | 368 | 179 | OK |
+| power.csv | `csvsplit 9 ;` | `zstd-22-w24` | 9.717 | **17.240** | +77% | 307 | 173 | OK |
 | power.csv | `csvsplit 9 ;` | `zstd-9` | 7.643 | **12.987** | +70% | 415 | 197 | OK |
 
 
