@@ -63,3 +63,14 @@ wrote /home/user/zz-compress/results/filter_speed.csv (14 rows)
 
 ######## pre-filters with the fast codecs ######## 00:58:07
 == power.csv  filter='none'  inverse=n/a MB/s
+== power.csv  filter='csvsplit 9 ;'  inverse=774.0 MB/s
+== silesia-sao  filter='none'  inverse=n/a MB/s
+== silesia-sao  filter='shuffle 4'  inverse=2379.4 MB/s
+== silesia-sao  filter='delta 4'  inverse=1399.5 MB/s
+== silesia-x-ray  filter='none'  inverse=n/a MB/s
+== silesia-x-ray  filter='shuffle 2'  inverse=2076.8 MB/s
+== silesia-x-ray  filter='delta 2'  inverse=981.6 MB/s
+== silesia-x-ray  filter='delta 2+shuffle 2'  inverse=631.9 MB/s
+== silesia-sao  filter='delta 4+shuffle 4'  inverse=807.2 MB/s
+== gharchive.ndjson  filter='none'  inverse=n/a MB/s
+wrote /home/user/zz-compress/results/prefilter_fast.csv (242 rows)
