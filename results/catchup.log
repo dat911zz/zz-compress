@@ -3,3 +3,47 @@
 == [effort] power.csv (104857600 bytes)
 == [effort] silesia.tar (104857600 bytes)
 wrote results/lzbench_effort_rest.csv (36 rows)
+  [saved: effort tier, power.csv and silesia.tar]
+
+######## parallel decode of independent blocks -- whole-machine throughput ######## 00:51:33
+== enwik8  100000000 bytes in 6 x 16384KiB blocks
+  L1   1 thread      483.6 MB/s aggregate  (1.00x)  OK
+  L1   2 threads     692.0 MB/s aggregate  (1.43x)  OK
+  L1   4 threads    1133.9 MB/s aggregate  (2.34x)  OK
+  L9   1 thread      365.2 MB/s aggregate  (1.00x)  OK
+  L9   2 threads     730.8 MB/s aggregate  (2.00x)  OK
+  L9   4 threads     838.7 MB/s aggregate  (2.30x)  OK
+  L19  1 thread      242.2 MB/s aggregate  (1.00x)  OK
+  L19  2 threads     522.4 MB/s aggregate  (2.16x)  OK
+  L19  4 threads     660.7 MB/s aggregate  (2.73x)  OK
+== gharchive.ndjson  104857600 bytes in 7 x 16384KiB blocks
+  L1   1 thread      768.6 MB/s aggregate  (1.00x)  OK
+  L1   2 threads    1380.4 MB/s aggregate  (1.80x)  OK
+  L1   4 threads    1716.3 MB/s aggregate  (2.23x)  OK
+  L9   1 thread      649.4 MB/s aggregate  (1.00x)  OK
+  L9   2 threads    1302.7 MB/s aggregate  (2.01x)  OK
+  L9   4 threads    1791.6 MB/s aggregate  (2.76x)  OK
+  L19  1 thread      589.2 MB/s aggregate  (1.00x)  OK
+  L19  2 threads    1016.6 MB/s aggregate  (1.73x)  OK
+  L19  4 threads    1525.3 MB/s aggregate  (2.59x)  OK
+== power.csv  104857600 bytes in 7 x 16384KiB blocks
+  L1   1 thread      449.7 MB/s aggregate  (1.00x)  OK
+  L1   2 threads     863.6 MB/s aggregate  (1.92x)  OK
+  L1   4 threads    1213.2 MB/s aggregate  (2.70x)  OK
+  L9   1 thread      461.7 MB/s aggregate  (1.00x)  OK
+  L9   2 threads     909.7 MB/s aggregate  (1.97x)  OK
+  L9   4 threads    1296.6 MB/s aggregate  (2.81x)  OK
+  L19  1 thread      341.7 MB/s aggregate  (1.00x)  OK
+  L19  2 threads     746.5 MB/s aggregate  (2.18x)  OK
+  L19  4 threads    1050.4 MB/s aggregate  (3.07x)  OK
+== silesia.tar  104857600 bytes in 7 x 16384KiB blocks
+  L1   1 thread      523.4 MB/s aggregate  (1.00x)  OK
+  L1   2 threads     998.2 MB/s aggregate  (1.91x)  OK
+  L1   4 threads    1386.3 MB/s aggregate  (2.65x)  OK
+  L9   1 thread      478.7 MB/s aggregate  (1.00x)  OK
+  L9   2 threads     837.7 MB/s aggregate  (1.75x)  OK
+  L9   4 threads    1190.3 MB/s aggregate  (2.49x)  OK
+  L19  1 thread      348.9 MB/s aggregate  (1.00x)  OK
+  L19  2 threads     643.1 MB/s aggregate  (1.84x)  OK
+  L19  4 threads    1014.1 MB/s aggregate  (2.91x)  OK
+wrote /home/user/zz-compress/results/parallel_decode.csv (36 rows)
