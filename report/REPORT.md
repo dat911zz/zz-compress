@@ -404,6 +404,36 @@ So the deployment shape falls out of the measurements rather than being a
 judgement call: take 16 MiB blocks, get the memory bound and parallel decode for
 free, and reach for a dictionary only if something forces the blocks smaller.
 
+### 4.6 If the requirement is whole-machine throughput, the answer changes
+
+The floor in the brief is per core. Because 16 MiB blocks are independently
+decodable at almost no cost in ratio (§4.5), the obvious alternative is to decode
+several at once and count the aggregate. Measured directly — one process per
+block, N at a time, which is how it would be built (`results/parallel_decode.csv`,
+`report/tables.md` → "Parallel decode of independent blocks"):
+
+**Aggregate decode scales 2.2–2.8× on four cores.** Not 4×: memory bandwidth
+binds, and a 100 MiB stream is only six or seven blocks at this size, so the last
+thread finishes alone. What that buys is a different set of options. On enwik8,
+`zstd -1` goes from 484 MB/s on one core to **1 134 MB/s across four** — clearing
+the target as a whole-machine figure on the corpus where no single core could. On
+the event log `zstd -9` reaches 1 792 MB/s aggregate.
+
+These are process-inclusive numbers: each block is a separate `zstd` invocation,
+fork and exec included, which is why the single-thread column sits below the
+in-memory figures elsewhere in this report. That is the honest number for the
+arrangement described, and it is the one to compare against a whole-machine
+requirement.
+
+The practical consequence for §5: if the real constraint is Gb/s across the
+machine rather than MB/s per core, divide the target by the core count before
+reading the recommendation tables, and expect roughly 2.5× rather than N×.
+
+Note that lzbench's own `-T` thread pool is *not* the source of these figures and
+should not be used for this question — it engages only for codecs carrying
+`BENCH_POOL_MT` and moved compression only. Its flat decode series is kept in
+`report/tables.md` under a heading that says so.
+
 ## 5. Recommended configurations
 
 The concrete configurations, with the command to run each, are generated into

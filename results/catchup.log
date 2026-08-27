@@ -142,3 +142,7 @@ brotli -q 11 -w 22 -c < in > out   /   brotli -dc < in > out
   ok    report/tables.md matches what results/ generates
 
 verify: all checks passed
+  [saved: regenerate tables and figures]
+
+######## zpaq context-mixing ceiling, 10 MiB samples ######## 01:26:16
+== [zpaq] enwik8.10m (10485760 bytes)
