@@ -705,7 +705,28 @@ ERROR in bzip3: decompressed size mismatch in_bytes[10485760] != out_bytes[94371
 
 _source: `results/march_native.csv`. Every primary figure in this study comes from the portable `-O3` build that upstream lzbench ships._
 
-_(results/march_native.csv not present)_
+| file | codec | decode MB/s (-O3) | decode MB/s (+ -march=native) | change |
+|---|---|--:|--:|--:|
+| enwik8 | `brotli 1.2.0 -d22 -9` | 223 | 276 | +23.5% |
+| enwik8 | `libdeflate 1.25 -6` | 542 | 559 | +3.1% |
+| enwik8 | `lizard 2.1 -12` | 1 226 | 1 077 | -12.2% |
+| enwik8 | `lizard 2.1 -22` | 815 | 699 | -14.3% |
+| enwik8 | `lz4 1.10.0` | 1 968 | 1 932 | -1.8% |
+| enwik8 | `lz4hc 1.10.0 -9` | 1 750 | 1 718 | -1.8% |
+| enwik8 | `zstd 1.5.7 -1` | 849 | 693 | -18.3% |
+| enwik8 | `zstd 1.5.7 -19` | 293 | 324 | +10.6% |
+| enwik8 | `zstd 1.5.7 -3` | 428 | 405 | -5.5% |
+| enwik8 | `zstd 1.5.7 -9` | 364 | 336 | -7.7% |
+| silesia.tar | `brotli 1.2.0 -d22 -9` | 308 | 337 | +9.4% |
+| silesia.tar | `libdeflate 1.25 -6` | 735 | 756 | +2.9% |
+| silesia.tar | `lizard 2.1 -12` | 1 473 | 1 684 | +14.3% |
+| silesia.tar | `lizard 2.1 -22` | 1 033 | 1 180 | +14.2% |
+| silesia.tar | `lz4 1.10.0` | 2 206 | 2 431 | +10.2% |
+| silesia.tar | `lz4hc 1.10.0 -9` | 2 298 | 2 492 | +8.4% |
+| silesia.tar | `zstd 1.5.7 -1` | 820 | 936 | +14.2% |
+| silesia.tar | `zstd 1.5.7 -19` | 478 | 516 | +7.9% |
+| silesia.tar | `zstd 1.5.7 -3` | 627 | 709 | +13.2% |
+| silesia.tar | `zstd 1.5.7 -9` | 588 | 702 | +19.4% |
 
 
 ## Entropy bounds — plug-in / MDL-corrected, bits per byte
