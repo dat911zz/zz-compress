@@ -583,8 +583,9 @@ if __name__ == "__main__":
 
     parts.append("\n\n## Pre-filters with the strong codecs, as a shell pipeline\n")
     parts.append("_source: `results/preprocess.csv`. The throughput columns here "
-                 "are bounded by what a shell pipeline can move — a bare `cat` "
-                 "peaks near 1.1 GB/s on this machine — so read them as what a "
+                 "are what a shell pipeline delivers: every stage "
+                 "reads and writes, which a decoder applying an inverse filter "
+                 "to a buffer it already holds does not. Read them as what a "
                  "naive implementation delivers, not as codec capability. The "
                  "ratios do not have that caveat._\n")
     parts.append(t_preprocess())

@@ -296,17 +296,27 @@ Two cautions that the measurements themselves forced.
 
 **The inverse filter has to be measured in memory, and it has to be written
 properly.** A first attempt timed the filters as shell pipelines and put them low
-enough to condemn every one of them as a net loss. That was the harness, not the
-filters: every pipeline stage pays two syscall-driven copies, and `cat` itself is
-measured in `results/filter_speed.csv` as the ceiling any such pipeline is under —
-below the throughput target before any work is done. The same effect is visible
-in the shell-pipeline table in `report/tables.md`, where filtered pipelines land
-in the 150–180 MB/s range on figures the in-memory runs put several times higher.
+enough to condemn every one of them as a net loss. Two things were wrong with
+that, and the first one I initially diagnosed incorrectly.
 
-The implementation mattered too: the transpose had been walking one byte lane
+The measurement itself was disk-bound, not syscall-bound. Those runs wrote to
+`/tmp`, which on this host is ext4 rather than tmpfs, so they were measuring the
+disk. `results/filter_speed.csv` records `cat` both ways for comparison: read-only
+to `/dev/null`, and read-and-write on tmpfs. Neither is anywhere near the figures
+the filters were showing.
+
+But the deeper point does not depend on any pipeline ceiling: **a decoder applies
+the inverse filter to a buffer it already holds.** There is no read and no write
+in that path, so timing one through a shell pipeline charges the filter for I/O
+that the thing being modelled never performs. That is why `filters bench` exists,
+and why it is what the ratios in this section are paired with.
+
+The implementation mattered too. The transpose had been walking one byte lane
 across the whole array per pass, missing cache on nearly every access, and the lag
-transforms were nested loops over index arithmetic. Tiled and flattened, they run
-several times faster. Per-filter forward and inverse rates are in
+transforms were nested loops over index arithmetic. Tiled and flattened, the
+inverses reach 1.9–2.2 GB/s for the transposes and around 1 GB/s for the lag
+transforms, against 750 MB/s for the columnar rewrite — which is what makes that
+one, and only that one, the binding constraint. Per-filter figures are in
 `results/filter_speed.csv`.
 
 **Composition is not free.** Delta followed by transpose gives the best ratio of

@@ -3,11 +3,11 @@
 #
 # NOTE ON WHAT THIS MEASURES, AND WHAT IT DOES NOT.
 #
-# Everything here runs as a shell pipeline, so every stage pays two syscall-driven
-# copies. A bare `cat` peaks near 1.1 GB/s on this machine, which puts a hard cap
-# on any figure below well under the throughput target -- and the same filter and
-# codec measured in memory by bench/prefilter_fast.sh come out several times
-# faster.
+# Everything here runs as a shell pipeline, so every stage reads its input and
+# writes its output. A decoder applying an inverse filter does neither -- it works
+# on a buffer it already holds -- so these figures charge the filter for I/O the
+# real thing never performs, and the same filter and codec measured in memory by
+# bench/prefilter_fast.sh come out several times faster.
 #
 # That does not make these numbers wrong; it makes them a different question. They
 # are what a naive shell implementation actually delivers, and the gap between the

@@ -194,7 +194,7 @@ _source: `results/prefilter_fast.csv`. End-to-end decode is the codec and the in
 
 ## Pre-filters with the strong codecs, as a shell pipeline
 
-_source: `results/preprocess.csv`. The throughput columns here are bounded by what a shell pipeline can move — a bare `cat` peaks near 1.1 GB/s on this machine — so read them as what a naive implementation delivers, not as codec capability. The ratios do not have that caveat._
+_source: `results/preprocess.csv`. The throughput columns here are what a shell pipeline delivers: every stage reads and writes, which a decoder applying an inverse filter to a buffer it already holds does not. Read them as what a naive implementation delivers, not as codec capability. The ratios do not have that caveat._
 
 | file | filter | codec | ratio unfiltered | ratio filtered | gain | pipeline MB/s unfiltered | pipeline MB/s filtered | round trip |
 |---|---|---|--:|--:|--:|--:|--:|:-:|
@@ -320,7 +320,20 @@ _source: `results/all_results.csv`, ceiling runs on 10 MiB samples_
 
 _source: `results/parallel_decode.csv`. One process per block, N at a time — the arrangement a real implementation would use. These are whole-machine figures, not per-core._
 
-_(results/parallel_decode.csv not present — run bench/parallel_decode.sh)_
+| file | level | blocks | 1 thread MB/s | 2 threads MB/s | 4 threads MB/s | speed-up at 4 |
+|---|---|--:|--:|--:|--:|--:|
+| enwik8 | zstd -1 | 6 | 484 | 692 | 1 134 | **2.34x** |
+| enwik8 | zstd -19 | 6 | 242 | 522 | 661 | **2.73x** |
+| enwik8 | zstd -9 | 6 | 365 | 731 | 839 | **2.30x** |
+| gharchive.ndjson | zstd -1 | 7 | 769 | 1 380 | 1 716 | **2.23x** |
+| gharchive.ndjson | zstd -19 | 7 | 589 | 1 017 | 1 525 | **2.59x** |
+| gharchive.ndjson | zstd -9 | 7 | 649 | 1 303 | 1 792 | **2.76x** |
+| power.csv | zstd -1 | 7 | 450 | 864 | 1 213 | **2.70x** |
+| power.csv | zstd -19 | 7 | 342 | 746 | 1 050 | **3.07x** |
+| power.csv | zstd -9 | 7 | 462 | 910 | 1 297 | **2.81x** |
+| silesia.tar | zstd -1 | 7 | 523 | 998 | 1 386 | **2.65x** |
+| silesia.tar | zstd -19 | 7 | 349 | 643 | 1 014 | **2.91x** |
+| silesia.tar | zstd -9 | 7 | 479 | 838 | 1 190 | **2.49x** |
 
 
 ### Why lzbench's own thread pool is not used here

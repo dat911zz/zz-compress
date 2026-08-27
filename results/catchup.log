@@ -59,3 +59,7 @@ wrote /home/user/zz-compress/results/parallel_decode.csv (36 rows)
   silesia-x-ray    shuffle 2          forward   1046.0 MB/s   inverse   1923.5 MB/s   OK
   silesia-x-ray    delta 2            forward  11606.5 MB/s   inverse    945.3 MB/s   OK
 wrote /home/user/zz-compress/results/filter_speed.csv (14 rows)
+  [saved: filter throughput]
+
+######## pre-filters with the fast codecs ######## 00:58:07
+== power.csv  filter='none'  inverse=n/a MB/s
