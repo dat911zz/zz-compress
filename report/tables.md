@@ -374,10 +374,35 @@ _source: `results/preprocess.csv`. The throughput columns here are what a shell 
 | file | filter | codec | ratio unfiltered | ratio filtered | gain | pipeline MB/s unfiltered | pipeline MB/s filtered | round trip |
 |---|---|---|--:|--:|--:|--:|--:|:-:|
 | power.csv | `csvsplit 9 ;` | `brotli-11-w24` | 10.371 | **18.162** | +75% | 339 | 160 | OK |
+| power.csv | `csvsplit 9 ;` | `xz-9e-d16m` | 11.054 | **18.948** | +71% | 106 | 113 | OK |
 | power.csv | `csvsplit 9 ;` | `zstd-1` | 6.573 | **10.806** | +64% | 419 | 180 | OK |
 | power.csv | `csvsplit 9 ;` | `zstd-19-w24` | 9.703 | **17.119** | +76% | 368 | 179 | OK |
 | power.csv | `csvsplit 9 ;` | `zstd-22-w24` | 9.717 | **17.240** | +77% | 307 | 173 | OK |
 | power.csv | `csvsplit 9 ;` | `zstd-9` | 7.643 | **12.987** | +70% | 415 | 197 | OK |
+| silesia-sao | `delta 4` | `brotli-11-w24` | 1.581 | **1.145** | -28% | 101 | 66 | OK |
+| silesia-sao | `shuffle 4` | `brotli-11-w24` | 1.581 | **1.291** | -18% | 101 | 57 | OK |
+| silesia-sao | `delta 4` | `xz-9e-d16m` | 1.639 | **1.139** | -31% | 20 | 14 | OK |
+| silesia-sao | `shuffle 4` | `xz-9e-d16m` | 1.639 | **1.287** | -21% | 20 | 16 | OK |
+| silesia-sao | `delta 4` | `zstd-1` | 1.160 | **1.000** | -14% | 285 | 158 | OK |
+| silesia-sao | `shuffle 4` | `zstd-1` | 1.160 | **1.161** | +0% | 285 | 153 | OK |
+| silesia-sao | `delta 4` | `zstd-19-w24` | 1.450 | **1.127** | -22% | 144 | 117 | OK |
+| silesia-sao | `shuffle 4` | `zstd-19-w24` | 1.450 | **1.222** | -16% | 144 | 121 | OK |
+| silesia-sao | `delta 4` | `zstd-22-w24` | 1.450 | **1.127** | -22% | 174 | 119 | OK |
+| silesia-sao | `shuffle 4` | `zstd-22-w24` | 1.450 | **1.222** | -16% | 174 | 134 | OK |
+| silesia-sao | `delta 4` | `zstd-9` | 1.390 | **1.093** | -21% | 185 | 105 | OK |
+| silesia-sao | `shuffle 4` | `zstd-9` | 1.390 | **1.199** | -14% | 185 | 123 | OK |
+| silesia-x-ray | `delta 2` | `brotli-11-w24` | 1.810 | **2.006** | +11% | 84 | 60 | OK |
+| silesia-x-ray | `shuffle 2` | `brotli-11-w24` | 1.810 | **1.953** | +8% | 84 | 110 | OK |
+| silesia-x-ray | `delta 2` | `xz-9e-d16m` | 1.887 | **1.993** | +6% | 22 | 23 | OK |
+| silesia-x-ray | `shuffle 2` | `xz-9e-d16m` | 1.887 | **2.087** | +11% | 22 | 24 | OK |
+| silesia-x-ray | `delta 2` | `zstd-1` | 1.251 | **1.686** | +35% | 347 | 149 | OK |
+| silesia-x-ray | `shuffle 2` | `zstd-1` | 1.251 | **1.798** | +44% | 347 | 164 | OK |
+| silesia-x-ray | `delta 2` | `zstd-19-w24` | 1.644 | **1.702** | +4% | 157 | 126 | OK |
+| silesia-x-ray | `shuffle 2` | `zstd-19-w24` | 1.644 | **1.870** | +14% | 157 | 155 | OK |
+| silesia-x-ray | `delta 2` | `zstd-22-w24` | 1.644 | **1.702** | +4% | 162 | 123 | OK |
+| silesia-x-ray | `shuffle 2` | `zstd-22-w24` | 1.644 | **1.871** | +14% | 162 | 171 | OK |
+| silesia-x-ray | `delta 2` | `zstd-9` | 1.581 | **1.774** | +12% | 173 | 106 | OK |
+| silesia-x-ray | `shuffle 2` | `zstd-9` | 1.581 | **1.830** | +16% | 173 | 162 | OK |
 
 
 ## Trained dictionaries, by block size
@@ -597,16 +622,11 @@ _source: `results/baseline_cli.csv`. Whole-process wall clock on tmpfs with SHA-
 
 | file | config | ratio | declared window | format's total decoder memory | within budget | round trip |
 |---|---|--:|--:|--:|:-:|:-:|
-| enwik8 | `lz4-1` | 1.746 | 4 096 KiB | — | yes | OK |
-| enwik8 | `lz4-12` | 2.382 | 4 096 KiB | — | yes | OK |
-| enwik8 | `zstd-1` | 2.458 | 512 KiB | — | yes | OK |
-| enwik8 | `zstd-15` | 3.385 | 4 096 KiB | — | yes | OK |
-| enwik8 | `zstd-19` | 3.710 | 8 192 KiB | — | yes | OK |
-| enwik8 | `zstd-19-w24` | 3.759 | 16 384 KiB | — | yes | OK |
-| enwik8 | `zstd-22-ldm24` | 3.806 | 16 384 KiB | — | yes | OK |
-| enwik8 | `zstd-22-w24` | 3.806 | 16 384 KiB | — | yes | OK |
-| enwik8 | `zstd-3` | 2.818 | 2 048 KiB | — | yes | OK |
-| enwik8 | `zstd-9` | 3.212 | 4 096 KiB | — | yes | OK |
+| gharchive.ndjson | `lz4-1` | 4.739 | 4 096 KiB | — | yes | OK |
+| gharchive.ndjson | `lz4-12` | 6.168 | 4 096 KiB | — | yes | OK |
+| gharchive.ndjson | `zstd-1` | 8.689 | 512 KiB | — | yes | OK |
+| gharchive.ndjson | `zstd-3` | 10.387 | 2 048 KiB | — | yes | OK |
+| gharchive.ndjson | `zstd-9` | 12.532 | 4 096 KiB | — | yes | OK |
 
 
 ## Configurations excluded for failing verification
