@@ -258,3 +258,8 @@ wrote /home/user/zz-compress/results/preprocess.csv (54 rows)
   power.csv        brotli-11-w22  ratio 10.357  c     0.4 MB/s  d    364.4 MB/s  win 4194288    OK
   power.csv        brotli-11-w24  ratio 10.371  c     0.3 MB/s  d    313.1 MB/s  win 16777200   OK
   power.csv        xz-6           ratio 11.045  c     1.0 MB/s  d    102.7 MB/s  win 8388608    OK
+  power.csv        xz-9e-d16m     ratio 11.054  c     0.3 MB/s  d    104.9 MB/s  win 16777216   OK
+  power.csv        xz-9e          ratio 11.078  c     0.3 MB/s  d     99.1 MB/s  win 67108864   OK
+  power.csv        gzip-6         ratio  6.466  c    22.6 MB/s  d    182.8 MB/s  win 32768      OK
+  power.csv        bzip2-9        ratio 10.286  c    11.5 MB/s  d     44.7 MB/s  win 900000     OK
+wrote /home/user/zz-compress/results/baseline_cli.csv (40 rows)
