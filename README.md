@@ -70,9 +70,9 @@ bench/filters bench unshuffle out 4         # median MB/s over an in-memory buff
 ```
 
 The in-memory mode exists because timing a filter through a pipe charges it for
-two syscall-driven copies — a bare `cat` peaks near 1.1 GB/s on this machine, so
-a pipe-timed transform can never appear to clear a 1 GB/s target no matter how
-fast it is.
+two copies through the kernel, while a decoder applies the inverse to a buffer it
+already holds — so a pipe-timed transform is charged for I/O the real thing never
+performs.
 
 ## Layout
 

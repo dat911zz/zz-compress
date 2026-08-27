@@ -64,8 +64,8 @@ apply_chain() {
 # In-memory throughput of the inverse filter, in MB/s.
 #
 # Timing the stream mode instead would include two syscall-driven copies; a bare
-# `cat` on this machine tops out around 1.1 GB/s, so a pipe-timed filter can
-# never appear to clear a 1 GB/s target no matter how fast the transform is.
+# A decoder applies the inverse to a buffer it already holds, so timing one
+# through a pipeline charges it for I/O the real thing never performs.
 # `filters bench` runs the transform over a buffer it already holds, which is
 # what a decoder does, and matches how lzbench times the codec it is paired with.
 # Each stage is timed on the buffer it actually receives, then the stages are

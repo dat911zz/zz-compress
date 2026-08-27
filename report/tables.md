@@ -8,8 +8,8 @@ _source: `results/all_results.csv`, within the 16 MiB decoder budget_
 |---|---|--:|--:|---|--:|--:|
 | enwik8 (Wikipedia XML) | `zstd -9` | 3.202 | 1 092 | `brotli -d24 -11` | 3.885 | **-18%** |
 | gharchive.ndjson (GitHub event log) | `zstd --long -d24 -19` | 18.228 | 1 533 | `zstd --long -d24 -19` | 18.228 | **free** |
-| power.csv (numeric time-series) | `brotli -d22 -11` | 10.352 | 1 188 | `brotli -d22 -11` | 10.352 | **free** |
-| silesia.tar (mixed corpus) | `zstd -19` | 4.578 | 1 246 | `brotli -d22 -11` | 4.881 | **-6%** |
+| power.csv (numeric time-series) | `brotli -d22 -11` | 10.352 | 1 188 | `brotli -d24 -11` | 10.377 | **-0%** |
+| silesia.tar (mixed corpus) | `zstd -19` | 4.578 | 1 246 | `brotli -d24 -11` | 4.973 | **-8%** |
 
 
 ## Best ratio available at each decode-speed floor
@@ -49,9 +49,9 @@ _source: `results/all_results.csv` (within the 16 MiB decoder budget)_
 | **≥ 1 500** | `zstd 1.5.7 -19` | 9.864 | 0.811 | 1 715 |
 | **≥ 1 000** | `brotli 1.2.0 -d22 -11` | 10.352 | 0.773 | 1 188 |
 | **≥ 700** | `brotli 1.2.0 -d22 -11` | 10.352 | 0.773 | 1 188 |
-| **≥ 400** | `brotli 1.2.0 -d22 -11` | 10.352 | 0.773 | 401 |
-| **≥ 200** | `brotli 1.2.0 -d22 -11` | 10.352 | 0.773 | 376 |
-| **any speed** | `brotli 1.2.0 -d22 -11` | 10.352 | 0.773 | 376 |
+| **≥ 400** | `brotli 1.2.0 -d22 -11` | 10.359 | 0.772 | 435 |
+| **≥ 200** | `brotli 1.2.0 -d24 -11` | 10.377 | 0.771 | 390 |
+| **any speed** | `brotli 1.2.0 -d24 -11` | 10.377 | 0.771 | 390 |
 
 ### silesia.tar (mixed corpus)
 
@@ -62,8 +62,8 @@ _source: `results/all_results.csv` (within the 16 MiB decoder budget)_
 | **≥ 1 000** | `zstd 1.5.7 -19` | 4.578 | 1.748 | 1 246 |
 | **≥ 700** | `zstd 1.5.7 -19` | 4.578 | 1.748 | 1 246 |
 | **≥ 400** | `brotli 1.2.0 -d22 -11` | 4.881 | 1.639 | 656 |
-| **≥ 200** | `brotli 1.2.0 -d22 -11` | 4.881 | 1.639 | 287 |
-| **any speed** | `brotli 1.2.0 -d22 -11` | 4.881 | 1.639 | 287 |
+| **≥ 200** | `brotli 1.2.0 -d24 -11` | 4.973 | 1.609 | 234 |
+| **any speed** | `brotli 1.2.0 -d24 -11` | 4.973 | 1.609 | 234 |
 
 ### enwik8.10m
 
@@ -158,6 +158,8 @@ _source: `results/all_results.csv` (within the 16 MiB decoder budget)_
 | `zstd 1.5.7 -9` | 7.628 | 1.049 | 111.5 | 2 176 | 4096 KiB |
 | `zstd 1.5.7 -19` | 9.864 | 0.811 | 2.7 | 1 715 | 8192 KiB |
 | `brotli 1.2.0 -d22 -11` | 10.352 | 0.773 | 1.1 | 1 188 | 4096 KiB |
+| `brotli 1.2.0 -d22 -11` | 10.359 | 0.772 | 0.4 | 435 | 4096 KiB |
+| `brotli 1.2.0 -d24 -11` | 10.377 | 0.771 | 0.4 | 390 | 16384 KiB |
 
 ### silesia.tar (mixed corpus)
 
@@ -174,6 +176,8 @@ _source: `results/all_results.csv` (within the 16 MiB decoder budget)_
 | `zstd 1.5.7 -15` | 4.218 | 1.897 | 13.5 | 1 556 | 4096 KiB |
 | `zstd 1.5.7 -19` | 4.578 | 1.748 | 5.0 | 1 246 | 8192 KiB |
 | `brotli 1.2.0 -d22 -11` | 4.881 | 1.639 | 1.0 | 656 | 4096 KiB |
+| `brotli 1.2.0 -d22 -11` | 4.904 | 1.631 | 0.3 | 270 | 4096 KiB |
+| `brotli 1.2.0 -d24 -11` | 4.973 | 1.609 | 0.3 | 234 | 16384 KiB |
 
 
 ## Cost of the 16 MiB decoder budget
@@ -184,6 +188,8 @@ _source: `results/all_results.csv`_
 |---|---|--:|---|--:|--:|
 | enwik8 | `brotli -d24 -11` | 3.885 | `zstd -22` | 3.957 | +1.9% |
 | gharchive.ndjson | `zstd --long -d24 -19` | 18.228 | `zstd -22` | 18.573 | +1.9% |
+| power.csv | `brotli -d24 -11` | 10.377 | `zstd -22` | 9.999 | -3.6% |
+| silesia.tar | `brotli -d24 -11` | 4.973 | `zstd -22` | 4.678 | -5.9% |
 
 
 ## Domain pre-filters, scored on end-to-end decode
@@ -402,10 +408,10 @@ _source: `results/all_results.csv`. Independent blocks are what bound the decode
 | enwik8 | 256 KiB | 12 | -3.3% | -19.1% | `zstd -19` |
 | gharchive.ndjson | 16384 KiB | 12 | -0.9% | -5.7% | `zstd -19` |
 | gharchive.ndjson | 256 KiB | 12 | -28.2% | -43.3% | `zstd -19` |
-| power.csv | 16384 KiB | 9 | +0.0% | -0.0% | `lz4hc -9` |
-| power.csv | 256 KiB | 9 | -0.2% | -1.5% | `lz4hc -9` |
-| silesia.tar | 16384 KiB | 9 | -0.0% | -0.6% | `zstd -15` |
-| silesia.tar | 256 KiB | 9 | -2.1% | -8.5% | `zstd -9` |
+| power.csv | 16384 KiB | 12 | +0.0% | -0.9% | `zstd -19` |
+| power.csv | 256 KiB | 12 | -0.2% | -4.2% | `zstd -19` |
+| silesia.tar | 16384 KiB | 12 | -0.1% | -1.0% | `zstd -19` |
+| silesia.tar | 256 KiB | 12 | -4.1% | -11.9% | `zstd -19` |
 
 Across every codec measured at 16 MiB blocks, not just the ones common to all sizes:
 
@@ -413,8 +419,8 @@ Across every codec measured at 16 MiB blocks, not just the ones common to all si
 |---|--:|--:|---|
 | enwik8 | 54 | -2.0% | `zstd -19` |
 | gharchive.ndjson | 54 | -12.0% | `lzav -2` |
-| power.csv | 50 | -0.4% | `misa77 -4` |
-| silesia.tar | 50 | -0.8% | `lzav -2` |
+| power.csv | 54 | -0.9% | `zstd -19` |
+| silesia.tar | 54 | -1.0% | `zstd -19` |
 
 
 ## End-to-end verification runs

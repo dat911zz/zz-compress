@@ -254,10 +254,10 @@ static int cmp_d(const void *a, const void *b) {
 }
 
 /* In-memory timing. A decoder applies the inverse filter to a buffer it already
- * holds; timing the stream mode instead would fold in two syscall-driven copies,
- * which on this machine cap a plain `cat` at about 1.1 GB/s -- below the very
- * throughput target the filter is being judged against. Reporting that number
- * would blame the filter for the harness. */
+ * holds -- there is no read and no write on that path. Timing the stream mode
+ * instead folds in two copies through the kernel and charges the filter for I/O
+ * the real thing never performs, which is enough to make a perfectly good
+ * transform look like a net loss. */
 static void bench_mode(const char *op, const char *path, int w, char sep, int reps) {
     FILE *fh = fopen(path, "rb");
     if (!fh) { perror(path); exit(1); }

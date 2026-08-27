@@ -214,10 +214,11 @@ def t_preprocess(path=RES / "preprocess.csv"):
     """Pre-filters against the strong CLI codecs, as a shell pipeline.
 
     Reported separately from the in-memory results because it answers a different
-    question. Every stage here pays two syscall-driven copies, so its end-to-end
-    column is bounded by what a shell pipeline can move -- around 1 GB/s on this
-    machine before any work is done. The ratios are unaffected by that and are
-    the highest in the study for the corpora it covers.
+    question. Every stage here reads its input and writes its output, which a
+    decoder applying an inverse filter to a buffer it already holds does not do,
+    so these figures charge the pipeline for I/O the real thing never performs.
+    The ratios are unaffected by that and are the highest in the study for the
+    corpora it covers.
     """
     if not path.exists():
         return "_(results/preprocess.csv not present)_"

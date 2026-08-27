@@ -211,6 +211,42 @@ lzbench,effort,lzbench_effort.csv,gharchive.ndjson,brotli,1.2.0,brotli 1.2.0 -d2
 lzbench,effort,lzbench_effort.csv,gharchive.ndjson,brotli,1.2.0,brotli 1.2.0 -d24 -11,11,0,104857600,5886101,17.8144,0.4491,0.66,714.76,16777216,,lzbench -dNN flag,OK,yes
 lzbench,effort,lzbench_effort.csv,gharchive.ndjson,openzl,0.2.3,openzl 0.2.3 -p serial,,0,104857600,12692624,8.2613,0.9684,401.30,861.96,,,not established,OK,unknown
 lzbench,effort,lzbench_effort.csv,gharchive.ndjson,openzl,0.2.3,openzl 0.2.3 'zstd' -19,19,0,104857600,6820611,15.3736,0.5204,2.72,1195.86,,,not established,OK,unknown
+lzbench,effort_rest,lzbench_effort_rest.csv,power.csv,memcpy,,memcpy,,0,104857600,104857600,1.0,8.0,4909.52,5131.19,,,not established,OK,unknown
+lzbench,effort_rest,lzbench_effort_rest.csv,power.csv,lz4hc,1.10.0,lz4hc 1.10.0 -12,12,0,104857600,20908666,5.015,1.5952,3.89,2716.81,65536,,format: 16-bit offset,OK,yes
+lzbench,effort_rest,lzbench_effort_rest.csv,power.csv,zstd,1.5.7,zstd 1.5.7 -17,17,0,104857600,11023097,9.5125,0.841,2.35,810.16,8388608,,zstd --show-default-cparams,OK,yes
+lzbench,effort_rest,lzbench_effort_rest.csv,power.csv,zstd,1.5.7,zstd 1.5.7 -19,19,0,104857600,10530095,9.9579,0.8034,1.03,747.87,8388608,,zstd --show-default-cparams,OK,yes
+lzbench,effort_rest,lzbench_effort_rest.csv,power.csv,zstd,1.5.7,zstd 1.5.7 -22,22,0,104857600,10486707,9.9991,0.8001,0.31,682.74,134217728,,zstd --show-default-cparams,OK,no
+lzbench,effort_rest,lzbench_effort_rest.csv,power.csv,zstd,1.5.7,zstd 1.5.7 -d24 -16,16,0,104857600,11049905,9.4895,0.843,2.44,813.15,16777216,,lzbench -dNN flag,OK,yes
+lzbench,effort_rest,lzbench_effort_rest.csv,power.csv,zstd,1.5.7,zstd 1.5.7 -d24 -19,19,0,104857600,10530095,9.9579,0.8034,0.99,738.71,16777216,,lzbench -dNN flag,OK,yes
+lzbench,effort_rest,lzbench_effort_rest.csv,power.csv,zstd,1.5.7,zstd 1.5.7 -d24 -22,22,0,104857600,10538947,9.9495,0.8041,0.39,699.35,16777216,,lzbench -dNN flag,OK,yes
+lzbench,effort_rest,lzbench_effort_rest.csv,power.csv,zstd,1.5.7,zstd 1.5.7 --long -d24 -19,19,0,104857600,10503162,9.9834,0.8013,0.91,703.95,16777216,,lzbench -dNN flag,OK,yes
+lzbench,effort_rest,lzbench_effort_rest.csv,power.csv,zstd,1.5.7,zstd 1.5.7 --long -d24 -22,22,0,104857600,10541864,9.9468,0.8043,0.35,629.33,16777216,,lzbench -dNN flag,OK,yes
+lzbench,effort_rest,lzbench_effort_rest.csv,power.csv,zstd,1.5.7,zstd 1.5.7 -d22 -19,19,0,104857600,10599950,9.8923,0.8087,1.12,740.78,4194304,,lzbench -dNN flag,OK,yes
+lzbench,effort_rest,lzbench_effort_rest.csv,power.csv,zstd,1.5.7,zstd 1.5.7 -d22 -22,22,0,104857600,10614144,9.879,0.8098,0.45,777.46,4194304,,lzbench -dNN flag,OK,yes
+lzbench,effort_rest,lzbench_effort_rest.csv,power.csv,brotli,1.2.0,brotli 1.2.0 -d22 -9,9,0,104857600,14024659,7.4767,1.07,7.08,522.12,4194304,,lzbench -dNN flag,OK,yes
+lzbench,effort_rest,lzbench_effort_rest.csv,power.csv,brotli,1.2.0,brotli 1.2.0 -d22 -11,11,0,104857600,10122673,10.3587,0.7723,0.38,435.41,4194304,,lzbench -dNN flag,OK,yes
+lzbench,effort_rest,lzbench_effort_rest.csv,power.csv,brotli,1.2.0,brotli 1.2.0 -d24 -9,9,0,104857600,14108247,7.4324,1.0764,5.40,390.33,16777216,,lzbench -dNN flag,OK,yes
+lzbench,effort_rest,lzbench_effort_rest.csv,power.csv,brotli,1.2.0,brotli 1.2.0 -d24 -11,11,0,104857600,10105243,10.3766,0.771,0.36,389.81,16777216,,lzbench -dNN flag,OK,yes
+lzbench,effort_rest,lzbench_effort_rest.csv,power.csv,openzl,0.2.3,openzl 0.2.3 -p serial,,0,104857600,19984168,5.247,1.5247,177.35,338.50,,,not established,OK,unknown
+lzbench,effort_rest,lzbench_effort_rest.csv,power.csv,openzl,0.2.3,openzl 0.2.3 'zstd' -19,19,0,104857600,10530124,9.9579,0.8034,0.98,695.46,,,not established,OK,unknown
+lzbench,effort_rest,lzbench_effort_rest.csv,silesia.tar,memcpy,,memcpy,,0,104857600,104857600,1.0,8.0,4589.53,5036.68,,,not established,OK,unknown
+lzbench,effort_rest,lzbench_effort_rest.csv,silesia.tar,lz4hc,1.10.0,lz4hc 1.10.0 -12,12,0,104857600,34188324,3.0671,2.6084,6.76,2486.13,65536,,format: 16-bit offset,OK,yes
+lzbench,effort_rest,lzbench_effort_rest.csv,silesia.tar,zstd,1.5.7,zstd 1.5.7 -17,17,0,104857600,23485334,4.4648,1.7918,3.02,699.13,8388608,,zstd --show-default-cparams,OK,yes
+lzbench,effort_rest,lzbench_effort_rest.csv,silesia.tar,zstd,1.5.7,zstd 1.5.7 -19,19,0,104857600,22668801,4.6256,1.7295,1.83,647.96,8388608,,zstd --show-default-cparams,OK,yes
+lzbench,effort_rest,lzbench_effort_rest.csv,silesia.tar,zstd,1.5.7,zstd 1.5.7 -22,22,0,104857600,22413062,4.6784,1.71,1.14,622.53,134217728,,zstd --show-default-cparams,OK,no
+lzbench,effort_rest,lzbench_effort_rest.csv,silesia.tar,zstd,1.5.7,zstd 1.5.7 -d24 -16,16,0,104857600,24107987,4.3495,1.8393,3.66,753.70,16777216,,lzbench -dNN flag,OK,yes
+lzbench,effort_rest,lzbench_effort_rest.csv,silesia.tar,zstd,1.5.7,zstd 1.5.7 -d24 -19,19,0,104857600,22668801,4.6256,1.7295,1.83,602.55,16777216,,lzbench -dNN flag,OK,yes
+lzbench,effort_rest,lzbench_effort_rest.csv,silesia.tar,zstd,1.5.7,zstd 1.5.7 -d24 -22,22,0,104857600,22567702,4.6464,1.7218,1.32,602.50,16777216,,lzbench -dNN flag,OK,yes
+lzbench,effort_rest,lzbench_effort_rest.csv,silesia.tar,zstd,1.5.7,zstd 1.5.7 --long -d24 -19,19,0,104857600,22526759,4.6548,1.7187,1.45,526.93,16777216,,lzbench -dNN flag,OK,yes
+lzbench,effort_rest,lzbench_effort_rest.csv,silesia.tar,zstd,1.5.7,zstd 1.5.7 --long -d24 -22,22,0,104857600,22558669,4.6482,1.7211,1.21,551.98,16777216,,lzbench -dNN flag,OK,yes
+lzbench,effort_rest,lzbench_effort_rest.csv,silesia.tar,zstd,1.5.7,zstd 1.5.7 -d22 -19,19,0,104857600,23032743,4.5525,1.7573,2.03,689.27,4194304,,lzbench -dNN flag,OK,yes
+lzbench,effort_rest,lzbench_effort_rest.csv,silesia.tar,zstd,1.5.7,zstd 1.5.7 -d22 -22,22,0,104857600,23011540,4.5567,1.7556,1.59,659.03,4194304,,lzbench -dNN flag,OK,yes
+lzbench,effort_rest,lzbench_effort_rest.csv,silesia.tar,brotli,1.2.0,brotli 1.2.0 -d22 -9,9,0,104857600,24337037,4.3086,1.8568,5.74,341.89,4194304,,lzbench -dNN flag,OK,yes
+lzbench,effort_rest,lzbench_effort_rest.csv,silesia.tar,brotli,1.2.0,brotli 1.2.0 -d22 -11,11,0,104857600,21379944,4.9045,1.6312,0.35,269.59,4194304,,lzbench -dNN flag,OK,yes
+lzbench,effort_rest,lzbench_effort_rest.csv,silesia.tar,brotli,1.2.0,brotli 1.2.0 -d24 -9,9,0,104857600,24253147,4.3235,1.8504,2.06,272.83,16777216,,lzbench -dNN flag,OK,yes
+lzbench,effort_rest,lzbench_effort_rest.csv,silesia.tar,brotli,1.2.0,brotli 1.2.0 -d24 -11,11,0,104857600,21086399,4.9728,1.6088,0.32,234.07,16777216,,lzbench -dNN flag,OK,yes
+lzbench,effort_rest,lzbench_effort_rest.csv,silesia.tar,openzl,0.2.3,openzl 0.2.3 -p serial,,0,104857600,33670169,3.1143,2.5688,177.65,362.19,,,not established,OK,unknown
+lzbench,effort_rest,lzbench_effort_rest.csv,silesia.tar,openzl,0.2.3,openzl 0.2.3 'zstd' -19,19,0,104857600,22668830,4.6256,1.7295,1.59,573.36,,,not established,OK,unknown
 lzbench,fast,lzbench_fast.csv,enwik8,memcpy,,memcpy,,0,100000000,100000000,1.0,8.0,5115.37,4818.88,,,not established,OK,unknown
 lzbench,fast,lzbench_fast.csv,enwik8,lz4,1.10.0,lz4 1.10.0,,0,100000000,57262281,1.7464,4.581,312.95,2002.26,65536,,format: 16-bit offset,OK,yes
 lzbench,fast,lzbench_fast.csv,enwik8,lz4,1.10.0,lz4 1.10.0 --fast -3,3,0,100000000,63557747,1.5734,5.0846,402.59,1975.97,65536,,format: 16-bit offset,OK,yes
