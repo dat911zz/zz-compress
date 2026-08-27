@@ -170,3 +170,50 @@ wrote results/lzbench_ceiling_silesia.csv (24 rows)
   power.csv            -              brotli-11-w24  ratio 10.371  d_raw   339.1  d_e2e   339.1 MB/s  OK
   power.csv            csvsplit9;     brotli-11-w24  ratio 18.162  d_raw   349.5  d_e2e   160.5 MB/s  OK
   power.csv            -              xz-9e-d16m     ratio 11.054  d_raw   105.7  d_e2e   105.7 MB/s  OK
+  power.csv            csvsplit9;     xz-9e-d16m     ratio 18.948  d_raw   178.1  d_e2e   112.8 MB/s  OK
+== star catalogue, 4-byte binary records (silesia-sao)
+  silesia-sao          -              zstd-1         ratio  1.160  d_raw   285.3  d_e2e   285.3 MB/s  OK
+  silesia-sao          shuffle4       zstd-1         ratio  1.161  d_raw   311.7  d_e2e   152.8 MB/s  OK
+  silesia-sao          delta4         zstd-1         ratio  1.000  d_raw   421.8  d_e2e   157.9 MB/s  OK
+  silesia-sao          -              zstd-9         ratio  1.390  d_raw   184.8  d_e2e   184.8 MB/s  OK
+  silesia-sao          shuffle4       zstd-9         ratio  1.199  d_raw   233.3  d_e2e   123.3 MB/s  OK
+  silesia-sao          delta4         zstd-9         ratio  1.093  d_raw   199.1  d_e2e   104.6 MB/s  OK
+  silesia-sao          -              zstd-19-w24    ratio  1.450  d_raw   143.9  d_e2e   143.9 MB/s  OK
+  silesia-sao          shuffle4       zstd-19-w24    ratio  1.222  d_raw   212.2  d_e2e   121.4 MB/s  OK
+  silesia-sao          delta4         zstd-19-w24    ratio  1.127  d_raw   208.2  d_e2e   117.4 MB/s  OK
+  silesia-sao          -              zstd-22-w24    ratio  1.450  d_raw   174.0  d_e2e   174.0 MB/s  OK
+  silesia-sao          shuffle4       zstd-22-w24    ratio  1.222  d_raw   232.5  d_e2e   133.8 MB/s  OK
+  silesia-sao          delta4         zstd-22-w24    ratio  1.127  d_raw   211.3  d_e2e   119.4 MB/s  OK
+  silesia-sao          -              brotli-11-w24  ratio  1.581  d_raw   101.1  d_e2e   101.1 MB/s  OK
+  silesia-sao          shuffle4       brotli-11-w24  ratio  1.291  d_raw    72.3  d_e2e    56.9 MB/s  OK
+  silesia-sao          delta4         brotli-11-w24  ratio  1.145  d_raw    85.2  d_e2e    65.5 MB/s  OK
+  silesia-sao          -              xz-9e-d16m     ratio  1.639  d_raw    20.2  d_e2e    20.2 MB/s  OK
+  silesia-sao          shuffle4       xz-9e-d16m     ratio  1.287  d_raw    16.5  d_e2e    15.7 MB/s  OK
+  silesia-sao          delta4         xz-9e-d16m     ratio  1.139  d_raw    15.1  d_e2e    14.3 MB/s  OK
+== 16-bit medical image (silesia-x-ray)
+  silesia-x-ray        -              zstd-1         ratio  1.251  d_raw   347.0  d_e2e   347.0 MB/s  OK
+  silesia-x-ray        shuffle2       zstd-1         ratio  1.798  d_raw   380.1  d_e2e   164.5 MB/s  OK
+  silesia-x-ray        delta2         zstd-1         ratio  1.686  d_raw   367.0  d_e2e   148.8 MB/s  OK
+  silesia-x-ray        -              zstd-9         ratio  1.581  d_raw   173.2  d_e2e   173.2 MB/s  OK
+  silesia-x-ray        shuffle2       zstd-9         ratio  1.830  d_raw   342.2  d_e2e   161.8 MB/s  OK
+  silesia-x-ray        delta2         zstd-9         ratio  1.773  d_raw   178.5  d_e2e   105.9 MB/s  OK
+  silesia-x-ray        -              zstd-19-w24    ratio  1.644  d_raw   157.3  d_e2e   157.3 MB/s  OK
+  silesia-x-ray        shuffle2       zstd-19-w24    ratio  1.870  d_raw   323.3  d_e2e   155.3 MB/s  OK
+  silesia-x-ray        delta2         zstd-19-w24    ratio  1.702  d_raw   256.2  d_e2e   125.7 MB/s  OK
+  silesia-x-ray        -              zstd-22-w24    ratio  1.644  d_raw   161.8  d_e2e   161.8 MB/s  OK
+  silesia-x-ray        shuffle2       zstd-22-w24    ratio  1.871  d_raw   352.3  d_e2e   170.7 MB/s  OK
+  silesia-x-ray        delta2         zstd-22-w24    ratio  1.702  d_raw   247.7  d_e2e   122.9 MB/s  OK
+  silesia-x-ray        -              brotli-11-w24  ratio  1.810  d_raw    84.0  d_e2e    84.0 MB/s  OK
+  silesia-x-ray        shuffle2       brotli-11-w24  ratio  1.953  d_raw   173.0  d_e2e   110.1 MB/s  OK
+  silesia-x-ray        delta2         brotli-11-w24  ratio  2.006  d_raw    79.5  d_e2e    60.3 MB/s  OK
+  silesia-x-ray        -              xz-9e-d16m     ratio  1.887  d_raw    21.7  d_e2e    21.7 MB/s  OK
+  silesia-x-ray        shuffle2       xz-9e-d16m     ratio  2.087  d_raw    26.1  d_e2e    24.1 MB/s  OK
+  silesia-x-ray        delta2         xz-9e-d16m     ratio  1.993  d_raw    25.5  d_e2e    23.2 MB/s  OK
+== NDJSON event log (gharchive.ndjson) -- no structural filter, baseline only
+  gharchive.ndjson     -              zstd-1         ratio  8.689  d_raw   638.9  d_e2e   638.9 MB/s  OK
+  gharchive.ndjson     -              zstd-9         ratio 12.532  d_raw   670.1  d_e2e   670.1 MB/s  OK
+  gharchive.ndjson     -              zstd-19-w24    ratio 16.389  d_raw   558.1  d_e2e   558.1 MB/s  OK
+  gharchive.ndjson     -              zstd-22-w24    ratio 16.538  d_raw   521.8  d_e2e   521.8 MB/s  OK
+  gharchive.ndjson     -              brotli-11-w24  ratio 17.811  d_raw   454.0  d_e2e   454.0 MB/s  OK
+  gharchive.ndjson     -              xz-9e-d16m     ratio 17.318  d_raw   172.7  d_e2e   172.7 MB/s  OK
+wrote /home/user/zz-compress/results/preprocess.csv (54 rows)
