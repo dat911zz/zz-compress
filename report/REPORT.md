@@ -681,16 +681,25 @@ Ordered by expected value, highest first.
    the real data in `data/corpus/`. This is the only step that is not optional:
    §4.1 means the answer is data-dependent, and §7 means it is CPU-dependent.
 2. **Vectorise the columnar inverse if numeric CSV matters.** The columnar
-   rewrite nearly doubles the ratio on the time-series CSV, and its inverse —
-   not the codec — is what holds the pair below 1 GB/s at roughly 750–860 MB/s.
-   That is a scalar implementation of a well-understood problem; a vectorised
+   rewrite adds 75% to the ratio on the time-series CSV, and its inverse — not the
+   codec — is what holds the pair below the floor, measured at **751 MB/s**
+   (`results/filter_speed.csv`). That is a straightforward scalar implementation
+   of a well-understood problem: it walks one cursor per column, finds field ends
+   with a SWAR newline test and copies eight bytes at a time. A vectorised
    field-assembly routine is a bounded engineering task, not a research one, and
-   it would move the whole columnar path above the floor.
+   roughly a 40% improvement would put the whole columnar path above 1 GB/s.
+   Against a 75% ratio gain, that is the best-value piece of code in this study.
 3. **Fix the block size deliberately rather than by default.** Block size sets
    three things at once: the decoder's memory footprint, how much parallelism is
    available, and how much ratio is lost to cold starts. The block-size sweep and
    the dictionary break-even numbers together say where to put it.
-4. **Treat the newer codecs as a watch item, not a dependency.** `zxc` and
+4. **Validate any structural filter on the actual data before adopting it.**
+   §4.3 is the cautionary result: the same byte-lane transpose helped one
+   fixed-width numeric corpus substantially and hurt another. `bench/filters` and
+   `bench/prefilter_fast.sh` answer that question in minutes for a new dataset,
+   and the answer is not predictable from a description of the format.
+
+5. **Treat the newer codecs as a watch item, not a dependency.** `zxc` and
    `misa77` occupy attractive points on the frontier, but they are young, and
    `misa77` needs blocking before it has a bounded decoder footprint at all.
    `lzsse` has no maintained framing format. Where operational risk matters, the
