@@ -217,3 +217,12 @@ wrote results/lzbench_ceiling_silesia.csv (24 rows)
   gharchive.ndjson     -              brotli-11-w24  ratio 17.811  d_raw   454.0  d_e2e   454.0 MB/s  OK
   gharchive.ndjson     -              xz-9e-d16m     ratio 17.318  d_raw   172.7  d_e2e   172.7 MB/s  OK
 wrote /home/user/zz-compress/results/preprocess.csv (54 rows)
+  [saved: CLI pre-filters]
+
+######## CLI verification on two corpora ######## 02:10:00
+== gharchive.ndjson (104857600 bytes)
+  gharchive.ndjson lz4-1          ratio  4.739  c   455.4 MB/s  d    672.2 MB/s  win 4194304    OK
+  gharchive.ndjson lz4-12         ratio  6.168  c    22.4 MB/s  d    765.2 MB/s  win 4194304    OK
+  gharchive.ndjson zstd-1         ratio  8.689  c   442.5 MB/s  d    910.4 MB/s  win 524288     OK
+  gharchive.ndjson zstd-3         ratio 10.387  c   291.8 MB/s  d    878.3 MB/s  win 2097152    OK
+  gharchive.ndjson zstd-9         ratio 12.532  c    65.2 MB/s  d    943.7 MB/s  win 4194304    OK

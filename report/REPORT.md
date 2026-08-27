@@ -448,10 +448,11 @@ different amount on each (§4.1). Pick by the shape of the data:
 | if the data looks like | use | why |
 |---|---|---|
 | repetitive logs, NDJSON, telemetry | `zstd -19 --long=24` | the floor costs almost nothing here — see below |
-| fixed-width numeric or image samples | a byte-lane transpose, then `lz4hc -9` | §4.3: beats a stronger codec on ratio *and* decode at once |
-| delimited numeric text (CSV) | `libdeflate -12`, or the columnar rewrite if the floor can drop to ~700 MB/s | the columnar transform nearly doubles the ratio but its inverse caps the pair below the target |
-| dense natural-language text | `lz4hc -9` for a stable format; `zxc -7` if a pre-1.0 dependency is acceptable | this is where the floor costs the most, about 26% |
+| fixed-width numeric samples | **measure a byte-lane transpose before adopting it** | §4.3: on 16-bit image data it gave 32% more ratio *and* 28% more throughput; on the star catalogue it made both worse. "Numeric" does not predict which |
+| delimited numeric text (CSV) | `libdeflate` at the floor; the columnar rewrite if the floor can drop to ~460 MB/s | the rewrite adds 75% to the ratio, and its inverse at 751 MB/s — not the codec — is what caps the pair |
+| dense natural-language text | `lz4hc -9` for a stable format; `zxc -7` if a pre-1.0 dependency is acceptable | this is where the floor costs the most |
 | mixed or unknown | `lz4hc -9`, and re-measure — §7 | nothing generalises here except the method |
+| any of the above, if the real target is whole-machine | divide the target by the core count first | §4.6: independent blocks decode 2.2–2.8× faster in aggregate on four cores |
 
 **The log case is worth stating outright**, since it is the shape most likely to
 match a real workload:
