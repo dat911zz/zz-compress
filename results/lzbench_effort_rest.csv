@@ -1,0 +1,19 @@
+Compressor name,Compression speed,Decompression speed,Original size,Compressed size,Ratio,Filename
+memcpy,4909.52,5131.19,104857600,104857600,100.00,/home/user/zz-compress/data/corpus/power.csv
+lz4hc 1.10.0 -12,3.89,2716.81,104857600,20908666,19.94,/home/user/zz-compress/data/corpus/power.csv
+zstd 1.5.7 -17,2.35,810.16,104857600,11023097,10.51,/home/user/zz-compress/data/corpus/power.csv
+zstd 1.5.7 -19,1.03,747.87,104857600,10530095,10.04,/home/user/zz-compress/data/corpus/power.csv
+zstd 1.5.7 -22,0.31,682.74,104857600,10486707,10.00,/home/user/zz-compress/data/corpus/power.csv
+zstd 1.5.7 -d24 -16,2.44,813.15,104857600,11049905,10.54,/home/user/zz-compress/data/corpus/power.csv
+zstd 1.5.7 -d24 -19,0.99,738.71,104857600,10530095,10.04,/home/user/zz-compress/data/corpus/power.csv
+zstd 1.5.7 -d24 -22,0.39,699.35,104857600,10538947,10.05,/home/user/zz-compress/data/corpus/power.csv
+zstd 1.5.7 --long -d24 -19,0.91,703.95,104857600,10503162,10.02,/home/user/zz-compress/data/corpus/power.csv
+zstd 1.5.7 --long -d24 -22,0.35,629.33,104857600,10541864,10.05,/home/user/zz-compress/data/corpus/power.csv
+zstd 1.5.7 -d22 -19,1.12,740.78,104857600,10599950,10.11,/home/user/zz-compress/data/corpus/power.csv
+zstd 1.5.7 -d22 -22,0.45,777.46,104857600,10614144,10.12,/home/user/zz-compress/data/corpus/power.csv
+brotli 1.2.0 -d22 -9,7.08,522.12,104857600,14024659,13.37,/home/user/zz-compress/data/corpus/power.csv
+brotli 1.2.0 -d22 -11,0.38,435.41,104857600,10122673,9.65,/home/user/zz-compress/data/corpus/power.csv
+brotli 1.2.0 -d24 -9,5.40,390.33,104857600,14108247,13.45,/home/user/zz-compress/data/corpus/power.csv
+brotli 1.2.0 -d24 -11,0.36,389.81,104857600,10105243,9.64,/home/user/zz-compress/data/corpus/power.csv
+openzl 0.2.3 -p serial,177.35,338.50,104857600,19984168,19.06,/home/user/zz-compress/data/corpus/power.csv
+openzl 0.2.3 'zstd' -19,0.98,695.46,104857600,10530124,10.04,/home/user/zz-compress/data/corpus/power.csv

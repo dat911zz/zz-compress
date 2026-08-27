@@ -314,6 +314,16 @@ all on 16-bit image data, but the decoder pays for both inverses in series and
 the pair drops well below the target. Where the floor is 1 GB/s the single
 transpose is the right choice; where the floor relaxes, the composition is.
 
+**On delimited numeric text the filter dominates the codec choice entirely.** The
+best unfiltered configuration of any codec at any speed on `power.csv` is
+`brotli -d24 -11` at ratio 10.377, reached at 0.4 MB/s of encoding. With the
+column-major rewrite in front, `xz -9e` reaches **18.948** — 83% more. And the
+part worth pausing on: the rewrite plus `zstd -1` reaches 10.806, which already
+beats that best unfiltered figure while encoding roughly eight hundred times
+faster. For this shape of data the structural transform is worth more than every
+codec-level decision put together, and what limits the pair is the inverse, not
+the codec.
+
 ### 4.4 A dictionary is what makes small blocks affordable
 
 Independent blocks are what parallel decode and a bounded decoder footprint
