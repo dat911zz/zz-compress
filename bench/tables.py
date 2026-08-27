@@ -32,6 +32,9 @@ def rows(path=RES / "all_results.csv", keep_failed=False, source="lzbench"):
                 continue
             if source and r["source"] != source:
                 continue
+            # multi-thread rows are aggregate throughput, not per-core
+            if r.get("threads", "1") not in ("1", 1, ""):
+                continue
             if not keep_failed and r["roundtrip"] != "OK":
                 continue
             try:

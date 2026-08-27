@@ -235,3 +235,17 @@ wrote /home/user/zz-compress/results/preprocess.csv (54 rows)
   gharchive.ndjson zstd-22-free   ratio 18.548  c     1.2 MB/s  d    456.3 MB/s  win 134217728  OK
   gharchive.ndjson brotli-9       ratio 13.410  c    13.8 MB/s  d    593.6 MB/s  win 4194288    OK
   gharchive.ndjson brotli-11-w22  ratio 15.529  c     0.6 MB/s  d    519.8 MB/s  win 4194288    OK
+  gharchive.ndjson brotli-11-w24  ratio 17.811  c     0.6 MB/s  d    464.3 MB/s  win 16777200   OK
+  gharchive.ndjson xz-6           ratio 15.347  c     3.5 MB/s  d    162.1 MB/s  win 8388608    OK
+  gharchive.ndjson xz-9e-d16m     ratio 17.318  c     2.0 MB/s  d    177.4 MB/s  win 16777216   OK
+  gharchive.ndjson xz-9e          ratio 19.187  c     1.7 MB/s  d    172.5 MB/s  win 67108864   OK
+  gharchive.ndjson gzip-6         ratio  6.783  c    52.5 MB/s  d    189.2 MB/s  win 32768      OK
+  gharchive.ndjson bzip2-9        ratio  9.933  c     7.8 MB/s  d     33.7 MB/s  win 900000     OK
+== power.csv (104857600 bytes)
+  power.csv        lz4-1          ratio  3.421  c   372.6 MB/s  d    601.9 MB/s  win 4194304    OK
+  power.csv        lz4-12         ratio  5.010  c     3.7 MB/s  d    657.3 MB/s  win 4194304    OK
+  power.csv        zstd-1         ratio  6.573  c   253.7 MB/s  d    479.5 MB/s  win 524288     OK
+  power.csv        zstd-3         ratio  5.879  c   170.7 MB/s  d    457.1 MB/s  win 2097152    OK
+  power.csv        zstd-9         ratio  7.643  c    33.2 MB/s  d    555.1 MB/s  win 4194304    OK
+  power.csv        zstd-15        ratio  7.544  c     2.8 MB/s  d    542.5 MB/s  win 4194304    OK
+  power.csv        zstd-19        ratio  9.776  c     0.8 MB/s  d    423.9 MB/s  win 8388608    OK

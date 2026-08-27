@@ -430,10 +430,19 @@ The practical consequence for §5: if the real constraint is Gb/s across the
 machine rather than MB/s per core, divide the target by the core count before
 reading the recommendation tables, and expect roughly 2.5× rather than N×.
 
-Note that lzbench's own `-T` thread pool is *not* the source of these figures and
-should not be used for this question — it engages only for codecs carrying
-`BENCH_POOL_MT` and moved compression only. Its flat decode series is kept in
-`report/tables.md` under a heading that says so.
+**A second, independent measurement agrees.** lzbench's own `-T` thread pool,
+run over the same 16 MiB blocks, scales decode by **2.7–2.9× at four threads**
+across the whole codec set — `memcpy` included, at 3 400 → 9 264 MB/s
+(`results/lzbench_mt_T*.csv`). Two different arrangements, one using a thread
+pool inside a single process and one using a process per block, land on the same
+answer: roughly 2.5–2.9× from four cores, not 4×.
+
+One caution about those files, because it produced a wrong recommendation before
+it was caught: **they report aggregate throughput, not per-core.** Read into a
+per-core table they inflate everything — `zstd -9` on enwik8 appears at
+1 092 MB/s rather than its real 428 — and for a while this report recommended it
+on that basis. The collector carries a thread count now and every ranking table
+takes single-thread rows only.
 
 ## 5. Recommended configurations
 

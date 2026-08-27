@@ -92,7 +92,7 @@ def parse_lzbench_name(name):
     return fam, ver, " ".join(flags), level
 
 
-def load_lzbench(path, tier, block_kib):
+def load_lzbench(path, tier, block_kib, threads=1):
     rows = []
     with open(path, newline="") as fh:
         for r in csv.DictReader(fh):
@@ -126,7 +126,7 @@ def load_lzbench(path, tier, block_kib):
                 win = min(win, block_kib * 1024) if win else block_kib * 1024
                 wsrc = f"block size {block_kib} KiB"
             rows.append(dict(
-                source="lzbench", tier=tier, src_file=path.name,
+                source="lzbench", tier=tier, src_file=path.name, threads=threads,
                 file=pathlib.Path(r["Filename"]).name,
                 codec=fam, version=ver, config=r["Compressor name"],
                 level=level, block_kib=block_kib,
@@ -152,7 +152,7 @@ def load_cli(path):
     with open(path, newline="") as fh:
         for r in csv.DictReader(fh):
             rows.append(dict(
-                source="cli", tier="cli", src_file=path.name,
+                source="cli", tier="cli", src_file=path.name, threads=1,
                 file=r["file"], codec=r["codec"], version="",
                 config=r["label"], level="", block_kib=0,
                 orig_bytes=int(r["file_bytes"]), comp_bytes=int(r["comp_bytes"]),
@@ -173,7 +173,14 @@ def main(budget_bytes=16 * 1024 * 1024):
         m = re.search(r"_b(\d+)$", tier)
         block = int(m.group(1)) if m else 0
         tier = re.sub(r"_b\d+$", "", tier)
-        rows += load_lzbench(p, tier, block)
+        # A multi-thread run reports AGGREGATE throughput. Carrying the thread
+        # count is what keeps those rows out of the per-core tables -- without it
+        # a four-thread figure ranks as though one core produced it, which is how
+        # zstd -9 came to be recommended for enwik8 at "1092 MB/s".
+        mt = re.search(r"_T(\d+)", tier)
+        threads = int(mt.group(1)) if mt else 1
+        tier = re.sub(r"_T\d+", "", tier)
+        rows += load_lzbench(p, tier, block, threads)
     for p in sorted(RES.glob("baseline_cli*.csv")):
         rows += load_cli(p)
     if not rows:

@@ -68,6 +68,10 @@ def load(path=RES / "all_results.csv"):
         for r in csv.DictReader(fh):
             if r["codec"] == "memcpy" or r["roundtrip"] != "OK":
                 continue
+            if r["source"] != "lzbench":
+                continue          # CLI timings are whole-process, a different scale
+            if r.get("threads", "1") not in ("1", 1, ""):
+                continue          # multi-thread rows are aggregate, not per-core
             try:
                 r["_ratio"] = float(r["ratio"]); r["_d"] = float(r["dspeed_mbs"])
                 r["_c"] = float(r["cspeed_mbs"])

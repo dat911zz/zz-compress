@@ -102,6 +102,8 @@ def load(csv_path, fname, budget, sources=None):
             # plotting both would put two different measurements on one axis
             if r["source"] != "lzbench":
                 continue
+            if r.get("threads", "1") not in ("1", 1, ""):
+                continue          # aggregate, not per-core
             if sources and r["source"] not in sources:
                 continue
             if r["codec"] == "memcpy" or r["roundtrip"] != "OK":
