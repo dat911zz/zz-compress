@@ -1,0 +1,17 @@
+Compressor name,Compression speed,Decompression speed,Original size,Compressed size,Ratio,Filename
+memcpy,3872.42,4325.51,10485760,10485760,100.00,data/samples/enwik8.10m
+zpaq 7.15 -1,13.98,59.46,10485760,3780521,36.05,data/samples/enwik8.10m
+zpaq 7.15 -3,2.21,5.03,10485760,3163788,30.17,data/samples/enwik8.10m
+zpaq 7.15 -5,0.31,0.31,10485760,2187364,20.86,data/samples/enwik8.10m
+memcpy,3432.48,3410.85,10485760,10485760,100.00,data/samples/gharchive.10m
+zpaq 7.15 -1,26.88,99.35,10485760,1106920,10.56,data/samples/gharchive.10m
+zpaq 7.15 -3,4.74,15.62,10485760,857872,8.18,data/samples/gharchive.10m
+zpaq 7.15 -5,0.36,0.37,10485760,580463,5.54,data/samples/gharchive.10m
+memcpy,3562.67,4385.19,10485760,10485760,100.00,data/samples/power.10m
+zpaq 7.15 -1,26.84,76.48,10485760,2033489,19.39,data/samples/power.10m
+zpaq 7.15 -3,3.91,10.84,10485760,1331252,12.70,data/samples/power.10m
+zpaq 7.15 -5,0.33,0.32,10485760,623787,5.95,data/samples/power.10m
+memcpy,3456.23,4347.82,10485760,10485760,100.00,data/samples/silesia.10m
+zpaq 7.15 -1,14.14,56.62,10485760,3999568,38.14,data/samples/silesia.10m
+zpaq 7.15 -3,2.06,4.39,10485760,3281422,31.29,data/samples/silesia.10m
+zpaq 7.15 -5,0.31,0.31,10485760,2280986,21.75,data/samples/silesia.10m

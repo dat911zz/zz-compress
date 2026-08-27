@@ -146,3 +146,7 @@ verify: all checks passed
 
 ######## zpaq context-mixing ceiling, 10 MiB samples ######## 01:26:16
 == [zpaq] enwik8.10m (10485760 bytes)
+== [zpaq] gharchive.10m (10485760 bytes)
+== [zpaq] power.10m (10485760 bytes)
+== [zpaq] silesia.10m (10485760 bytes)
+wrote /home/user/zz-compress/results/lzbench_zpaq.csv (16 rows)
