@@ -293,6 +293,11 @@ codec and inverse filter in series (`results/prefilter_fast.csv`,
 | `silesia-sao` (star catalogue) | **1.301 @ 2 660** | 1.089 @ 1 319 | **1.471** | 1.225 |
 | `power.csv` (delimited numeric) | **6.831 @ 1 232** | — none clears it — | 9.958 | **17.410** |
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figs/prefilter_dark.png">
+  <img alt="Ratio against end-to-end decode throughput for three corpora, filtered points against unfiltered; the filter wins on the image, loses on the star catalogue, and gains ratio but not throughput on the CSV." src="figs/prefilter_light.png">
+</picture>
+
 Three different answers, and each is worth stating.
 
 **On the 16-bit image the filter wins on both axes at once.** A byte-lane
