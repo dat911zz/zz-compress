@@ -271,68 +271,69 @@ bigger window would have found. On the event log, `zstd -19 --long=24` at a
 encoder time — what that data rewards is match *reach*, which `--long` provides
 cheaply, rather than deeper search at short range.
 
-### 4.3 A pre-filter can beat a stronger codec on both axes at once
+### 4.3 A pre-filter can beat a stronger codec on both axes — on the right data
 
-This is the asymmetric lever the brief is looking for, and on structured numeric
-data it is decisive. A byte-lane transpose placed ahead of a fast codec can beat
-a much stronger codec on ratio *and* decode faster than it, because the transpose
-turns interleaved numeric bytes into several low-entropy runs that a weak match
-finder can exploit.
+This is the asymmetric lever the brief is looking for, and it is the largest one
+found. It is also the one that most needs checking against the specific data,
+because it does not generalise the way it first appears to.
 
-Full results in **`report/tables.md` → "Domain pre-filters, scored on end-to-end
-decode"**, and the figure is `report/figs/prefilter_*.png`. The ranking column
-there is end-to-end throughput — the codec and the inverse filter in series —
-because that is the figure the target applies to; ranking on the codec's own
-decode speed would flatter every filtered row by exactly the cost the decoder
-actually pays.
+Measured in memory, ratio against the original size, throughput being the pair's —
+codec and inverse filter in series (`results/prefilter_fast.csv`,
+`report/tables.md` → "Domain pre-filters"):
 
+| corpus | best unfiltered ≥ 1 GB/s | best filtered ≥ 1 GB/s | best unfiltered, any speed | best filtered, any speed |
+|---|--:|--:|--:|--:|
+| `silesia-x-ray` (16-bit image) | 1.382 @ 1 048 | **1.827 @ 1 338** | 1.658 | **2.100** |
+| `silesia-sao` (star catalogue) | **1.301 @ 2 660** | 1.089 @ 1 319 | **1.471** | 1.225 |
+| `power.csv` (delimited numeric) | **6.831 @ 1 232** | — none clears it — | 9.958 | **17.410** |
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="figs/prefilter_dark.png">
-  <img alt="Ratio against end-to-end decode throughput, filtered against unfiltered." src="figs/prefilter_light.png">
-</picture>
+Three different answers, and each is worth stating.
 
-Two cautions that the measurements themselves forced.
+**On the 16-bit image the filter wins on both axes at once.** A byte-lane
+transpose ahead of `zxc -7` reaches ratio 1.827 at 1 338 MB/s, against 1.382 at
+1 048 MB/s with no filter — 32% more ratio *and* 28% more throughput, because the
+transpose leaves the codec less work to do as well as less to encode. Composing
+delta with the transpose reaches 2.100, the best ratio of anything measured on
+that file, but the decoder then pays for both inverses in series and the pair
+falls below the floor.
+
+**On the star catalogue the same filter makes things worse.** Both files are
+fixed-width numeric records, and the transpose helps one and hurts the other:
+1.301 unfiltered against 1.089 transposed at the floor. Whatever `sao` has, it is
+not the property the transpose exploits — near-constant high bytes across
+consecutive records. This is the finding to carry away from the section: *a
+structural filter has to be validated on the actual data*, and "numeric" is not a
+fine enough description to predict it.
+
+**On delimited numeric text the filter dominates every codec decision but cannot
+hold the floor.** The column-major rewrite takes the best available ratio from
+9.958 to 17.410, a 75% gain, and the rewrite plus `zstd -1` already beats the best
+unfiltered configuration of any codec at any speed while encoding roughly eight
+hundred times faster. What stops it clearing 1 GB/s is the inverse, measured at
+**751 MB/s** (`results/filter_speed.csv`), not the codec — see §9, step 2.
+
+Two cautions the measurements themselves forced.
 
 **The inverse filter has to be measured in memory, and it has to be written
 properly.** A first attempt timed the filters as shell pipelines and put them low
 enough to condemn every one of them as a net loss. Two things were wrong with
-that, and the first one I initially diagnosed incorrectly.
-
-The measurement itself was disk-bound, not syscall-bound. Those runs wrote to
-`/tmp`, which on this host is ext4 rather than tmpfs, so they were measuring the
-disk. `results/filter_speed.csv` records `cat` both ways for comparison: read-only
-to `/dev/null`, and read-and-write on tmpfs. Neither is anywhere near the figures
-the filters were showing.
-
-But the deeper point does not depend on any pipeline ceiling: **a decoder applies
-the inverse filter to a buffer it already holds.** There is no read and no write
-in that path, so timing one through a shell pipeline charges the filter for I/O
-that the thing being modelled never performs. That is why `filters bench` exists,
-and why it is what the ratios in this section are paired with.
+that, and I diagnosed the first incorrectly at first: those runs wrote to `/tmp`,
+which on this host is ext4 rather than tmpfs, so they were measuring the disk —
+not, as I had said, syscall overhead. But the point does not depend on either:
+**a decoder applies the inverse to a buffer it already holds**, so there is no
+read and no write on that path, and timing one through a pipeline charges the
+filter for I/O the real thing never performs.
 
 The implementation mattered too. The transpose had been walking one byte lane
 across the whole array per pass, missing cache on nearly every access, and the lag
 transforms were nested loops over index arithmetic. Tiled and flattened, the
-inverses reach 1.9–2.2 GB/s for the transposes and around 1 GB/s for the lag
-transforms, against 750 MB/s for the columnar rewrite — which is what makes that
-one, and only that one, the binding constraint. Per-filter figures are in
-`results/filter_speed.csv`.
+inverses reach 1.9–2.2 GB/s for the transposes and around 1–1.4 GB/s for the lag
+transforms, against 751 MB/s for the columnar rewrite — which is what makes that
+one, and only that one, binding.
 
-**Composition is not free.** Delta followed by transpose gives the best ratio of
-all on 16-bit image data, but the decoder pays for both inverses in series and
-the pair drops well below the target. Where the floor is 1 GB/s the single
-transpose is the right choice; where the floor relaxes, the composition is.
-
-**On delimited numeric text the filter dominates the codec choice entirely.** The
-best unfiltered configuration of any codec at any speed on `power.csv` is
-`brotli -d24 -11` at ratio 10.377, reached at 0.4 MB/s of encoding. With the
-column-major rewrite in front, `xz -9e` reaches **18.948** — 83% more. And the
-part worth pausing on: the rewrite plus `zstd -1` reaches 10.806, which already
-beats that best unfiltered figure while encoding roughly eight hundred times
-faster. For this shape of data the structural transform is worth more than every
-codec-level decision put together, and what limits the pair is the inverse, not
-the codec.
+**Composition is not free.** The decoder pays for each inverse in series, so two
+filters that individually clear the floor may not together. On the 16-bit image
+that is exactly what happens.
 
 ### 4.4 A dictionary is what makes small blocks affordable
 

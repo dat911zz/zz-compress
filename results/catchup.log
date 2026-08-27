@@ -163,3 +163,10 @@ wrote results/lzbench_ceiling_silesia.csv (24 rows)
   power.csv            csvsplit9;     zstd-1         ratio 10.806  d_raw   465.6  d_e2e   180.2 MB/s  OK
   power.csv            -              zstd-9         ratio  7.643  d_raw   415.2  d_e2e   415.2 MB/s  OK
   power.csv            csvsplit9;     zstd-9         ratio 12.987  d_raw   523.2  d_e2e   196.8 MB/s  OK
+  power.csv            -              zstd-19-w24    ratio  9.703  d_raw   367.9  d_e2e   367.9 MB/s  OK
+  power.csv            csvsplit9;     zstd-19-w24    ratio 17.119  d_raw   483.4  d_e2e   179.3 MB/s  OK
+  power.csv            -              zstd-22-w24    ratio  9.717  d_raw   306.8  d_e2e   306.8 MB/s  OK
+  power.csv            csvsplit9;     zstd-22-w24    ratio 17.240  d_raw   435.8  d_e2e   172.7 MB/s  OK
+  power.csv            -              brotli-11-w24  ratio 10.371  d_raw   339.1  d_e2e   339.1 MB/s  OK
+  power.csv            csvsplit9;     brotli-11-w24  ratio 18.162  d_raw   349.5  d_e2e   160.5 MB/s  OK
+  power.csv            -              xz-9e-d16m     ratio 11.054  d_raw   105.7  d_e2e   105.7 MB/s  OK
