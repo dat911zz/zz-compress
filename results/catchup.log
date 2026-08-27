@@ -335,3 +335,6 @@ libdeflate-gzip -12 (or libdeflate's API); output is plain DEFLATE
   ok    report/tables.md matches what results/ generates
 
 verify: all checks passed
+  [saved: final regeneration]
+
+######## CATCH-UP DONE 04:24:28 ########

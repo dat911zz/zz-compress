@@ -144,6 +144,25 @@ Corpora are capped at 100 MiB per stream; the ceiling references, which decode a
 single-digit MB/s, run on 10 MiB samples and are compared only against a frontier
 measured on those same samples.
 
+**How much precision to attribute to any of this.** Sixty configurations were
+measured by two or more independent runs during the study, which makes the
+run-to-run spread measurable rather than assumed. For decompression throughput,
+same file, same configuration, same block size, single-thread
+(`results/repeatability.json`):
+
+| | relative spread, (max − min) / median |
+|---|--:|
+| median | **5.2%** |
+| 75th percentile | 7.3% |
+| 90th percentile | 19.7% |
+
+So a difference of a few percent in this report is noise, and one under about
+20% deserves caution unless the mechanism explains it. The differences the
+conclusions rest on — 25% for the speed floor, 32% and 75% for the pre-filters,
+2.2–2.9× for parallel decode, 45–75% of ceiling — are all well outside that band.
+`memcpy` is the worst offender at 70%+, which is what one would expect of a
+purely bandwidth-bound loop sharing a machine.
+
 **Establishing the decoder window.** A codec is only counted as within budget
 when its window is *known*: read back from the container, resolved with
 `zstd --show-default-cparams`, or taken from a named constant in the codec's own
@@ -705,6 +724,14 @@ data has to live.
 perceptual codecs are not in scope even for the image-like members of the corpus.
 The byte-lane transpose result in §4.3 is the lossless equivalent of what a lossy
 image codec would exploit, and it is measured.
+
+**A conclusion about `-march=native`.** Upstream lzbench builds with `-O3` and no
+architecture flag, so every primary figure here is from a portable build. The
+comparison was run (`results/march_native.csv`) and the answer is that there is
+no answer: the differences range from −18% to +23% and change sign between
+corpora for the same codec, which places them inside the run-to-run band measured
+in §3. Nothing in this report would change if it were rebuilt with the flag, and
+nothing here establishes that it helps.
 
 **Anything beyond a 100 MiB sample per stream.** Ratio grows slowly with stream
 length for LZ codecs, so the absolute figures here are conservative for longer

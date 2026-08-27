@@ -1,0 +1,8 @@
+{
+  "n_configs": 60,
+  "median_relative_spread": 0.0517,
+  "p75": 0.0731,
+  "p90": 0.197,
+  "worst": 0.7516,
+  "note": "Relative spread of decompression MB/s for the same (file, config, block size) measured by two or more independent lzbench invocations, single-thread rows only. Bounds how much a difference in this report can be attributed to the configuration rather than to run-to-run noise."
+}
