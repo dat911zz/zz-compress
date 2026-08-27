@@ -72,6 +72,7 @@ collect:
 
 figures: collect
 	python3 bench/plot.py --target-mbs $(TARGET_MBS) --budget-mb $(BUDGET_MB)
+	python3 bench/correlate.py
 
 tables: collect
 	python3 bench/tables.py

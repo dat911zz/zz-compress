@@ -1,6 +1,6 @@
 {
-  "n_pairs": 426,
-  "spearman_rho": 0.7996,
-  "direction_agreement": 0.8826,
-  "note": "Each point is one codec configuration measured on two corpora; x = ratio(B)/ratio(A), y = decode_speed(B)/decode_speed(A). Whole-stream lzbench rows only."
+  "n_pairs": 528,
+  "spearman_rho": 0.8325,
+  "direction_agreement": 0.9034,
+  "note": "Each point is one codec configuration measured on two corpora; x = ratio(B)/ratio(A), y = decode(B)/decode(A). Whole-stream single-thread rows only."
 }

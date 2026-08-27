@@ -30,8 +30,8 @@ save() {
       commit -q -m "results: $1" 2>/dev/null && echo "  [saved: $1]"
 }
 checkpoint() {
-  python3 bench/collect.py && python3 bench/plot.py && python3 bench/tables.py \
-    && python3 bench/recommend.py && python3 bench/verify.py
+  python3 bench/collect.py && python3 bench/plot.py && python3 bench/correlate.py \
+    && python3 bench/tables.py && python3 bench/recommend.py && python3 bench/verify.py
 }
 
 stage "effort tier, remaining corpora"
