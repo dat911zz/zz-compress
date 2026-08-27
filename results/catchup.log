@@ -263,3 +263,7 @@ wrote /home/user/zz-compress/results/preprocess.csv (54 rows)
   power.csv        gzip-6         ratio  6.466  c    22.6 MB/s  d    182.8 MB/s  win 32768      OK
   power.csv        bzip2-9        ratio 10.286  c    11.5 MB/s  d     44.7 MB/s  win 900000     OK
 wrote /home/user/zz-compress/results/baseline_cli.csv (40 rows)
+  [saved: CLI verification]
+
+######## build-flag check: does -march=native move anything? ######## 04:12:55
+== rebuilding with -march=native

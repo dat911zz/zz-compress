@@ -271,6 +271,24 @@ against their window-clamped equivalents (`report/tables.md` → "Cost of the
 the same corpora, the two constraints are not comparable: the memory budget is
 nearly free, and the throughput target is where the real trade sits.
 
+The end-to-end runs confirm it directly, and give the memory figures a reader
+sizing a real system needs (`results/baseline_cli.csv`, all 40 configurations
+SHA-256 round-trip verified, no failures). On `power.csv`:
+
+| configuration | declared window | measured peak RSS | ratio |
+|---|--:|--:|--:|
+| `xz --lzma2=preset=9e,dict=16MiB` | 16 MiB | 18.4 MiB | 11.054 |
+| `xz -9e` | 64 MiB | 67.6 MiB | 11.078 |
+| `zstd --ultra -22 --zstd=wlog=24` | 16 MiB | 20.9 MiB | **9.717** |
+| `zstd --ultra -22` (stock) | 128 MiB | 105.9 MiB | 9.694 |
+
+Quadrupling xz's dictionary buys 0.2%. Giving zstd eight times the window makes
+it very slightly *worse* — on this corpus the extra reach finds nothing and the
+larger search space costs the parser something. Note also the gap between the
+declared window and the measured RSS: a 16 MiB window costs about 20 MiB of
+process memory, so a budget stated as total RSS rather than as window would need
+that headroom.
+
 One reason the budget costs so little is that `--long` recovers most of what a
 bigger window would have found. On the event log, `zstd -19 --long=24` at a
 16 MiB window beats `zstd -22` at the same window outright and costs half the

@@ -662,11 +662,24 @@ _source: `results/baseline_cli.csv`. Whole-process wall clock on tmpfs with SHA-
 | gharchive.ndjson | `zstd-22-w24` | 16.538 | 16 384 KiB | — | yes | OK |
 | gharchive.ndjson | `zstd-3` | 10.387 | 2 048 KiB | — | yes | OK |
 | gharchive.ndjson | `zstd-9` | 12.532 | 4 096 KiB | — | yes | OK |
+| power.csv | `brotli-11-w22` | 10.357 | 4 095 KiB | — | yes | OK |
+| power.csv | `brotli-11-w24` | 10.371 | 16 383 KiB | — | yes | OK |
+| power.csv | `brotli-9` | 7.458 | 4 095 KiB | — | yes | OK |
+| power.csv | `bzip2-9` | 10.286 | 878 KiB | — | yes | OK |
+| power.csv | `gzip-6` | 6.466 | 32 KiB | — | yes | OK |
 | power.csv | `lz4-1` | 3.421 | 4 096 KiB | — | yes | OK |
 | power.csv | `lz4-12` | 5.010 | 4 096 KiB | — | yes | OK |
+| power.csv | `xz-6` | 11.045 | 8 192 KiB | 9 216 KiB | yes | OK |
+| power.csv | `xz-9e` | 11.078 | 65 536 KiB | 66 560 KiB | no | OK |
+| power.csv | `xz-9e-d16m` | 11.054 | 16 384 KiB | 17 408 KiB | yes | OK |
 | power.csv | `zstd-1` | 6.573 | 512 KiB | — | yes | OK |
 | power.csv | `zstd-15` | 7.544 | 4 096 KiB | — | yes | OK |
 | power.csv | `zstd-19` | 9.776 | 8 192 KiB | — | yes | OK |
+| power.csv | `zstd-19-ldm24` | 9.703 | 16 384 KiB | — | yes | OK |
+| power.csv | `zstd-19-w24` | 9.703 | 16 384 KiB | — | yes | OK |
+| power.csv | `zstd-22-free` | 9.694 | 131 072 KiB | — | no | OK |
+| power.csv | `zstd-22-ldm24` | 9.680 | 16 384 KiB | — | yes | OK |
+| power.csv | `zstd-22-w24` | 9.717 | 16 384 KiB | — | yes | OK |
 | power.csv | `zstd-3` | 5.879 | 2 048 KiB | — | yes | OK |
 | power.csv | `zstd-9` | 7.643 | 4 096 KiB | — | yes | OK |
 
