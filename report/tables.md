@@ -73,7 +73,7 @@ _source: `results/all_results.csv` (within the 16 MiB decoder budget)_
 | **≥ 1 500** | `lzsse4 2019-04-18 -16` | 2.577 | 3.105 | 2 822 |
 | **≥ 1 000** | `zxc 0.13.2 -7` | 2.690 | 2.974 | 1 474 |
 | **≥ 700** | `zxc 0.13.2 -7` | 2.690 | 2.974 | 1 474 |
-| **≥ 400** | `zstd 1.5.7 -d24 -22` | 3.592 | 2.227 | 401 |
+| **≥ 400** | `zstd 1.5.7 --long -d24 -22` | 3.592 | 2.227 | 408 |
 | **≥ 200** | `brotli 1.2.0 -d24 -11` | 3.709 | 2.157 | 215 |
 | **any speed** | `brotli 1.2.0 -d24 -11` | 3.709 | 2.157 | 215 |
 
@@ -81,10 +81,10 @@ _source: `results/all_results.csv` (within the 16 MiB decoder budget)_
 
 | decode floor (MB/s) | best config within 16 MiB | ratio | bits/byte | measured decode MB/s |
 |---|---|--:|--:|--:|
-| **≥ 2 000** | `lzav 5.16 -2` | 8.857 | 0.903 | 3 691 |
-| **≥ 1 500** | `zstd 1.5.7 -d24 -22` | 13.460 | 0.594 | 1 772 |
-| **≥ 1 000** | `zstd 1.5.7 -d24 -22` | 13.460 | 0.594 | 1 772 |
-| **≥ 700** | `zstd 1.5.7 -d24 -22` | 13.460 | 0.594 | 1 772 |
+| **≥ 2 000** | `zstd 1.5.7 -17` | 12.970 | 0.617 | 2 070 |
+| **≥ 1 500** | `zstd 1.5.7 --long -d24 -22` | 13.462 | 0.594 | 1 934 |
+| **≥ 1 000** | `zstd 1.5.7 --long -d24 -22` | 13.462 | 0.594 | 1 934 |
+| **≥ 700** | `zstd 1.5.7 --long -d24 -22` | 13.462 | 0.594 | 1 934 |
 | **≥ 400** | `brotli 1.2.0 -d24 -11` | 14.701 | 0.544 | 635 |
 | **≥ 200** | `brotli 1.2.0 -d24 -11` | 14.701 | 0.544 | 635 |
 | **any speed** | `brotli 1.2.0 -d24 -11` | 14.701 | 0.544 | 635 |
@@ -96,8 +96,8 @@ _source: `results/all_results.csv` (within the 16 MiB decoder budget)_
 | **≥ 2 000** | `zxc 0.13.2 -7` | 6.010 | 1.331 | 2 281 |
 | **≥ 1 500** | `zxc 0.13.2 -7` | 6.010 | 1.331 | 2 281 |
 | **≥ 1 000** | `libdeflate 1.25 -12` | 7.488 | 1.068 | 1 213 |
-| **≥ 700** | `libdeflate 1.25 -12` | 7.488 | 1.068 | 1 213 |
-| **≥ 400** | `zstd 1.5.7 -19` | 8.996 | 0.889 | 635 |
+| **≥ 700** | `zstd 1.5.7 --long -d24 -19` | 9.108 | 0.878 | 732 |
+| **≥ 400** | `brotli 1.2.0 -d22 -11` | 9.905 | 0.808 | 427 |
 | **≥ 200** | `brotli 1.2.0 -d24 -11` | 9.920 | 0.806 | 351 |
 | **any speed** | `bzip2 1.0.8 -9` | 10.098 | 0.792 | 43 |
 
@@ -207,8 +207,12 @@ _source: `results/all_results.csv`_
 | file | best within budget | ratio | best over budget | ratio | gain from breaking the budget |
 |---|---|--:|---|--:|--:|
 | enwik8 | `brotli -d24 -11` | 3.885 | `zstd -22` | 3.957 | +1.9% |
+| enwik8.10m | `brotli -d24 -11` | 3.709 | `zstd -22` | 3.592 | -3.1% |
+| gharchive.10m | `brotli -d24 -11` | 14.701 | `zstd -22` | 13.460 | -8.4% |
 | gharchive.ndjson | `zstd --long -d24 -19` | 18.228 | `zstd -22` | 18.573 | +1.9% |
+| power.10m | `bzip2 -9` | 10.098 | `zstd -22` | 8.911 | -11.8% |
 | power.csv | `brotli -d24 -11` | 10.377 | `zstd -22` | 9.999 | -3.6% |
+| silesia.10m | `bzip2 -9` | 3.550 | `zstd -22` | 3.508 | -1.2% |
 | silesia.tar | `brotli -d24 -11` | 4.973 | `zstd -22` | 4.678 | -5.9% |
 
 
@@ -530,7 +534,7 @@ _source: `results/all_results.csv`, ceiling runs on 10 MiB samples_
 | corpus | strongest coder measured | its ratio | its decode MB/s | best at ≥ 1 GB/s | ratio | % of ceiling | decode speed-up |
 |---|---|--:|--:|---|--:|--:|--:|
 | enwik8 (10 MiB) | `zpaq -5` | 4.794 | 0.31 | `zxc -7` | 2.690 | **56%** | 4 755x |
-| gharchive (10 MiB) | `zpaq -5` | 18.064 | 0.37 | `zstd -d24 -22` | 13.460 | **75%** | 4 788x |
+| gharchive (10 MiB) | `zpaq -5` | 18.064 | 0.37 | `zstd --long -d24 -22` | 13.462 | **75%** | 5 228x |
 | power (10 MiB) | `zpaq -5` | 16.810 | 0.32 | `libdeflate -12` | 7.488 | **45%** | 3 789x |
 | silesia (10 MiB) | `zpaq -5` | 4.597 | 0.31 | `zxc -7` | 2.686 | **58%** | 5 246x |
 

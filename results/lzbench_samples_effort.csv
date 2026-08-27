@@ -1,0 +1,73 @@
+Compressor name,Compression speed,Decompression speed,Original size,Compressed size,Ratio,Filename
+memcpy,3586.87,8047.19,10485760,10485760,100.00,data/samples/enwik8.10m
+lz4hc 1.10.0 -12,12.70,1803.14,10485760,4426124,42.21,data/samples/enwik8.10m
+zstd 1.5.7 -17,1.71,567.96,10485760,2971478,28.34,data/samples/enwik8.10m
+zstd 1.5.7 -19,1.40,436.08,10485760,2921764,27.86,data/samples/enwik8.10m
+zstd 1.5.7 -22,1.22,531.54,10485760,2919031,27.84,data/samples/enwik8.10m
+zstd 1.5.7 -d24 -16,2.54,610.26,10485760,3025478,28.85,data/samples/enwik8.10m
+zstd 1.5.7 -d24 -19,1.36,516.28,10485760,2921764,27.86,data/samples/enwik8.10m
+zstd 1.5.7 -d24 -22,1.29,541.75,10485760,2919031,27.84,data/samples/enwik8.10m
+zstd 1.5.7 --long -d24 -19,1.34,509.33,10485760,2919330,27.84,data/samples/enwik8.10m
+zstd 1.5.7 --long -d24 -22,1.14,408.28,10485760,2918906,27.84,data/samples/enwik8.10m
+zstd 1.5.7 -d22 -19,1.43,503.32,10485760,2985781,28.47,data/samples/enwik8.10m
+zstd 1.5.7 -d22 -22,1.55,546.89,10485760,2985749,28.47,data/samples/enwik8.10m
+brotli 1.2.0 -d22 -9,4.70,302.19,10485760,3125320,29.81,data/samples/enwik8.10m
+brotli 1.2.0 -d22 -11,0.36,301.04,10485760,2865434,27.33,data/samples/enwik8.10m
+brotli 1.2.0 -d24 -9,3.97,257.86,10485760,3102164,29.58,data/samples/enwik8.10m
+brotli 1.2.0 -d24 -11,0.35,223.31,10485760,2827379,26.96,data/samples/enwik8.10m
+openzl 0.2.3 -p serial,141.38,345.67,10485760,4403403,41.99,data/samples/enwik8.10m
+openzl 0.2.3 'zstd' -19,1.32,425.90,10485760,2921793,27.86,data/samples/enwik8.10m
+memcpy,3728.97,8723.59,10485760,10485760,100.00,data/samples/gharchive.10m
+lz4hc 1.10.0 -12,24.07,3563.80,10485760,1771501,16.89,data/samples/gharchive.10m
+zstd 1.5.7 -17,5.34,2069.72,10485760,808433,7.71,data/samples/gharchive.10m
+zstd 1.5.7 -19,2.80,1818.34,10485760,782384,7.46,data/samples/gharchive.10m
+zstd 1.5.7 -22,1.75,2027.70,10485760,779060,7.43,data/samples/gharchive.10m
+zstd 1.5.7 -d24 -16,7.04,2059.78,10485760,860884,8.21,data/samples/gharchive.10m
+zstd 1.5.7 -d24 -19,2.96,1970.54,10485760,782384,7.46,data/samples/gharchive.10m
+zstd 1.5.7 -d24 -22,1.69,1821.72,10485760,779060,7.43,data/samples/gharchive.10m
+zstd 1.5.7 --long -d24 -19,2.41,1701.17,10485760,780282,7.44,data/samples/gharchive.10m
+zstd 1.5.7 --long -d24 -22,1.54,1934.41,10485760,778900,7.43,data/samples/gharchive.10m
+zstd 1.5.7 -d22 -19,3.17,1708.87,10485760,815496,7.78,data/samples/gharchive.10m
+zstd 1.5.7 -d22 -22,1.89,1888.31,10485760,814243,7.77,data/samples/gharchive.10m
+brotli 1.2.0 -d22 -9,14.85,702.58,10485760,840850,8.02,data/samples/gharchive.10m
+brotli 1.2.0 -d22 -11,0.64,693.28,10485760,743647,7.09,data/samples/gharchive.10m
+brotli 1.2.0 -d24 -9,13.00,675.74,10485760,810415,7.73,data/samples/gharchive.10m
+brotli 1.2.0 -d24 -11,0.62,656.44,10485760,713266,6.80,data/samples/gharchive.10m
+openzl 0.2.3 -p serial,383.50,849.95,10485760,1369020,13.06,data/samples/gharchive.10m
+openzl 0.2.3 'zstd' -19,2.73,1659.31,10485760,782412,7.46,data/samples/gharchive.10m
+memcpy,3323.39,7313.62,10485760,10485760,100.00,data/samples/power.10m
+lz4hc 1.10.0 -12,4.24,2642.40,10485760,2137577,20.39,data/samples/power.10m
+zstd 1.5.7 -17,2.13,801.34,10485760,1178115,11.24,data/samples/power.10m
+zstd 1.5.7 -19,1.02,746.00,10485760,1165657,11.12,data/samples/power.10m
+zstd 1.5.7 -22,0.42,720.98,10485760,1176753,11.22,data/samples/power.10m
+zstd 1.5.7 -d24 -16,2.42,753.28,10485760,1186212,11.31,data/samples/power.10m
+zstd 1.5.7 -d24 -19,1.04,773.36,10485760,1165657,11.12,data/samples/power.10m
+zstd 1.5.7 -d24 -22,0.43,778.03,10485760,1176753,11.22,data/samples/power.10m
+zstd 1.5.7 --long -d24 -19,0.98,732.18,10485760,1151287,10.98,data/samples/power.10m
+zstd 1.5.7 --long -d24 -22,0.42,776.75,10485760,1179349,11.25,data/samples/power.10m
+zstd 1.5.7 -d22 -19,1.23,779.90,10485760,1160928,11.07,data/samples/power.10m
+zstd 1.5.7 -d22 -22,0.51,782.83,10485760,1181226,11.27,data/samples/power.10m
+brotli 1.2.0 -d22 -9,6.80,501.38,10485760,1451787,13.85,data/samples/power.10m
+brotli 1.2.0 -d22 -11,0.39,427.35,10485760,1058667,10.10,data/samples/power.10m
+brotli 1.2.0 -d24 -9,6.23,414.41,10485760,1454672,13.87,data/samples/power.10m
+brotli 1.2.0 -d24 -11,0.37,380.78,10485760,1057059,10.08,data/samples/power.10m
+openzl 0.2.3 -p serial,176.65,368.70,10485760,2025731,19.32,data/samples/power.10m
+openzl 0.2.3 'zstd' -19,1.06,701.66,10485760,1165685,11.12,data/samples/power.10m
+memcpy,3327.98,7679.27,10485760,10485760,100.00,data/samples/silesia.10m
+lz4hc 1.10.0 -12,9.95,1722.06,10485760,4525449,43.16,data/samples/silesia.10m
+zstd 1.5.7 -17,1.40,531.76,10485760,3041945,29.01,data/samples/silesia.10m
+zstd 1.5.7 -19,1.04,414.36,10485760,2990163,28.52,data/samples/silesia.10m
+zstd 1.5.7 -22,1.01,393.77,10485760,2989186,28.51,data/samples/silesia.10m
+zstd 1.5.7 -d24 -16,1.77,507.55,10485760,3067639,29.26,data/samples/silesia.10m
+zstd 1.5.7 -d24 -19,1.07,456.62,10485760,2990163,28.52,data/samples/silesia.10m
+zstd 1.5.7 -d24 -22,1.03,480.83,10485760,2989186,28.51,data/samples/silesia.10m
+zstd 1.5.7 --long -d24 -19,1.09,494.84,10485760,2989470,28.51,data/samples/silesia.10m
+zstd 1.5.7 --long -d24 -22,1.06,529.09,10485760,2989186,28.51,data/samples/silesia.10m
+zstd 1.5.7 -d22 -19,1.45,571.52,10485760,3038918,28.98,data/samples/silesia.10m
+zstd 1.5.7 -d22 -22,1.38,427.21,10485760,3038781,28.98,data/samples/silesia.10m
+brotli 1.2.0 -d22 -9,3.90,291.67,10485760,3257920,31.07,data/samples/silesia.10m
+brotli 1.2.0 -d22 -11,0.37,302.69,10485760,2991350,28.53,data/samples/silesia.10m
+brotli 1.2.0 -d24 -9,3.29,236.72,10485760,3248899,30.98,data/samples/silesia.10m
+brotli 1.2.0 -d24 -11,0.36,259.77,10485760,2966937,28.29,data/samples/silesia.10m
+openzl 0.2.3 -p serial,139.13,320.82,10485760,4492342,42.84,data/samples/silesia.10m
+openzl 0.2.3 'zstd' -19,1.21,498.30,10485760,2990192,28.52,data/samples/silesia.10m

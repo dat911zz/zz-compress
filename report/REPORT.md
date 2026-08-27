@@ -625,6 +625,13 @@ practical — and the frontier they are compared against is measured on those sa
 samples, because ratio depends on input size. Full table in **`report/tables.md`
 → "Distance to the empirical ceiling"**.
 
+One caveat on reading it: both sides of that comparison move with stream length,
+and not by the same amount. `zstd --long -d24 -19` reaches 13.46 on the 10 MiB
+event-log sample and **18.23 on the full 100 MiB stream**, because long-distance
+matching has far more to find in a longer stream. The percentages below are
+therefore a floor on what the fast side achieves at realistic sizes, not a
+ceiling on it.
+
 The strongest coder on every corpus is `zpaq -5`, and the shape of the answer:
 
 **A decoder held to 1 GB/s reaches roughly half to three quarters of the ratio
