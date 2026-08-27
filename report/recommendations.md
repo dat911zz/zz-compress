@@ -24,7 +24,7 @@ zstd -19 -T1 --long=24 -c < in > out   /   zstd -dc < in > out
 |---|---|--:|--:|---|
 | best ratio at the target | `brotli 1.2.0 -d22 -11` | 10.352 | 1 188 | stable format, shipped in every browser |
 | best ratio at the target, stable format only | `brotli 1.2.0 -d22 -11` | 10.352 | 1 188 | stable format, shipped in every browser |
-| best ratio at any speed | `brotli 1.2.0 -d22 -11` | 10.352 | 376 | stable format, shipped in every browser |
+| best ratio at any speed | `brotli 1.2.0 -d24 -11` | 10.377 | 390 | stable format, shipped in every browser |
 
 ```
 brotli -q 11 -w 22 -c < in > out   /   brotli -dc < in > out
@@ -50,7 +50,7 @@ zstd -9 -T1 -c < in > out   /   zstd -dc < in > out
 |---|---|--:|--:|---|
 | best ratio at the target | `zstd 1.5.7 -19` | 4.578 | 1 246 | stable format, widely deployed |
 | best ratio at the target, stable format only | `zstd 1.5.7 -19` | 4.578 | 1 246 | stable format, widely deployed |
-| best ratio at any speed | `brotli 1.2.0 -d22 -11` | 4.881 | 287 | stable format, shipped in every browser |
+| best ratio at any speed | `brotli 1.2.0 -d24 -11` | 4.973 | 234 | stable format, shipped in every browser |
 
 ```
 zstd -19 -T1 -c < in > out   /   zstd -dc < in > out

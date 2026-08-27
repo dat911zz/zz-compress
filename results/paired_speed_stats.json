@@ -2,28 +2,28 @@
   {
     "base": "enwik8",
     "other": "gharchive.ndjson",
-    "n": 71,
-    "faster": 71,
-    "median_speedup": 2.0128681637879877,
-    "base_median_ratio": 2.2483,
-    "other_median_ratio": 5.9718
+    "n": 88,
+    "faster": 88,
+    "median_speedup": 2.1658029321513808,
+    "base_median_ratio": 2.3859,
+    "other_median_ratio": 6.2506
   },
   {
     "base": "enwik8",
     "other": "power.csv",
-    "n": 71,
-    "faster": 58,
-    "median_speedup": 1.4432373295338896,
-    "base_median_ratio": 2.2483,
-    "other_median_ratio": 4.663
+    "n": 88,
+    "faster": 75,
+    "median_speedup": 1.5677454930116361,
+    "base_median_ratio": 2.3859,
+    "other_median_ratio": 5.0007
   },
   {
     "base": "enwik8",
     "other": "silesia.tar",
-    "n": 71,
-    "faster": 69,
-    "median_speedup": 1.3370706023506937,
-    "base_median_ratio": 2.2483,
-    "other_median_ratio": 2.883
+    "n": 88,
+    "faster": 86,
+    "median_speedup": 1.3541021294835076,
+    "base_median_ratio": 2.3859,
+    "other_median_ratio": 3.0671
   }
 ]
