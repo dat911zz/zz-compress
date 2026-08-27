@@ -21,7 +21,7 @@ bằng cấu hình nào, và còn cách trần thực nghiệm bao xa?
    Spearman giữa mức thay đổi ratio và mức thay đổi tốc độ giải mã là **0.800**,
    cùng chiều **88%** số trường hợp. Hệ quả: trên log JSON lặp nhiều, mốc này
    gần như **miễn phí** (vài phần trăm); trên text đặc, CSV số và corpus hỗn hợp, nó tốn
-   khoảng **một phần tư** ratio.
+   từ **một phần tư đến một phần ba** ratio.
 
 2. **Không tồn tại một cấu hình duy nhất.** Bốn corpus cho bốn người thắng khác
    nhau (`zstd`, `libdeflate`, `zxc`, `lizard`). Khuyến nghị được chia theo hình
@@ -220,8 +220,8 @@ things about it held through every revision:
 
 * On the **repetitive event log the floor is close to free** — a few percent.
   The best configuration at any speed is barely ahead of the best above 1 GB/s.
-* On **dense text, the numeric CSV and the mixed corpus it costs roughly a
-  quarter** of the ratio available at any speed.
+* On **dense text, the numeric CSV and the mixed corpus it costs a quarter to a
+  third** of the ratio available at any speed.
 * The four corpora have **four different winners** at the floor, which is why §5
   gives one recommendation per data shape rather than one overall.
 
@@ -283,12 +283,19 @@ lzbench, `--zstd=wlog=24` on the command line — which keeps levels 20–22
 available at a 16 MiB window. `xz -9` (64 MiB dictionary) is out for the same
 reason; `xz` with `--lzma2=preset=9e,dict=16MiB` is the in-budget equivalent.
 
-**What that restriction actually costs is small.** Running the stock high levels
-against their window-clamped equivalents (`report/tables.md` → "Cost of the
-16 MiB decoder budget"), letting the decoder use 128 MiB instead of 16 MiB buys
-**about 2%** more ratio. Set against the roughly 25% the *speed* floor costs on
-the same corpora, the two constraints are not comparable: the memory budget is
-nearly free, and the throughput target is where the real trade sits.
+**What that restriction actually costs is nothing.** Comparing the best
+configuration inside the budget against the best one outside it, across eight
+measurements (`report/tables.md` → "Cost of the 16 MiB decoder budget"): giving
+the decoder 128 MiB instead of 16 MiB buys **at most 1.9%**, and on six of the
+eight it is *worse* — by up to 11.8%. The reason is that the over-budget option
+is a bigger window and nothing else, while inside the budget there are better
+things to spend on: long-distance matching, a stronger entropy stage, a different
+codec entirely.
+
+Set against the quarter to a third that the *speed* floor costs on the same
+corpora, the two constraints are not comparable. **The 16 MiB budget is not a
+binding constraint on this data at all; the throughput target is where the entire
+trade sits.**
 
 The end-to-end runs confirm it directly, and give the memory figures a reader
 sizing a real system needs (`results/baseline_cli.csv`, all 40 configurations
