@@ -1,0 +1,25 @@
+Compressor name,Compression speed,Decompression speed,Original size,Compressed size,Ratio,Filename
+memcpy,3602.18,9148.82,10485760,10485760,100.00,data/samples/silesia.10m
+xz 5.8.3 -6,1.14,93.96,10485760,2971508,28.34,data/samples/silesia.10m
+xz 5.8.3 -9,1.06,84.62,10485760,2970412,28.33,data/samples/silesia.10m
+lzma 26.01 -9,1.14,66.21,10485760,2970702,28.33,data/samples/silesia.10m
+csc 2016-10-13 -1,12.10,36.17,10485760,3258641,31.08,data/samples/silesia.10m
+csc 2016-10-13 -5,2.31,36.46,10485760,2871074,27.38,data/samples/silesia.10m
+lzham 1.0 -d24 -0,5.76,119.57,10485760,4404322,42.00,data/samples/silesia.10m
+lzham 1.0 -d24 -4,0.80,178.24,10485760,2992519,28.54,data/samples/silesia.10m
+bzip2 1.0.8 -9,10.56,22.72,10485760,2953802,28.17,data/samples/silesia.10m
+bzip3 1.5.3 -1,8.66,0.00,10485760,2319071,22.12,data/samples/silesia.10m
+bzip3 1.5.3 -4,6.60,6.60,10485760,2435522,23.23,data/samples/silesia.10m
+bsc 3.3.12 -m0 -e2,9.19,11.83,10485760,2415248,23.03,data/samples/silesia.10m
+bsc 3.3.12 -m5 -e1,18.18,7.09,10485760,2540324,24.23,data/samples/silesia.10m
+kanzi 2.5.3 -1,96.14,529.82,10485760,4825017,46.01,data/samples/silesia.10m
+kanzi 2.5.3 -3,54.37,148.76,10485760,3334011,31.80,data/samples/silesia.10m
+kanzi 2.5.3 -5,18.31,46.51,10485760,2675498,25.52,data/samples/silesia.10m
+kanzi 2.5.3 -7,8.96,12.70,10485760,2403233,22.92,data/samples/silesia.10m
+kanzi 2.5.3 -9,0.96,1.40,10485760,2285281,21.79,data/samples/silesia.10m
+ppmd8 26.01 -4,8.03,7.01,10485760,2653527,25.31,data/samples/silesia.10m
+ppmd8 26.01 -9,2.90,2.75,10485760,2419155,23.07,data/samples/silesia.10m
+fastlzma2 1.0.1 -10,2.96,67.55,10485760,3000425,28.61,data/samples/silesia.10m
+lzlib 1.16 -9,1.02,51.34,10485760,2967954,28.30,data/samples/silesia.10m
+brotli 1.2.0 -d24 -11,0.39,256.49,10485760,2966937,28.29,data/samples/silesia.10m
+zstd 1.5.7 -d24 -22,1.17,490.55,10485760,2989186,28.51,data/samples/silesia.10m

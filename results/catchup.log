@@ -154,3 +154,4 @@ wrote /home/user/zz-compress/results/lzbench_zpaq.csv (16 rows)
 
 ######## ceiling on silesia.10m ######## 01:30:59
 == [ceiling] silesia.10m (10485760 bytes)
+wrote results/lzbench_ceiling_silesia.csv (24 rows)
