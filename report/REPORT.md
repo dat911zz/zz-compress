@@ -188,27 +188,23 @@ configuration per corpus pair — the **Spearman correlation between the ratio
 change and the decode-speed change is 0.800, and the two move in the same
 direction 88% of the time** (`results/ratio_speed_correlation.json`).
 
-The consequence for the brief is direct:
-
-What the floor actually costs is in **`report/tables.md` → "What the decode
-floor costs"**, regenerated from `results/` on every run. That table is not
-reproduced here by hand, and deliberately so: an earlier draft of it went stale
-the moment higher zstd levels entered the measurement, and nothing would have
-caught that. The shape of the answer, which is stable:
+The consequence for the brief is direct, and it is what makes a single
+recommendation impossible. What the floor costs is in **`report/tables.md` →
+"What the decode floor costs"**, regenerated from `results/` on every run. Three
+things about it held through every revision:
 
 * On the **repetitive event log the floor is close to free** — a few percent.
   The best configuration at any speed is barely ahead of the best above 1 GB/s.
 * On **dense text, the numeric CSV and the mixed corpus it costs roughly a
   quarter** of the ratio available at any speed.
-* The four corpora have **four different winners** at the floor. A single
-  recommended configuration cannot serve them, which is why §5 gives one per
-  data shape.
+* The four corpora have **four different winners** at the floor, which is why §5
+  gives one recommendation per data shape rather than one overall.
 
-Exact figures are deliberately not repeated here. This table moved three times
-during the study as new tiers entered the measurement — each time a stronger
-slow configuration appeared, the "best at any speed" column and therefore the
-cost changed — and a hand-copied version went stale each time without anything
-catching it. The prose states what held across all three revisions.
+The exact figures are not copied into this prose on purpose. That table moved
+three times during the study: each time a stronger slow configuration entered
+the measurement, the "best at any speed" column changed and the cost with it. A
+hand-copied version went stale each time and nothing caught it, because
+`make verify` only guards the generated tables.
 
 The frontier for each corpus, with the target line drawn in — hollow markers are
 configurations whose decoder window could not be established, and they never
@@ -240,7 +236,7 @@ at 1.1 MB/s, `libdeflate -12` at 2.5 MB/s, `lzsse4 -16` at 0.9 MB/s. These are
 encoders nobody would run interactively, paired with decoders above 1 GB/s —
 exactly the shape a write-once, read-many system wants.
 
-### 4.2 The 16 MiB budget binds zstd at level 19
+### 4.2 The memory budget costs almost nothing — unlike the speed floor
 
 Resolved without compressing anything, via `zstd --show-default-cparams` against
 a 100 MiB stream size (`results/zstd_windows.csv`):
@@ -261,6 +257,19 @@ inside the budget has to come from clamping the window explicitly — `zstd24` i
 lzbench, `--zstd=wlog=24` on the command line — which keeps levels 20–22
 available at a 16 MiB window. `xz -9` (64 MiB dictionary) is out for the same
 reason; `xz` with `--lzma2=preset=9e,dict=16MiB` is the in-budget equivalent.
+
+**What that restriction actually costs is small.** Running the stock high levels
+against their window-clamped equivalents (`report/tables.md` → "Cost of the
+16 MiB decoder budget"), letting the decoder use 128 MiB instead of 16 MiB buys
+**about 2%** more ratio. Set against the roughly 25% the *speed* floor costs on
+the same corpora, the two constraints are not comparable: the memory budget is
+nearly free, and the throughput target is where the real trade sits.
+
+One reason the budget costs so little is that `--long` recovers most of what a
+bigger window would have found. On the event log, `zstd -19 --long=24` at a
+16 MiB window beats `zstd -22` at the same window outright and costs half the
+encoder time — what that data rewards is match *reach*, which `--long` provides
+cheaply, rather than deeper search at short range.
 
 ### 4.3 A pre-filter can beat a stronger codec on both axes at once
 
